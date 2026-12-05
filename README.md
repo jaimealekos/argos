@@ -57,6 +57,10 @@ Los modelos ONNX de caras y búsqueda no están en el repositorio: se copian a `
 
 Versión 0.1, primera publicación. La interfaz está en castellano.
 
+## Licencia
+
+El código de Argos se publica con licencia MIT (ver `LICENSE`). Los componentes de terceros conservan sus propias licencias.
+
 ## Licencias de terceros
 
 Whisper (MIT), whisper.cpp (MIT), ONNX Runtime (MIT), ExifTool (Perl Artistic / GPL), modelos de InsightFace (SCRFD, ArcFace: uso no comercial), M-CLIP (MIT). Ver las licencias de cada proyecto.

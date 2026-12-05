@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Proyecto aparte a propósito: crea una System.Windows.Application, que es única por proceso
+       y dejaría Application.Current apuntando a un hilo muerto en el resto de Argos.App.Tests. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Argos.App\Argos.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Argos.App.Tests\Base\BaseTestSupport.cs" Link="Support\BaseTestSupport.cs" />
+    <Compile Include="..\Argos.App.Tests\Browser\BrowserTestSupport.cs" Link="Support\BrowserTestSupport.cs" />
+    <Compile Include="..\Argos.App.Tests\Faces\FacesTestSupport.cs" Link="Support\FacesTestSupport.cs" />
+  </ItemGroup>
+
+</Project>

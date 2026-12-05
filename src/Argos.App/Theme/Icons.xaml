@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Glifos de Segoe Fluent. docs/DISENO.md §5. Clave Argos.Glyph.<Acción>. -->
+
+    <sys:String x:Key="Argos.Glyph.Search">&#xE721;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Settings">&#xE713;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Collection">&#xE8F1;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Folder">&#xE8B7;</sys:String>
+    <sys:String x:Key="Argos.Glyph.FolderOpen">&#xE838;</sys:String>
+    <sys:String x:Key="Argos.Glyph.People">&#xE716;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Timeline">&#xE787;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Faces">&#xE8D4;</sys:String>
+    <sys:String x:Key="Argos.Glyph.AddPerson">&#xE8FA;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Name">&#xE8EC;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Add">&#xE710;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Close">&#xE711;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Check">&#xE73E;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Flag">&#xE7C1;</sys:String>
+    <sys:String x:Key="Argos.Glyph.StarFilled">&#xE735;</sys:String>
+    <sys:String x:Key="Argos.Glyph.StarEmpty">&#xE734;</sys:String>
+    <!-- Filtros guardados (tarea 39): marcadores, para no confundirlo con el antiguo menú del embudo. -->
+    <sys:String x:Key="Argos.Glyph.SavedFilters">&#xE8A4;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ClearFilters">&#xE894;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Sort">&#xE8CB;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Undo">&#xE7A7;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Redo">&#xE7A6;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Back">&#xE72B;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ChevronRight">&#xE76C;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ChevronDown">&#xE70D;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ChevronLeft">&#xE76B;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Menu">&#xE700;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Info">&#xE946;</sys:String>
+    <sys:String x:Key="Argos.Glyph.PanelRight">&#xE89F;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Note">&#xE70B;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Microphone">&#xE720;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Record">&#xE7C8;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Stop">&#xE71A;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Play">&#xE768;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Pause">&#xE769;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Rotate">&#xE7AD;</sys:String>
+    <sys:String x:Key="Argos.Glyph.OpenExternal">&#xE8A7;</sys:String>
+    <sys:String x:Key="Argos.Glyph.More">&#xE712;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Export">&#xEDE1;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Import">&#xE8B5;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Duplicates">&#xE8C8;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Place">&#xE707;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Analyze">&#xE9D9;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Refresh">&#xE72C;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Ignore">&#xED1A;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Show">&#xE890;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Split">&#xE8C6;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Merge">&#xE71B;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Portrait">&#xE77B;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Edit">&#xE70F;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Delete">&#xE74D;</sys:String>
+    <sys:String x:Key="Argos.Glyph.FullScreen">&#xE740;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ZoomIn">&#xE8A3;</sys:String>
+    <sys:String x:Key="Argos.Glyph.ZoomOut">&#xE71F;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Picture">&#xE8B9;</sys:String>
+    <sys:String x:Key="Argos.Glyph.SelectAll">&#xE8B3;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Keyboard">&#xE765;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Help">&#xE897;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Light">&#xE706;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Dark">&#xE708;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Warning">&#xE7BA;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Error">&#xE783;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Success">&#xE930;</sys:String>
+    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.5). -->
+    <sys:String x:Key="Argos.Glyph.Map">&#xE800;</sys:String>
+    <sys:String x:Key="Argos.Glyph.FitAll">&#xE9A6;</sys:String>
+    <sys:String x:Key="Argos.Glyph.Remove">&#xE738;</sys:String>
+</ResourceDictionary>

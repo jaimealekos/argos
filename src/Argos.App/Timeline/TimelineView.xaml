@@ -1,0 +1,11 @@
+<UserControl x:Class="Argos.App.Timeline.TimelineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:browser="clr-namespace:Argos.App.Browser"
+             xmlns:timeline="clr-namespace:Argos.App.Timeline">
+    <browser:PhotoWorkspace x:Name="WorkspaceControl">
+        <browser:PhotoWorkspace.LeftPane>
+            <timeline:TimelineLeftPane />
+        </browser:PhotoWorkspace.LeftPane>
+    </browser:PhotoWorkspace>
+</UserControl>

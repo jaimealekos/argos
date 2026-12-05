@@ -1,0 +1,158 @@
+<Window x:Class="Argos.App.Settings.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajustes" Width="640" SizeToContent="Height" MaxHeight="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource Argos.Brush.Card}"
+        FontFamily="{StaticResource Argos.Font.Text}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="80" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+                <TextBlock Text="Ajustes" Style="{StaticResource Argos.Text.Subtitle}" />
+
+                <TextBlock Text="Apariencia" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <ComboBox ItemsSource="{Binding ThemeChoices}" SelectedItem="{Binding Theme}"
+                          Height="40" Width="220" HorizontalAlignment="Left" />
+
+                <TextBlock Text="Uso" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <CheckBox Content="Modo organizar" IsChecked="{Binding OrganizeMode}"
+                          VerticalContentAlignment="Center" MinHeight="40" />
+                <TextBlock Text="Muestra las herramientas para etiquetar caras y analizar. Desactívalo para que Argos sea solo un visor."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="28,0,0,0" />
+                <CheckBox Content="Detectar caras automáticamente" IsChecked="{Binding AutoDetectFaces}"
+                          VerticalContentAlignment="Center" MinHeight="40" Margin="0,8,0,0" />
+                <TextBlock Text="Al añadir una colección y al aparecer fotos nuevas, busca sus caras en segundo plano."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="28,0,0,0" />
+                <CheckBox Content="Recordar tamaño de ventana y divisores en cada colección"
+                          IsChecked="{Binding RememberLayoutPerCollection}"
+                          VerticalContentAlignment="Center" MinHeight="40" Margin="0,8,0,0" />
+                <TextBlock Text="Al volver a abrir una colección, la ventana y los paneles quedan como los dejaste."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="28,0,0,0" />
+                <CheckBox Content="Abrir en la última foto vista de cada colección"
+                          IsChecked="{Binding ReopenLastPhotoPerCollection}"
+                          VerticalContentAlignment="Center" MinHeight="40" Margin="0,8,0,0" />
+                <TextBlock Text="Al volver a abrir una colección, vuelve a la carpeta de la última foto que mirabas y la deja seleccionada."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="28,0,0,0" />
+                <CheckBox Content="Reproducir al abrir una foto"
+                          IsChecked="{Binding PlayAudioWhenOpeningPhoto}"
+                          VerticalContentAlignment="Center" MinHeight="40" Margin="0,8,0,0" />
+                <TextBlock Text="Si el reproductor de notas está abierto, suena la primera nota de la foto al seleccionarla."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="28,0,0,0" />
+
+                <TextBlock Text="Transcripción de voz" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <StackPanel x:Name="TranscriptionSection">
+                    <TextBlock Text="{Binding Whisper.StatusText}" Style="{StaticResource Argos.Text.Caption}"
+                               TextWrapping="Wrap" />
+                    <ProgressBar Height="4" Margin="0,8,0,0" Minimum="0" Maximum="1"
+                                 Value="{Binding Whisper.Progress, Mode=OneWay}"
+                                 Visibility="{Binding Whisper.IsProgressVisible,
+                                                      Converter={StaticResource Argos.BoolToVisibility}}" />
+                    <Button Content="{Binding Whisper.ActionText}" Style="{StaticResource Argos.Button.Secondary}"
+                            Command="{Binding Whisper.WhisperActionCommand}"
+                            HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    <TextBlock Text="Cambiar la carpeta de modelos se aplica al reiniciar Argos."
+                               Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <TextBlock Text="Editor externo" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource Argos.TextField}"
+                             Text="{Binding ExternalEditorPath, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="1" Content="Elegir…" Style="{StaticResource Argos.Button.Secondary}"
+                            Command="{Binding ChooseEditorCommand}" Margin="8,0,0,0" />
+                    <Button Grid.Column="2" Content="Predeterminado" Style="{StaticResource Argos.Button.Subtle}"
+                            Command="{Binding ClearEditorCommand}" Margin="8,0,0,0" />
+                </Grid>
+
+                <TextBlock Text="ExifTool (metadatos y GPS)" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource Argos.TextField}"
+                             Text="{Binding ExifToolPath, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="1" Content="Elegir…" Style="{StaticResource Argos.Button.Secondary}"
+                            Command="{Binding ChooseExifToolCommand}" Margin="8,0,0,0" />
+                    <Button Grid.Column="2" Content="Buscar" Style="{StaticResource Argos.Button.Subtle}"
+                            Command="{Binding ClearExifToolCommand}" Margin="8,0,0,0" />
+                </Grid>
+                <TextBlock Text="Vacío: se busca junto a Argos.exe, en digiKam y en PATH."
+                           Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+                <TextBlock Text="Carpetas ignoradas" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <ItemsControl ItemsSource="{Binding IgnoredFolders}" IsEnabled="{Binding IgnoredFoldersEnabled}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid MinHeight="32">
+                                <TextBlock Text="{Binding}" VerticalAlignment="Center" Style="{StaticResource Argos.Text.Body}" />
+                                <Button Content="&#xE711;" Style="{StaticResource Argos.Button.Icon}"
+                                        HorizontalAlignment="Right" Width="32" Height="32"
+                                        Command="{Binding DataContext.RemoveIgnoredFolderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}" ToolTip="Quitar" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Añadir carpeta ignorada" Style="{StaticResource Argos.Button.Secondary}"
+                        Command="{Binding AddIgnoredFolderCommand}" IsEnabled="{Binding IgnoredFoldersEnabled}"
+                        HorizontalAlignment="Left" Margin="0,8,0,0" />
+
+                <Expander Header="Motor de análisis (avanzado)" Margin="0,20,0,0"
+                          Style="{StaticResource Argos.Expander}">
+                    <StackPanel Margin="0,8,0,0">
+                        <TextBlock Text="Ejecutable del motor" Style="{StaticResource Argos.Text.Caption}" />
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource Argos.TextField}"
+                                     Text="{Binding EnginePath, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Elegir…" Style="{StaticResource Argos.Button.Secondary}"
+                                    Command="{Binding ChooseEngineCommand}" Margin="8,0,0,0" />
+                        </Grid>
+                        <TextBlock Text="Carpeta de modelos" Style="{StaticResource Argos.Text.Caption}" Margin="0,12,0,0" />
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource Argos.TextField}"
+                                     Text="{Binding ModelsPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Elegir…" Style="{StaticResource Argos.Button.Secondary}"
+                                    Command="{Binding ChooseModelsCommand}" Margin="8,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                </Expander>
+
+                <TextBlock Text="Información" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <TextBlock Text="{Binding VersionText}" Style="{StaticResource Argos.Text.Body}" />
+                <TextBlock Text="{Binding DeviceText}" Style="{StaticResource Argos.Text.Caption}" TextWrapping="Wrap" />
+
+                <Button Content="Restaurar copia de seguridad…" Style="{StaticResource Argos.Button.Secondary}"
+                        Command="{Binding RestoreBackupCommand}" IsEnabled="{Binding RestoreBackupEnabled}"
+                        HorizontalAlignment="Left" Margin="0,20,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Background="{DynamicResource Argos.Brush.CardSecondary}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Cerrar" Style="{StaticResource Argos.Button.Primary}"
+                        Command="{Binding CloseCommand}" IsDefault="True" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

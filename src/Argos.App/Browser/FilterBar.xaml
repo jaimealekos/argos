@@ -1,0 +1,335 @@
+<UserControl x:Class="Argos.App.Browser.FilterBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:browser="clr-namespace:Argos.App.Browser"
+             AutomationProperties.Name="Filtros">
+    <UserControl.Resources>
+        <!-- Estrella (grupo 1, §4.3): sin barra; la forma llena es la señal. Al pasar el puntero por
+             la estrella k se previsualizan 1…k llenas en AccentText. -->
+        <Style x:Key="Argos.FilterStar" TargetType="ToggleButton">
+            <Setter Property="Width" Value="{StaticResource Argos.Filter.CellSeries}" />
+            <Setter Property="Height" Value="{StaticResource Argos.Filter.CellHeight}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Arrow" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Inset}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid Background="Transparent">
+                            <Border x:Name="HoverLayer" Margin="2"
+                                    CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                    Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                    Opacity="0" IsHitTestVisible="False" />
+                            <Border x:Name="PressedLayer" Margin="2"
+                                    CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                    Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                    Opacity="0" IsHitTestVisible="False" />
+                            <TextBlock x:Name="Empty" Text="{StaticResource Argos.Glyph.StarEmpty}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Filled" Text="{StaticResource Argos.Glyph.StarFilled}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       Foreground="{DynamicResource Argos.Brush.Star}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Visibility="Collapsed" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="PressedLayer" Property="Opacity" Value="1" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Filled" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="Empty" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsPreviewing, RelativeSource={RelativeSource AncestorType=browser:FilterBar}}"
+                                         Value="True">
+                                <Setter TargetName="Filled" Property="Foreground"
+                                        Value="{DynamicResource Argos.Brush.AccentText}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Escoger (§4.3): el glifo marcado toma el color de su decisión. -->
+        <Style x:Key="Argos.FilterPickRejected" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.PickRejected}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Argos.FilterPickPending" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.PickPending}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Argos.FilterPickAccepted" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.PickAccepted}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Punto de color (§4.3): 12 px (16 marcado) con contorno StrokeField y ✓ dentro. -->
+        <Style x:Key="Argos.FilterDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="{StaticResource Argos.Filter.DotSize}" />
+            <Setter Property="Height" Value="{StaticResource Argos.Filter.DotSize}" />
+            <Setter Property="Stroke" Value="{DynamicResource Argos.Brush.StrokeField}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                             Value="True">
+                    <Setter Property="Width" Value="{StaticResource Argos.Filter.DotSizeChecked}" />
+                    <Setter Property="Height" Value="{StaticResource Argos.Filter.DotSizeChecked}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Argos.FilterDotCheck" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                             Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Marcas (§4.3): el glifo marcado va en AccentText con barra. -->
+        <Style x:Key="Argos.FilterMarksCell" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Fila de filtros fija (§3, §5): una línea o dos según el ancho; el panel Color + Marcas
+         cambia de fila en el código de la vista. -->
+    <Grid x:Name="BarGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition x:Name="SecondRow" Height="0" />
+        </Grid.RowDefinitions>
+
+        <!-- Una línea: los cuatro grupos juntos. Dos líneas: Color + Marcas pasan a GroupsLine2. -->
+        <StackPanel x:Name="GroupsLine1" Grid.Row="0" Grid.Column="0" Orientation="Horizontal"
+                    VerticalAlignment="Center">
+
+        <!-- 1 · Estrellas -->
+        <Border x:Name="StarsGroup" AutomationProperties.Name="Filtrar por estrellas">
+            <Border.Style>
+                <Style TargetType="Border" BasedOn="{StaticResource Argos.FilterGroup}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsRatingActive}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.SelectionFill}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel x:Name="StarsPanel" Orientation="Horizontal" MouseLeave="OnStarsLeave">
+                <ToggleButton x:Name="Star1" Tag="1" Style="{StaticResource Argos.FilterStar}"
+                              IsChecked="{Binding EffectiveRating, RelativeSource={RelativeSource AncestorType=browser:FilterBar}, Converter={StaticResource Argos.RatingAtLeast}, ConverterParameter=1, Mode=OneWay}"
+                              Click="OnStarClick" MouseEnter="OnStarEnter"
+                              ToolTip="Al menos 1 estrella" AutomationProperties.Name="Al menos 1 estrella" />
+                <ToggleButton x:Name="Star2" Tag="2" Style="{StaticResource Argos.FilterStar}"
+                              IsChecked="{Binding EffectiveRating, RelativeSource={RelativeSource AncestorType=browser:FilterBar}, Converter={StaticResource Argos.RatingAtLeast}, ConverterParameter=2, Mode=OneWay}"
+                              Click="OnStarClick" MouseEnter="OnStarEnter"
+                              ToolTip="Al menos 2 estrellas" AutomationProperties.Name="Al menos 2 estrellas" />
+                <ToggleButton x:Name="Star3" Tag="3" Style="{StaticResource Argos.FilterStar}"
+                              IsChecked="{Binding EffectiveRating, RelativeSource={RelativeSource AncestorType=browser:FilterBar}, Converter={StaticResource Argos.RatingAtLeast}, ConverterParameter=3, Mode=OneWay}"
+                              Click="OnStarClick" MouseEnter="OnStarEnter"
+                              ToolTip="Al menos 3 estrellas" AutomationProperties.Name="Al menos 3 estrellas" />
+                <ToggleButton x:Name="Star4" Tag="4" Style="{StaticResource Argos.FilterStar}"
+                              IsChecked="{Binding EffectiveRating, RelativeSource={RelativeSource AncestorType=browser:FilterBar}, Converter={StaticResource Argos.RatingAtLeast}, ConverterParameter=4, Mode=OneWay}"
+                              Click="OnStarClick" MouseEnter="OnStarEnter"
+                              ToolTip="Al menos 4 estrellas" AutomationProperties.Name="Al menos 4 estrellas" />
+                <ToggleButton x:Name="Star5" Tag="5" Style="{StaticResource Argos.FilterStar}"
+                              IsChecked="{Binding EffectiveRating, RelativeSource={RelativeSource AncestorType=browser:FilterBar}, Converter={StaticResource Argos.RatingAtLeast}, ConverterParameter=5, Mode=OneWay}"
+                              Click="OnStarClick" MouseEnter="OnStarEnter"
+                              ToolTip="Al menos 5 estrellas" AutomationProperties.Name="Al menos 5 estrellas" />
+            </StackPanel>
+        </Border>
+
+        <!-- 2 · Escoger -->
+        <Border x:Name="PickGroup" Margin="8,0,0,0">
+            <Border.Style>
+                <Style TargetType="Border" BasedOn="{StaticResource Argos.FilterGroup}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsPickActive}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.SelectionFill}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel Orientation="Horizontal">
+                <ToggleButton Style="{StaticResource Argos.FilterPickRejected}" Content="&#xE711;"
+                              IsChecked="{Binding PickRejected, Mode=TwoWay}"
+                              ToolTip="Rechazadas" AutomationProperties.Name="Rechazadas" />
+                <ToggleButton Style="{StaticResource Argos.FilterPickPending}" Content="&#xE7C1;"
+                              IsChecked="{Binding PickPending, Mode=TwoWay}"
+                              ToolTip="Pendientes" AutomationProperties.Name="Pendientes" />
+                <ToggleButton Style="{StaticResource Argos.FilterPickAccepted}" Content="&#xE73E;"
+                              IsChecked="{Binding PickAccepted, Mode=TwoWay}"
+                              ToolTip="Aceptadas" AutomationProperties.Name="Aceptadas" />
+            </StackPanel>
+        </Border>
+
+        <!-- 3 · Color -->
+        <Border x:Name="ColorGroup" Margin="8,0,0,0">
+            <Border.Style>
+                <Style TargetType="Border" BasedOn="{StaticResource Argos.FilterGroup}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsColorActive}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.SelectionFill}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel Orientation="Horizontal">
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorRed, Mode=TwoWay}"
+                              ToolTip="Rojo" AutomationProperties.Name="Rojo">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotRed" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Red}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorOrange, Mode=TwoWay}"
+                              ToolTip="Naranja" AutomationProperties.Name="Naranja">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotOrange" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Orange}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorYellow, Mode=TwoWay}"
+                              ToolTip="Amarillo" AutomationProperties.Name="Amarillo">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotYellow" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Yellow}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#1C1B19" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorGreen, Mode=TwoWay}"
+                              ToolTip="Verde" AutomationProperties.Name="Verde">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotGreen" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Green}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorBlue, Mode=TwoWay}"
+                              ToolTip="Azul" AutomationProperties.Name="Azul">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotBlue" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Blue}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorMagenta, Mode=TwoWay}"
+                              ToolTip="Magenta" AutomationProperties.Name="Magenta">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotMagenta" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Magenta}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorGray, Mode=TwoWay}"
+                              ToolTip="Gris" AutomationProperties.Name="Gris">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotGray" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Gray}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorBlack, Mode=TwoWay}"
+                              ToolTip="Negro" AutomationProperties.Name="Negro">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotBlack" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.Black}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#FFFFFF" />
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Style="{StaticResource Argos.FilterCell.Series}" IsChecked="{Binding ColorWhite, Mode=TwoWay}"
+                              ToolTip="Blanco" AutomationProperties.Name="Blanco">
+                    <Grid>
+                        <Ellipse x:Name="ColorDotWhite" Style="{StaticResource Argos.FilterDot}" Fill="{DynamicResource Argos.Brush.Label.White}" />
+                        <TextBlock Style="{StaticResource Argos.FilterDotCheck}" Text="&#xE73E;" Foreground="#1C1B19" />
+                    </Grid>
+                </ToggleButton>
+            </StackPanel>
+        </Border>
+
+        <!-- 4 · Marcas -->
+        <Border x:Name="MarksGroup" Margin="8,0,0,0">
+            <Border.Style>
+                <Style TargetType="Border" BasedOn="{StaticResource Argos.FilterGroup}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMarksActive}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.SelectionFill}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel Orientation="Horizontal">
+                <ToggleButton x:Name="FacesCell" Style="{StaticResource Argos.FilterMarksCell}" Content="&#xE8D4;"
+                              IsChecked="{Binding HasUnnamedFaces, Mode=TwoWay}"
+                              Visibility="{Binding ShowUnnamedFacesFilter, Converter={StaticResource Argos.BoolToVisibility}}"
+                              ToolTip="Solo fotos con caras sin nombre" AutomationProperties.Name="Solo fotos con caras sin nombre" />
+                <ToggleButton Style="{StaticResource Argos.FilterMarksCell}" Content="&#xE70B;"
+                              IsChecked="{Binding HasNote, Mode=TwoWay}"
+                              ToolTip="Solo fotos con nota de texto" AutomationProperties.Name="Solo fotos con nota de texto" />
+                <ToggleButton Style="{StaticResource Argos.FilterMarksCell}" Content="&#xE720;"
+                              IsChecked="{Binding HasAudio, Mode=TwoWay}"
+                              ToolTip="Solo fotos con grabación" AutomationProperties.Name="Solo fotos con grabación" />
+            </StackPanel>
+        </Border>
+        </StackPanel>
+
+        <!-- Segunda línea (solo cuando no caben): Color + Marcas. -->
+        <StackPanel x:Name="GroupsLine2" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    VerticalAlignment="Top" Margin="0,8,0,0" Visibility="Collapsed" />
+
+        <!-- 5 · Acciones, a la derecha -->
+        <StackPanel x:Name="Actions" Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16,0,0,0">
+            <Button x:Name="SavedButton" Style="{StaticResource Argos.Button.IconCompact}"
+                    Content="{StaticResource Argos.Glyph.SavedFilters}" Click="OnSavedClick"
+                    ToolTip="Filtros guardados" AutomationProperties.Name="Filtros guardados" />
+            <Button x:Name="ClearButton" Style="{StaticResource Argos.Button.IconCompact}" Margin="4,0,0,0"
+                    Content="{StaticResource Argos.Glyph.ClearFilters}" Click="OnClearClick"
+                    IsEnabled="{Binding HasAnyFilter}"
+                    ToolTip="Quitar todos los filtros" AutomationProperties.Name="Quitar todos los filtros" />
+        </StackPanel>
+    </Grid>
+</UserControl>

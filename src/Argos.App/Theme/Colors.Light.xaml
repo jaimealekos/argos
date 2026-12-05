@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Tema claro. Claves Argos.Color.<Rol> y Argos.Brush.<Rol> según docs/DISENO.md
+         §2.1, §2.2 y §4.5 (columna claro). -->
+
+    <Color x:Key="Argos.Color.Window">#F5F1EA</Color>
+    <Color x:Key="Argos.Color.Surface">#FBF8F3</Color>
+    <Color x:Key="Argos.Color.Card">#FFFFFF</Color>
+    <Color x:Key="Argos.Color.CardSecondary">#F7F3EC</Color>
+    <Color x:Key="Argos.Color.ControlHover">#EFE9DF</Color>
+    <Color x:Key="Argos.Color.ControlPressed">#E7E0D4</Color>
+    <Color x:Key="Argos.Color.Sunken">#ECE6DB</Color>
+    <Color x:Key="Argos.Color.StrokeSubtle">#E3DCD0</Color>
+    <Color x:Key="Argos.Color.StrokeControl">#D4CBBC</Color>
+    <Color x:Key="Argos.Color.StrokeField">#8A8175</Color>
+    <Color x:Key="Argos.Color.TextPrimary">#211C15</Color>
+    <Color x:Key="Argos.Color.TextSecondary">#5A5348</Color>
+    <Color x:Key="Argos.Color.TextTertiary">#6B6459</Color>
+    <Color x:Key="Argos.Color.TextCounter">#6B6459</Color>
+    <Color x:Key="Argos.Color.TextDisabled">#A39B8D</Color>
+    <Color x:Key="Argos.Color.FillDisabled">#EDE8DF</Color>
+    <Color x:Key="Argos.Color.FillSubtleHover">#0F000000</Color>
+    <Color x:Key="Argos.Color.FillSubtlePressed">#1A000000</Color>
+    <Color x:Key="Argos.Color.Accent">#9C5E12</Color>
+    <Color x:Key="Argos.Color.AccentHover">#A9640F</Color>
+    <Color x:Key="Argos.Color.AccentPressed">#8E5510</Color>
+    <Color x:Key="Argos.Color.OnAccent">#FFFFFF</Color>
+    <Color x:Key="Argos.Color.AccentText">#8A5300</Color>
+    <Color x:Key="Argos.Color.SelectionFill">#F6EBD8</Color>
+    <Color x:Key="Argos.Color.SelectionFillHover">#EFE0C7</Color>
+    <Color x:Key="Argos.Color.FocusOuter">#211C15</Color>
+    <Color x:Key="Argos.Color.FocusInner">#FFFFFF</Color>
+    <Color x:Key="Argos.Color.Danger">#B42318</Color>
+    <Color x:Key="Argos.Color.DangerHover">#A01F15</Color>
+    <Color x:Key="Argos.Color.DangerPressed">#8C1B12</Color>
+    <Color x:Key="Argos.Color.OnDanger">#FFFFFF</Color>
+    <Color x:Key="Argos.Color.DangerSubtle">#FDECEA</Color>
+    <Color x:Key="Argos.Color.Success">#1B6E42</Color>
+    <Color x:Key="Argos.Color.SuccessSubtle">#E6F4EC</Color>
+    <Color x:Key="Argos.Color.Warning">#8A5300</Color>
+    <Color x:Key="Argos.Color.WarningSubtle">#FFF3D6</Color>
+    <Color x:Key="Argos.Color.Star">#A86E00</Color>
+    <Color x:Key="Argos.Color.StarEmpty">#8A8175</Color>
+    <Color x:Key="Argos.Color.ChartBar">#8A6A3A</Color>
+    <Color x:Key="Argos.Color.PickRejected">#B42318</Color>
+    <Color x:Key="Argos.Color.PickPending">#A86400</Color>
+    <Color x:Key="Argos.Color.PickAccepted">#1B6E42</Color>
+    <Color x:Key="Argos.Color.Scrollbar">#8A8175</Color>
+    <Color x:Key="Argos.Color.Marquee">#1F9C5E12</Color>
+    <Color x:Key="Argos.Color.Spine.Fill">#E8DAC2</Color>
+    <Color x:Key="Argos.Color.Spine.Leather">#D2B88E</Color>
+    <Color x:Key="Argos.Color.Spine.Highlight">#EADBC0</Color>
+    <Color x:Key="Argos.Color.Spine.Shadow">#A88E63</Color>
+    <Color x:Key="Argos.Color.Spine.Band">#8A6A3A</Color>
+    <Color x:Key="Argos.Color.Spine.Rib">#9C8058</Color>
+    <Color x:Key="Argos.Color.Spine.Label">#FBF6EC</Color>
+    <Color x:Key="Argos.Color.Spine.LabelText">#4A3720</Color>
+
+    <Color x:Key="Argos.Color.Label.None">#00000000</Color>
+    <Color x:Key="Argos.Color.Label.Red">#D93A32</Color>
+    <Color x:Key="Argos.Color.Label.Orange">#D46A12</Color>
+    <Color x:Key="Argos.Color.Label.Yellow">#E8C21A</Color>
+    <Color x:Key="Argos.Color.Label.Green">#3A9A4B</Color>
+    <Color x:Key="Argos.Color.Label.Blue">#2F6FD1</Color>
+    <Color x:Key="Argos.Color.Label.Magenta">#C2378F</Color>
+    <Color x:Key="Argos.Color.Label.Gray">#8F8A84</Color>
+    <Color x:Key="Argos.Color.Label.Black">#2A2826</Color>
+    <Color x:Key="Argos.Color.Label.White">#FFFFFF</Color>
+
+    <SolidColorBrush x:Key="Argos.Brush.Window" Color="{StaticResource Argos.Color.Window}" />
+    <SolidColorBrush x:Key="Argos.Brush.Surface" Color="{StaticResource Argos.Color.Surface}" />
+    <SolidColorBrush x:Key="Argos.Brush.Card" Color="{StaticResource Argos.Color.Card}" />
+    <SolidColorBrush x:Key="Argos.Brush.CardSecondary" Color="{StaticResource Argos.Color.CardSecondary}" />
+    <SolidColorBrush x:Key="Argos.Brush.ControlHover" Color="{StaticResource Argos.Color.ControlHover}" />
+    <SolidColorBrush x:Key="Argos.Brush.ControlPressed" Color="{StaticResource Argos.Color.ControlPressed}" />
+    <SolidColorBrush x:Key="Argos.Brush.Sunken" Color="{StaticResource Argos.Color.Sunken}" />
+    <SolidColorBrush x:Key="Argos.Brush.StrokeSubtle" Color="{StaticResource Argos.Color.StrokeSubtle}" />
+    <SolidColorBrush x:Key="Argos.Brush.StrokeControl" Color="{StaticResource Argos.Color.StrokeControl}" />
+    <SolidColorBrush x:Key="Argos.Brush.StrokeField" Color="{StaticResource Argos.Color.StrokeField}" />
+    <SolidColorBrush x:Key="Argos.Brush.TextPrimary" Color="{StaticResource Argos.Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Argos.Brush.TextSecondary" Color="{StaticResource Argos.Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Argos.Brush.TextTertiary" Color="{StaticResource Argos.Color.TextTertiary}" />
+    <SolidColorBrush x:Key="Argos.Brush.TextCounter" Color="{StaticResource Argos.Color.TextCounter}" />
+    <SolidColorBrush x:Key="Argos.Brush.TextDisabled" Color="{StaticResource Argos.Color.TextDisabled}" />
+    <SolidColorBrush x:Key="Argos.Brush.FillDisabled" Color="{StaticResource Argos.Color.FillDisabled}" />
+    <SolidColorBrush x:Key="Argos.Brush.FillSubtleHover" Color="{StaticResource Argos.Color.FillSubtleHover}" />
+    <SolidColorBrush x:Key="Argos.Brush.FillSubtlePressed" Color="{StaticResource Argos.Color.FillSubtlePressed}" />
+    <SolidColorBrush x:Key="Argos.Brush.Accent" Color="{StaticResource Argos.Color.Accent}" />
+    <SolidColorBrush x:Key="Argos.Brush.AccentHover" Color="{StaticResource Argos.Color.AccentHover}" />
+    <SolidColorBrush x:Key="Argos.Brush.AccentPressed" Color="{StaticResource Argos.Color.AccentPressed}" />
+    <SolidColorBrush x:Key="Argos.Brush.OnAccent" Color="{StaticResource Argos.Color.OnAccent}" />
+    <SolidColorBrush x:Key="Argos.Brush.AccentText" Color="{StaticResource Argos.Color.AccentText}" />
+    <SolidColorBrush x:Key="Argos.Brush.SelectionFill" Color="{StaticResource Argos.Color.SelectionFill}" />
+    <SolidColorBrush x:Key="Argos.Brush.SelectionFillHover" Color="{StaticResource Argos.Color.SelectionFillHover}" />
+    <SolidColorBrush x:Key="Argos.Brush.FocusOuter" Color="{StaticResource Argos.Color.FocusOuter}" />
+    <SolidColorBrush x:Key="Argos.Brush.FocusInner" Color="{StaticResource Argos.Color.FocusInner}" />
+    <SolidColorBrush x:Key="Argos.Brush.Danger" Color="{StaticResource Argos.Color.Danger}" />
+    <SolidColorBrush x:Key="Argos.Brush.DangerHover" Color="{StaticResource Argos.Color.DangerHover}" />
+    <SolidColorBrush x:Key="Argos.Brush.DangerPressed" Color="{StaticResource Argos.Color.DangerPressed}" />
+    <SolidColorBrush x:Key="Argos.Brush.OnDanger" Color="{StaticResource Argos.Color.OnDanger}" />
+    <SolidColorBrush x:Key="Argos.Brush.DangerSubtle" Color="{StaticResource Argos.Color.DangerSubtle}" />
+    <SolidColorBrush x:Key="Argos.Brush.Success" Color="{StaticResource Argos.Color.Success}" />
+    <SolidColorBrush x:Key="Argos.Brush.SuccessSubtle" Color="{StaticResource Argos.Color.SuccessSubtle}" />
+    <SolidColorBrush x:Key="Argos.Brush.Warning" Color="{StaticResource Argos.Color.Warning}" />
+    <SolidColorBrush x:Key="Argos.Brush.WarningSubtle" Color="{StaticResource Argos.Color.WarningSubtle}" />
+    <SolidColorBrush x:Key="Argos.Brush.Info" Color="{StaticResource Argos.Color.AccentText}" />
+    <SolidColorBrush x:Key="Argos.Brush.Star" Color="{StaticResource Argos.Color.Star}" />
+    <SolidColorBrush x:Key="Argos.Brush.StarEmpty" Color="{StaticResource Argos.Color.StarEmpty}" />
+    <SolidColorBrush x:Key="Argos.Brush.ChartBar" Color="{StaticResource Argos.Color.ChartBar}" />
+    <SolidColorBrush x:Key="Argos.Brush.PickRejected" Color="{StaticResource Argos.Color.PickRejected}" />
+    <SolidColorBrush x:Key="Argos.Brush.PickPending" Color="{StaticResource Argos.Color.PickPending}" />
+    <SolidColorBrush x:Key="Argos.Brush.PickAccepted" Color="{StaticResource Argos.Color.PickAccepted}" />
+    <SolidColorBrush x:Key="Argos.Brush.Scrollbar" Color="{StaticResource Argos.Color.Scrollbar}" />
+    <SolidColorBrush x:Key="Argos.Brush.Marquee" Color="{StaticResource Argos.Color.Marquee}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Fill" Color="{StaticResource Argos.Color.Spine.Fill}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Leather" Color="{StaticResource Argos.Color.Spine.Leather}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Highlight" Color="{StaticResource Argos.Color.Spine.Highlight}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Shadow" Color="{StaticResource Argos.Color.Spine.Shadow}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Band" Color="{StaticResource Argos.Color.Spine.Band}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Rib" Color="{StaticResource Argos.Color.Spine.Rib}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.Label" Color="{StaticResource Argos.Color.Spine.Label}" />
+    <SolidColorBrush x:Key="Argos.Brush.Spine.LabelText" Color="{StaticResource Argos.Color.Spine.LabelText}" />
+
+    <SolidColorBrush x:Key="Argos.Brush.Label.None" Color="Transparent" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Red" Color="{StaticResource Argos.Color.Label.Red}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Orange" Color="{StaticResource Argos.Color.Label.Orange}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Yellow" Color="{StaticResource Argos.Color.Label.Yellow}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Green" Color="{StaticResource Argos.Color.Label.Green}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Blue" Color="{StaticResource Argos.Color.Label.Blue}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Magenta" Color="{StaticResource Argos.Color.Label.Magenta}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Gray" Color="{StaticResource Argos.Color.Label.Gray}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.Black" Color="{StaticResource Argos.Color.Label.Black}" />
+    <SolidColorBrush x:Key="Argos.Brush.Label.White" Color="{StaticResource Argos.Color.Label.White}" />
+
+    <DropShadowEffect x:Key="Argos.Shadow.Card" BlurRadius="8" ShadowDepth="2" Direction="270"
+                      Color="#000000" Opacity="0.10" />
+    <DropShadowEffect x:Key="Argos.Shadow.CardHover" BlurRadius="16" ShadowDepth="4" Direction="270"
+                      Color="#000000" Opacity="0.14" />
+    <DropShadowEffect x:Key="Argos.Shadow.Flyout" BlurRadius="24" ShadowDepth="8" Direction="270"
+                      Color="#000000" Opacity="0.16" />
+    <DropShadowEffect x:Key="Argos.Shadow.Dialog" BlurRadius="48" ShadowDepth="16" Direction="270"
+                      Color="#000000" Opacity="0.22" />
+    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.1). -->
+    <SolidColorBrush x:Key="Argos.Brush.Map.Veil" Color="#0F9C5E12" />
+    <sys:Double x:Key="Argos.Map.ShadowOpacity">0.30</sys:Double>
+    <sys:Double x:Key="Argos.Map.ShadowOpacityHover">0.45</sys:Double>
+</ResourceDictionary>

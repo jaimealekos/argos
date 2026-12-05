@@ -1,0 +1,1863 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:common="clr-namespace:Argos.App.Common">
+
+    <!-- Alto de pantalla − 48 (hueco para la sombra) = máximo del menú. Se define aquí, no en App.xaml:
+         un `{StaticResource}` de un diccionario combinado no ve las entradas directas del anfitrión. -->
+    <common:SubtractConverter x:Key="Argos.Subtract" />
+    <common:HexToBrushConverter x:Key="Argos.HexToBrush" />
+
+    <!-- Controles comunes. docs/DISENO.md §7. Los colores Fluent de serie se redefinen al acento propio.
+
+         Movimiento (docs/DISENO.md §4.6): los estados hover/pulsado/seleccionado se pintan con una
+         capa (Border/Ellipse) de fondo con su DynamicResource y Opacity 0, y se anima SOLO su Opacity
+         con DoubleAnimation de valores literales y Duration de StaticResource. Los Storyboards no
+         llevan DynamicResource ni Binding dentro, así que son congelables (requisito de WPF). El
+         cambio de tema en caliente sigue funcionando porque el color lo pone la capa, no la animación. -->
+
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{DynamicResource Argos.Color.Accent}" />
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{DynamicResource Argos.Color.AccentHover}" />
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{DynamicResource Argos.Color.AccentPressed}" />
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{DynamicResource Argos.Color.AccentText}" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="{DynamicResource Argos.Color.OnAccent}" />
+
+    <Style x:Key="Argos.FocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
+                            CornerRadius="7" Margin="-3">
+                        <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
+                                CornerRadius="6" Margin="-1" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Foco del mapa (docs/diseno-grafico/tarea-68-mapa.md §15.4): por dentro del borde, sin radio. -->
+    <Style x:Key="Argos.FocusVisual.Map">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{DynamicResource Argos.Brush.FocusOuter}" BorderThickness="2"
+                            Margin="2" SnapsToDevicePixels="True">
+                        <Border BorderBrush="{DynamicResource Argos.Brush.FocusInner}" BorderThickness="1" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Foco de ficha (radio 12): el anillo queda a radio 15, docs/DISENO.md §8.4. -->
+    <Style x:Key="Argos.FocusVisual.Card">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
+                            CornerRadius="15" Margin="-3">
+                        <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
+                                CornerRadius="14" Margin="-1" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Foco de fila del árbol (docs/DISENO.md §4.7 y §14.2.2): invade 1 px arriba/abajo y 3 a los lados. -->
+    <Style x:Key="Argos.FocusVisual.Row">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
+                            CornerRadius="7" Margin="-3,-1">
+                        <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
+                                CornerRadius="6" Margin="-1" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Foco de celda de rejilla, tarjeta de cara y miniatura de «Cambiar retrato» (radio 8, docs/DISENO.md §4.7, §14.1.3). -->
+    <Style x:Key="Argos.FocusVisual.Cell">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
+                            CornerRadius="11" Margin="-3" SnapsToDevicePixels="True">
+                        <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
+                                CornerRadius="10" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Foco hacia dentro, para piezas metidas en un campo o un chip (docs/DISENO.md §4.7, §14.1.3). -->
+    <Style x:Key="Argos.FocusVisual.Inset">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
+                            CornerRadius="4" Margin="1" SnapsToDevicePixels="True">
+                        <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
+                                CornerRadius="2" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Insignia sobre foto (docs/DISENO.md §14.1.2): sustituye a las píldoras sobre imagen. Nunca roba el clic. -->
+    <Style x:Key="Argos.Badge" TargetType="Border">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Overlay.Scrim}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <Style x:Key="Argos.Badge.Large" TargetType="Border" BasedOn="{StaticResource Argos.Badge}">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Overlay}" />
+        <Setter Property="Padding" Value="12,0" />
+    </Style>
+
+    <!-- Insignia que sí recibe clic (micrófono de las miniaturas, tareas 123 y 124). -->
+    <Style x:Key="Argos.BadgeButton" TargetType="Button">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Audio.BadgeBack}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                            CornerRadius="{StaticResource Argos.Radius.Small}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.7" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Button.Primary" TargetType="Button">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.OnAccent}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Accent}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.AccentHover}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.AccentPressed}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Button.Danger" TargetType="Button">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.OnDanger}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Danger}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.DangerHover}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.DangerPressed}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Button.Secondary" TargetType="Button">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="MinWidth" Value="96" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.CardSecondary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.ControlHover}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.ControlPressed}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Button.Subtle" TargetType="Button">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botones de solo icono de la barra de Caras (tarea 64 §3.1): 44×40, sin ancho mínimo. -->
+    <Style x:Key="Argos.Button.Secondary.IconOnly" TargetType="Button"
+           BasedOn="{StaticResource Argos.Button.Secondary}">
+        <Setter Property="Width" Value="{StaticResource Argos.Faces.IconOnlyWidth}" />
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style x:Key="Argos.Button.Subtle.IconOnly" TargetType="Button"
+           BasedOn="{StaticResource Argos.Button.Subtle}">
+        <Setter Property="Width" Value="{StaticResource Argos.Faces.IconOnlyWidth}" />
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Ficha de persona y celda de «Aparece con» (docs/DISENO.md §8.4): sin alto fijo; el tamaño
+         lo pone cada uso para que el retrato y el texto no se recorten. -->
+    <Style x:Key="Argos.Button.Tile" TargetType="Button">
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Card}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource Argos.Radius.Card}" />
+                        <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                CornerRadius="{StaticResource Argos.Radius.Card}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                CornerRadius="{StaticResource Argos.Radius.Card}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Top" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Button.Link" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="Txt" Text="{TemplateBinding Content}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   TextTrimming="CharacterEllipsis"
+                                   HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Txt" Property="TextDecorations" Value="Underline" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentPressed}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+    </Style>
+
+    <!-- Enlace de sección de Caras (tarea 64 §5): 12 SemiBold, 32 de alto. -->
+    <Style x:Key="Argos.Button.Link.Small" TargetType="Button" BasedOn="{StaticResource Argos.Button.Link}">
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Tecla pintada de la barra de Caras (tarea 64 §3.1): el trazo va en un Border hermano. -->
+    <Style x:Key="Argos.Faces.Keycap" TargetType="Border">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Nested}" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style x:Key="Argos.Button.Icon" TargetType="Button">
+        <Setter Property="Width" Value="{StaticResource Argos.Height.IconButton}" />
+        <Setter Property="Height" Value="{StaticResource Argos.Height.IconButton}" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Bd" Width="36" Height="36" CornerRadius="4"
+                                Background="{TemplateBinding Background}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="4"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="4"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressedLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botón de icono conmutable (docs/DISENO.md §7.1 y §14.1.5): encendido, placa SelectionFill,
+         glifo AccentText y barra de acento 16×3 a 2 px del borde inferior. -->
+    <Style x:Key="Argos.Button.IconToggle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="{StaticResource Argos.Height.IconButton}" />
+        <Setter Property="Height" Value="{StaticResource Argos.Height.IconButton}" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="SelectionLayer" Width="36" Height="36" CornerRadius="4"
+                                Background="{DynamicResource Argos.Brush.SelectionFill}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="4"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="4"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="Indicator" Width="16" Height="3"
+                                CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                                Background="{DynamicResource Argos.Brush.Accent}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedLayer" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                            <Setter TargetName="HoverLayer" Property="Background"
+                                    Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+                            <Setter TargetName="Indicator" Property="Opacity" Value="1" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Indicator" Property="Opacity" Value="0" />
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="0" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botón de borrar dentro de un campo (docs/DISENO.md §7.1, §14.1.6): placa 24×24 radio 4, foco Inset. -->
+    <Style x:Key="Argos.Button.FieldClear" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Inset}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverPlate" Width="24" Height="24" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                        <Border x:Name="PressedPlate" Width="24" Height="24" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPlate" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPlate" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedPlate" Property="Opacity" Value="1" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Chip de filtro (docs/DISENO.md §7.4). Activo: SelectionFill + borde Accent, alto 32 y radio 4;
+         con puntero encima pasa a SelectionFillHover. -->
+    <Style x:Key="Argos.Chip" TargetType="ContentControl">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border x:Name="Bd" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                BorderBrush="{DynamicResource Argos.Brush.Accent}" BorderThickness="1"
+                                Background="{DynamicResource Argos.Brush.SelectionFill}" />
+                        <Border x:Name="HoverLayer" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.SelectionFillHover}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Chip clicable (docs/DISENO.md §7.4): alto 32, radio 4, como el chip inactivo. -->
+    <Style x:Key="Argos.Chip.Button" TargetType="Button">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                          HorizontalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{DynamicResource Argos.Brush.ControlHover}" />
+                            <Setter TargetName="Bd" Property="BorderBrush"
+                                    Value="{DynamicResource Argos.Brush.StrokeField}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background"
+                                    Value="{DynamicResource Argos.Brush.ControlPressed}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Segmento ✕ del chip activo (docs/DISENO.md §7.4, §14.1.5): 28×32 con placa 20×20 radio 2 y foco Inset. -->
+    <Style x:Key="Argos.Chip.Remove" TargetType="Button">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Inset}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverPlate" Width="20" Height="20" CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                        <Border x:Name="PressedPlate" Width="20" Height="20" CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPlate" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPlate" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedPlate" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.TextField" TargetType="TextBox">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeField}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.ControlHover}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                            <Setter TargetName="Bd" Property="BorderThickness" Value="2" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Campo de la búsqueda: solo PART_ContentHost, sin Border ni Background propios
+         (docs/DISENO.md §8.2.4.1). Los estados los pinta el contenedor. -->
+    <Style x:Key="Argos.SearchField" TargetType="TextBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Argos.Brush.AccentText}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid Background="Transparent">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                      Background="Transparent" BorderThickness="0"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden"
+                                      VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter Property="CaretBrush" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Contenedor de la búsqueda: pone fondo, borde y todos los estados (docs/DISENO.md §8.2.4.1).
+         El foco y el deshabilitado del campo se leen por Tag (la vista fija Tag = SearchInput), porque
+         un ElementName no cruza el diccionario. Alto 40, radio 4; relleno 1 en reposo / 0 con foco,
+         para que al engordar el borde a 2 px el contenido no se desplace. -->
+    <Style x:Key="Argos.SearchContainer" TargetType="Border">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="1" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeField}" />
+            </Trigger>
+            <DataTrigger Binding="{Binding Tag.IsKeyboardFocusWithin, RelativeSource={RelativeSource Self}}" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="Padding" Value="0" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag.IsEnabled, RelativeSource={RelativeSource Self}}" Value="False">
+                <Setter Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Desplegable, sus opciones y casilla (docs/DISENO.md §7.3 y §7.9). Estilos IMPLÍCITOS:
+         cualquier ComboBox/CheckBox de la app toma los colores del tema activo sin depender del
+         tema Fluent del sistema, que en algunos equipos deja los controles de serie con el texto
+         del tema claro sobre el fondo oscuro de Argos (tarea 93). El Expander de Ajustes usa el
+         estilo con clave Argos.Expander para no tocar las secciones de «Datos de la foto». -->
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeField}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid x:Name="TemplateRoot">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="36" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="Bd" Grid.ColumnSpan="2" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <ContentPresenter x:Name="SelectionPresenter" Grid.Column="0"
+                                          Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}"
+                                          VerticalAlignment="Center" IsHitTestVisible="False" />
+                        <ToggleButton x:Name="ToggleButton" Grid.ColumnSpan="2" Focusable="False" ClickMode="Press"
+                                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                      Background="Transparent" BorderThickness="0"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Grid Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="36" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="1" Text="{StaticResource Argos.Glyph.ChevronDown}"
+                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Visibility="Hidden"
+                                 Margin="{TemplateBinding Padding}"
+                                 Background="Transparent" BorderThickness="0"
+                                 Foreground="{TemplateBinding Foreground}"
+                                 CaretBrush="{TemplateBinding Foreground}"
+                                 SelectionBrush="{DynamicResource Argos.Brush.Accent}"
+                                 FontFamily="{TemplateBinding FontFamily}"
+                                 FontSize="{TemplateBinding FontSize}"
+                                 IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 VerticalContentAlignment="Center">
+                            <TextBox.Template>
+                                <ControlTemplate TargetType="TextBox">
+                                    <ScrollViewer x:Name="PART_ContentHost" Background="Transparent"
+                                                  BorderThickness="0" VerticalAlignment="Center" />
+                                </ControlTemplate>
+                            </TextBox.Template>
+                        </TextBox>
+                        <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom"
+                               PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                               IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                               PopupAnimation="Fade" Focusable="False" HorizontalOffset="-12">
+                            <Border Margin="12,4,12,20" CornerRadius="{StaticResource Argos.Radius.Overlay}"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Background="{DynamicResource Argos.Brush.Card}"
+                                    BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                                    Effect="{DynamicResource Argos.Shadow.Flyout}">
+                                <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEditable" Value="True">
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SelectionPresenter" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.ControlHover}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.ControlHover}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.SelectionFill}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="MinHeight" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="Box" Width="20" Height="20" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="Transparent" BorderThickness="1"
+                                BorderBrush="{DynamicResource Argos.Brush.StrokeField}"
+                                VerticalAlignment="Center" SnapsToDevicePixels="True">
+                            <TextBlock x:Name="Mark" Text="{StaticResource Argos.Glyph.Check}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       Foreground="{DynamicResource Argos.Brush.OnAccent}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Visibility="Collapsed" />
+                        </Border>
+                        <ContentPresenter Grid.Column="1" Margin="8,0,0,0"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Argos.Brush.Accent}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Expander" TargetType="Expander">
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <StackPanel>
+                        <ToggleButton IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                      HorizontalAlignment="Stretch" Cursor="Arrow" Focusable="True"
+                                      FocusVisualStyle="{StaticResource Argos.FocusVisual}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Grid Background="Transparent" MinHeight="{StaticResource Argos.Height.SectionHeader}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentPresenter VerticalAlignment="Center"
+                                                          Content="{Binding Header, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          ContentTemplate="{Binding HeaderTemplate, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          ContentTemplateSelector="{Binding HeaderTemplateSelector, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          ContentStringFormat="{Binding HeaderStringFormat, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          TextElement.FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          TextElement.FontWeight="{Binding FontWeight, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          RecognizesAccessKey="True" />
+                                        <TextBlock x:Name="Chevron" Grid.Column="1" Margin="8,0,0,0"
+                                                   Text="{StaticResource Argos.Glyph.ChevronRight}"
+                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Chevron" Property="Text" Value="{StaticResource Argos.Glyph.ChevronDown}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <Border x:Name="ExpandSite" Visibility="Collapsed" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Content" />
+                        </Border>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Tab" TargetType="RadioButton">
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverLayer" CornerRadius="4" Margin="2,6"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Margin="12,0">
+                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0" />
+                            <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}" />
+                        </StackPanel>
+                        <Border x:Name="Indicator" Height="3" Width="16" CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                                Background="{DynamicResource Argos.Brush.Accent}"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                Margin="0,0,0,2" Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+                            <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Acción con el aspecto de una pestaña pero sin estado marcado (botón «Entrevista»). -->
+    <Style x:Key="Argos.TabAction" TargetType="Button">
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverLayer" CornerRadius="4" Margin="2,6"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Margin="12,0">
+                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0" />
+                            <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}" />
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Argos.Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Card}" />
+        <Setter Property="Effect" Value="{DynamicResource Argos.Shadow.Card}" />
+    </Style>
+
+    <!-- Slider de Argos (docs/DISENO.md §7): pista de 4 px, tramo recorrido y pulgar en acento. -->
+    <Style TargetType="Slider">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid VerticalAlignment="Center" Background="Transparent">
+                        <Border Height="4" CornerRadius="2"
+                                Background="{DynamicResource Argos.Brush.StrokeControl}" />
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Height="4" CornerRadius="2"
+                                                    Background="{DynamicResource Argos.Brush.Accent}" />
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Width="24" Height="32">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Grid Background="Transparent">
+                                                <Border Width="10" Height="20"
+                                                        CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                                        Background="{DynamicResource Argos.Brush.Accent}"
+                                                        BorderBrush="{DynamicResource Argos.Brush.Card}" BorderThickness="1"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                <Border x:Name="HoverLayer" Width="10" Height="20"
+                                                        CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                                        Background="{DynamicResource Argos.Brush.AccentHover}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                                                <Border x:Name="PressedLayer" Width="10" Height="20"
+                                                        CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                                        Background="{DynamicResource Argos.Brush.AccentPressed}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
+                                            </Grid>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+                                                </Trigger>
+                                                <Trigger Property="IsDragging" Value="True">
+                                                    <Setter TargetName="PressedLayer" Property="Opacity" Value="1" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Height="4" Background="Transparent" />
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Menús (docs/DISENO.md §7.11). Estilos IMPLÍCITOS: valen para todo menú, declarado en XAML o
+         creado en código, y para los submenús. El Popup de un menú hereda la tipografía de su
+         PlacementTarget; si este es un `Argos.Button.Icon` (familia Segoe Fluent Icons) el texto sale
+         en cuadrados. Por eso la familia, el tamaño y el color se fijan con Setter en `ContextMenu`,
+         en `MenuItem` (los submenús abren otro Popup) y en `ToolTip` (otro Popup con la misma
+         herencia): el Setter gana a la herencia. -->
+
+    <!-- Aspecto del borde de un menú, compartido por el `ContextMenu` y por el submenú. -->
+    <Style x:Key="Argos.Menu.Frame" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Overlay}" />
+        <Setter Property="Effect" Value="{DynamicResource Argos.Shadow.Flyout}" />
+        <Setter Property="Margin" Value="12,4,12,20" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style TargetType="{x:Type ContextMenu}">
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MinWidth" Value="{StaticResource Argos.Width.MenuMin}" />
+        <Setter Property="MaxWidth" Value="{StaticResource Argos.Width.MenuMax}" />
+        <Setter Property="HasDropShadow" Value="False" />
+        <Setter Property="HorizontalOffset" Value="-12" />
+        <Setter Property="VerticalOffset" Value="-4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ContextMenu}">
+                    <Border Style="{StaticResource Argos.Menu.Frame}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"
+                                      MaxHeight="{Binding Source={x:Static SystemParameters.PrimaryScreenHeight}, Converter={StaticResource Argos.Subtract}, ConverterParameter=48}">
+                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!-- Apertura: opacidad 0→1 con el spline del tema. Solo valores literales/StaticResource
+                 (un DynamicResource dentro del Storyboard lo dejaría no congelable y tumbaría Argos).
+                 Con las animaciones de área de cliente desactivadas no se anima: el menú aparece
+                 opaco de golpe. Un EventTrigger no admite condiciones, de ahí el MultiDataTrigger. -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsOpen, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Source={x:Static SystemParameters.ClientAreaAnimation}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity"
+                                                           Duration="{StaticResource Argos.Duration.Fast}">
+                                <SplineDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <SplineDoubleKeyFrame KeyTime="0:0:0.167" Value="1"
+                                                      KeySpline="{StaticResource Argos.Spline.Decelerate}" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type MenuItem}">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type MenuItem}">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Highlight" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0"
+                                IsHitTestVisible="False" />
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="32" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="CheckGlyph" Grid.Column="0"
+                                       Text="{StaticResource Argos.Glyph.Check}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       Foreground="{DynamicResource Argos.Brush.AccentText}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Visibility="Collapsed" />
+
+                            <ContentPresenter x:Name="IconHost" Grid.Column="0" ContentSource="Icon"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                            <ContentPresenter x:Name="HeaderHost" Grid.Column="2" ContentSource="Header"
+                                              RecognizesAccessKey="True" VerticalAlignment="Center"
+                                              TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"
+                                              TextElement.Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                        <Setter Property="TextWrapping" Value="NoWrap" />
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+
+                            <TextBlock x:Name="Shortcut" Grid.Column="4"
+                                       Text="{TemplateBinding InputGestureText}"
+                                       FontFamily="{StaticResource Argos.Font.Small}" FontSize="12"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                       Margin="12,0,0,0" VerticalAlignment="Center" />
+
+                            <TextBlock x:Name="Chevron" Grid.Column="5"
+                                       Text="{StaticResource Argos.Glyph.ChevronRight}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                       Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                        </Grid>
+
+                        <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False"
+                               IsOpen="{TemplateBinding IsSubmenuOpen}"
+                               Placement="Right" HorizontalOffset="-16" VerticalOffset="-4"
+                               PopupAnimation="Fade">
+                            <Border Style="{StaticResource Argos.Menu.Frame}"
+                                    MinWidth="{StaticResource Argos.Width.MenuMin}"
+                                    MaxWidth="{StaticResource Argos.Width.MenuMax}">
+                                <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"
+                                              MaxHeight="{Binding Source={x:Static SystemParameters.PrimaryScreenHeight}, Converter={StaticResource Argos.Subtract}, ConverterParameter=48}">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasItems" Value="True">
+                            <Setter TargetName="Chevron" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="CheckGlyph" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="IconHost" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Highlight" Property="Opacity" Value="1" />
+                            <Setter TargetName="Shortcut" Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+                            <Setter TargetName="Chevron" Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Highlight" Property="Background" Value="{DynamicResource Argos.Brush.FillSubtlePressed}" />
+                            <Setter TargetName="Highlight" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Highlight" Property="Opacity" Value="0" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter TargetName="CheckGlyph" Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter TargetName="Shortcut" Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                            <Setter TargetName="Chevron" Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Rectangle Height="1" Fill="{DynamicResource Argos.Brush.StrokeSubtle}" Margin="-4,4" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type ToolTip}">
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <!-- ===== Fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §4) ===== -->
+
+    <!-- Caja común de un grupo de filtros: alto 32, radio 4, borde 1. El estado activo lo pone
+         cada grupo con un DataTrigger sobre su propiedad Is*Active. -->
+    <Style x:Key="Argos.FilterGroup" TargetType="Border">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <!-- Celda de filtro conmutable: alto 30, placa de puntero/pulsado a 2 px y barra de marcada
+         16×3. El contenido (glifo o punto de color) lo pone cada grupo. -->
+    <Style x:Key="Argos.FilterCell" TargetType="ToggleButton">
+        <Setter Property="Width" Value="{StaticResource Argos.Filter.Cell}" />
+        <Setter Property="Height" Value="{StaticResource Argos.Filter.CellHeight}" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Inset}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverLayer" Margin="2"
+                                CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="PressedLayer" Margin="2"
+                                CornerRadius="{StaticResource Argos.Radius.Nested}"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                        <Border x:Name="Indicator" Width="16" Height="3"
+                                CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                                Background="{DynamicResource Argos.Brush.Accent}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
+                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedLayer" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Indicator" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Indicator" Property="Opacity" Value="0" />
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="0" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Variante estrecha de la celda para estrellas y colores. -->
+    <Style x:Key="Argos.FilterCell.Series" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
+        <Setter Property="Width" Value="{StaticResource Argos.Filter.CellSeries}" />
+    </Style>
+
+    <!-- Botón compacto 32×32 con placa 28×28 (acciones al final de la fila de filtros, §4.4). -->
+    <Style x:Key="Argos.Button.IconCompact" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverLayer" Width="28" Height="28"
+                                CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="PressedLayer" Width="28" Height="28"
+                                CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedLayer" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="0" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Segmentado compacto «Todas · Alguna» (§4.7): alto 32, el elegido con placa y barra. -->
+    <Style x:Key="Argos.Segmented.Compact" TargetType="ToggleButton">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Inset}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="SelectionLayer" Margin="1" CornerRadius="3"
+                                Background="{DynamicResource Argos.Brush.SelectionFill}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="HoverLayer" Margin="1" CornerRadius="3"
+                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                                Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontSize="14" />
+                        <Border x:Name="Indicator" Width="16" Height="3"
+                                CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                                Background="{DynamicResource Argos.Brush.Accent}"
+                                Opacity="0" IsHitTestVisible="False"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                            <Setter TargetName="Indicator" Property="Opacity" Value="1" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Contenedor del segmentado «Todas · Alguna»: caja Card con borde StrokeControl. -->
+    <Style x:Key="Argos.Segmented.Compact.Group" TargetType="Border">
+        <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
+        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+</ResourceDictionary>

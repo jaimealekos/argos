@@ -1,0 +1,196 @@
+<UserControl x:Class="Argos.App.Home.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:home="clr-namespace:Argos.App.Home">
+    <UserControl.Resources>
+        <Style x:Key="Argos.Home.CardButton" TargetType="Button">
+            <Setter Property="Width" Value="{StaticResource Argos.Home.CoverWidth}" />
+            <Setter Property="Height" Value="{StaticResource Argos.Home.CardHeight}" />
+            <Setter Property="Margin" Value="0,0,24,24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12" ClipToBounds="True"
+                                Effect="{DynamicResource Argos.Shadow.Card}">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="Shift" Y="0" />
+                            </Border.RenderTransform>
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Effect" Value="{DynamicResource Argos.Shadow.CardHover}" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Shift" Storyboard.TargetProperty="Y"
+                                                             To="-2" Duration="{StaticResource Argos.Duration.Fast}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Shift" Storyboard.TargetProperty="Y"
+                                                             To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Effect" Value="{DynamicResource Argos.Shadow.Card}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Argos.Home.AddButton" TargetType="Button">
+            <Setter Property="Width" Value="{StaticResource Argos.Home.CoverWidth}" />
+            <Setter Property="Height" Value="{StaticResource Argos.Home.CardHeight}" />
+            <Setter Property="Margin" Value="0,0,24,24" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Rectangle x:Name="Outline" RadiusX="12" RadiusY="12" StrokeThickness="2"
+                                       Stroke="{DynamicResource Argos.Brush.StrokeField}"
+                                       StrokeDashArray="4 4" Fill="Transparent" />
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Outline" Property="Fill" Value="{DynamicResource Argos.Brush.FillSubtleHover}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Argos.Home.ReadOnlyCheck" TargetType="CheckBox"
+               BasedOn="{StaticResource {x:Type CheckBox}}">
+            <!-- Pequeña: la plantilla fija la casilla en 20 px, así que se escala entera al 75 %. -->
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="20" />
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="0.75" ScaleY="0.75" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
+            <Setter Property="ToolTip" Value="En este ordenador, la colección se abre sin permitir cambios." />
+        </Style>
+
+        <DataTemplate x:Key="Argos.Home.CardContent" DataType="{x:Type home:CollectionCard}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Height="{StaticResource Argos.Home.CoverHeight}"
+                      Background="{DynamicResource Argos.Brush.Sunken}">
+                    <Image Source="{Binding CustomCover}" Stretch="UniformToFill"
+                           Visibility="{Binding HasCustomCover, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    <ItemsControl ItemsSource="{Binding Covers}"
+                                  Visibility="{Binding HasCustomCover, Converter={StaticResource Argos.BoolToVisibilityInverted}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <home:MosaicPanel Gap="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding}" Stretch="UniformToFill" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                               Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="{Binding HasCovers, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                </Grid>
+
+                <!-- Casilla al pie de la tarjeta, fuera de la foto (tarea 106), con aire arriba y abajo (tarea 107). El fondo transparente
+                     recoge los clics para que no abran la colección. -->
+                <Border Grid.Row="2" Background="Transparent" Margin="16,10,16,14"
+                        HorizontalAlignment="Left"
+                        MouseLeftButtonDown="OnReadOnlyChipClick" MouseLeftButtonUp="OnReadOnlyChipClick"
+                        Visibility="{Binding DataContext.IsOrdering, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Argos.BoolToVisibilityInverted}}">
+                    <CheckBox Style="{StaticResource Argos.Home.ReadOnlyCheck}"
+                              Content="Solo lectura"
+                              IsChecked="{Binding ReadOnly, Mode=OneWay}"
+                              Command="{Binding DataContext.ToggleReadOnlyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              CommandParameter="{Binding}"
+                              AutomationProperties.Name="Abrir la colección en solo lectura" />
+                </Border>
+
+                <Grid Grid.Row="1" Margin="16,16,16,4">
+                    <StackPanel VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource Argos.Text.Subtitle}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding PhotosText}" Style="{StaticResource Argos.Text.Body}"
+                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding Path}" Style="{StaticResource Argos.Text.Caption}"
+                                   TextTrimming="CharacterEllipsis" Margin="0,4,0,0" ToolTip="{Binding Path}" />
+                        <TextBlock Text="{Binding LastOpenedText}" Style="{StaticResource Argos.Text.Caption}"
+                                   Margin="0,4,0,0" />
+                        <TextBlock Text="No se encuentra la carpeta. ¿Está conectado el disco?"
+                                   Style="{StaticResource Argos.Text.Caption}" Foreground="{DynamicResource Argos.Brush.Warning}"
+                                   TextWrapping="Wrap" Margin="0,4,0,0"
+                                   Visibility="{Binding Available, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                    </StackPanel>
+
+                    <Button x:Name="MoreButton" Tag="{Binding}" Click="OnMoreClick"
+                            Style="{StaticResource Argos.Button.Icon}" Content="&#xE712;"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-8,-8,0"
+                            ToolTip="Más acciones" AutomationProperties.Name="Más acciones"
+                            IsEnabled="{Binding DataContext.IsOrdering, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Argos.InverseBool}}"
+                            Visibility="{Binding Available, Converter={StaticResource Argos.BoolToVisibility}}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource Argos.Brush.Window}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="1120" HorizontalAlignment="Center" Margin="32,48,32,32">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Argos" Style="{StaticResource Argos.Text.TitleLarge}" />
+                        <TextBlock Text="Tus colecciones de fotos" Style="{StaticResource Argos.Text.BodyLarge}"
+                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <ToggleButton x:Name="OrderButton" Style="{StaticResource Argos.Button.IconToggle}"
+                                      Content="{StaticResource Argos.Glyph.Sort}"
+                                      IsChecked="{Binding IsOrdering}"
+                                      ToolTip="Ordenar colecciones" AutomationProperties.Name="Ordenar colecciones"
+                                      Margin="0,0,8,0" />
+                        <Button x:Name="SettingsButton" Click="OnSettingsClick"
+                                Style="{StaticResource Argos.Button.Icon}" Content="&#xE713;"
+                                ToolTip="Ajustes" AutomationProperties.Name="Ajustes" />
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel x:Name="CardsPanel" Margin="0,32,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

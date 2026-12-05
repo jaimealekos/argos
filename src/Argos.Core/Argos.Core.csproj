@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Argos.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
+    <PackageReference Include="NAudio.Lame" Version="2.1.0" />
+    <PackageReference Include="System.Numerics.Tensors" Version="10.0.11" />
+    <PackageReference Include="NAudio" Version="2.4.0" />
+    <PackageReference Include="PDFsharp" Version="6.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Argos.Engine.Protocol\Argos.Engine.Protocol.csproj" />
+    <ProjectReference Include="..\Argos.Transcriber.Protocol\Argos.Transcriber.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Argos.Core.Tests" />
+  </ItemGroup>
+
+</Project>

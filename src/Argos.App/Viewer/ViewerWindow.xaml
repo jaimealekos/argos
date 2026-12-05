@@ -1,0 +1,220 @@
+<Window x:Class="Argos.App.Viewer.ViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewer="clr-namespace:Argos.App.Viewer"
+        xmlns:audio="clr-namespace:Argos.App.Audio"
+        Title="Visor" WindowStyle="None" WindowState="Maximized" ResizeMode="NoResize"
+        Background="{DynamicResource Argos.Brush.Viewer.Background}"
+        FontFamily="{StaticResource Argos.Font.Text}"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Argos;component/Theme/Colors.Dark.xaml" />
+                <ResourceDictionary Source="/Argos;component/Theme/Colors.Shared.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="ViewerPlate" TargetType="Button">
+                <Setter Property="Width" Value="48" />
+                <Setter Property="Height" Value="96" />
+                <Setter Property="Background" Value="{DynamicResource Argos.Brush.Viewer.Plate}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Icons}" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background"
+                                            Value="{DynamicResource Argos.Brush.Viewer.ButtonHover}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background"
+                                            Value="{DynamicResource Argos.Brush.Viewer.ButtonPressed}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid x:Name="Root">
+        <viewer:ZoomPanImage x:Name="Canvas" Focusable="True" FocusVisualStyle="{x:Null}"
+                             Source="{Binding Image}"
+                             Faces="{Binding Faces}"
+                             ShowFaces="{Binding ShowFaces}"
+                             SelectedFace="{Binding SelectedFace, Mode=TwoWay}"
+                             ManualFaceDrawn="OnManualFaceDrawn"
+                             FaceInvoked="OnFaceInvoked"
+                             FaceMoved="OnFaceMoved"
+                             ZoomChanged="OnZoomChanged" />
+
+        <!-- Estado de error de imagen. -->
+        <StackPanel x:Name="ErrorPanel" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Visibility="Collapsed" MaxWidth="420">
+            <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                       Foreground="#C4BCAF" HorizontalAlignment="Center" />
+            <TextBlock x:Name="ErrorText" Text="No se puede mostrar esta foto" Foreground="#F2EDE4"
+                       FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,0"
+                       TextWrapping="Wrap" TextAlignment="Center" />
+            <Button x:Name="ErrorOpenButton" Content="Abrir en editor externo" Margin="0,24,0,0"
+                    Style="{StaticResource Argos.Button.Secondary}" HorizontalAlignment="Center"
+                    Command="{Binding OpenInEditorCommand}" />
+        </StackPanel>
+
+        <!-- Botón de notas de audio, arriba a la izquierda (tarea 129). -->
+        <Button x:Name="AudioButton"
+                Width="28" Height="28" Padding="0" Margin="16"
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                Click="OnAudioClick" ToolTip="Notas de audio (A)"
+                AutomationProperties.Name="Notas de audio" Visibility="Collapsed">
+            <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource Argos.BadgeButton}">
+                    <Setter Property="Background" Value="{DynamicResource Argos.Brush.Audio.BadgeBack}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=AudioStripControl}" Value="Visible">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.OnAccent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+            <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="14"
+                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                       VerticalAlignment="Center" />
+        </Button>
+
+        <!-- Reproductor acoplado abajo, sobre fondo oscuro translúcido. -->
+        <audio:AudioStrip x:Name="AudioStripControl" VerticalAlignment="Bottom" Height="220"
+                          Margin="0,0,0,104" Visibility="Collapsed" />
+
+        <!-- Barra superior: el degradado oscuro cubre 96 px para que el subtítulo se lea sobre la foto. -->
+        <Border x:Name="TopBar" VerticalAlignment="Top" Height="96"
+                Background="{DynamicResource Argos.Brush.Viewer.ScrimTop}" Padding="8,0">
+            <Grid Height="64" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="&#xE72B;" Style="{StaticResource Argos.Button.Icon}"
+                            Command="{Binding CloseCommand}" ToolTip="Volver (Esc)"
+                            AutomationProperties.Name="Volver" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}" Foreground="#F2EDE4" FontWeight="SemiBold"
+                                   FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="560">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="6" Opacity="0.6" Color="Black"
+                                                  Direction="270" ShadowDepth="0" />
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Subtitle}" Foreground="#C4BCAF" FontSize="12"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="560">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="6" Opacity="0.6" Color="Black"
+                                                  Direction="270" ShadowDepth="0" />
+                            </TextBlock.Effect>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="FacesButton" Content="&#xE8D4;"
+                            FontFamily="{StaticResource Argos.Font.Icons}" FontSize="20"
+                            Click="OnToggleFacesClick" ToolTip="Caras (F)"
+                            AutomationProperties.Name="Mostrar caras">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource Argos.Button.Icon}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowFaces}" Value="True">
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource Argos.Brush.Viewer.ButtonOn}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="&#xE946;" Style="{StaticResource Argos.Button.Icon}"
+                            Command="{Binding ToggleInfoCommand}" ToolTip="Información (I)"
+                            AutomationProperties.Name="Información" />
+                    <Button x:Name="RotateButton" Content="&#xE7AD;" Style="{StaticResource Argos.Button.Icon}"
+                            Click="OnRotateClick" ToolTip="Girar"
+                            AutomationProperties.Name="Girar la foto" />
+                    <Button Content="&#xE8A7;" Style="{StaticResource Argos.Button.Icon}"
+                            Command="{Binding OpenInEditorCommand}" ToolTip="Abrir en editor externo"
+                            AutomationProperties.Name="Abrir en editor externo" />
+                    <Button x:Name="MoreButton" Content="&#xE712;" Style="{StaticResource Argos.Button.Icon}"
+                            Click="OnMoreClick" ToolTip="Más"
+                            AutomationProperties.Name="Más acciones" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Anterior y siguiente. -->
+        <Button x:Name="PreviousPlate" Content="&#xE76B;" Style="{StaticResource ViewerPlate}"
+                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="16,0,0,0"
+                Command="{Binding PreviousCommand}" ToolTip="Foto anterior (flecha izquierda)" Focusable="False"
+                AutomationProperties.Name="Foto anterior" />
+        <Button x:Name="NextPlate" Content="&#xE76C;" Style="{StaticResource ViewerPlate}"
+                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0"
+                Command="{Binding NextCommand}" ToolTip="Foto siguiente (flecha derecha)" Focusable="False"
+                AutomationProperties.Name="Foto siguiente" />
+
+        <!-- Indicador de zoom (docs/DISENO.md §8.3, §14.1.2): insignia grande, ya no píldora. -->
+        <Border x:Name="ZoomPill" Style="{StaticResource Argos.Badge.Large}"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,104" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="ZoomText" Text="100 %" Style="{StaticResource Argos.Text.BodyStrong}"
+                       Foreground="White" VerticalAlignment="Center" />
+        </Border>
+
+        <!-- Panel de información. -->
+        <Border x:Name="InfoPane" Width="352" HorizontalAlignment="Right"
+                Background="{DynamicResource Argos.Brush.Interview.Panel}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1,0,0,0"
+                Visibility="{Binding ShowInfo, Converter={StaticResource Argos.BoolToVisibility}}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20">
+                    <TextBlock Text="Información" Style="{StaticResource Argos.Text.Subtitle}"
+                               Foreground="#F2EDE4" />
+
+                    <TextBlock Text="{Binding FileName}" Foreground="#F2EDE4" FontSize="14" FontWeight="SemiBold"
+                               Margin="0,16,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Subtitle}" Foreground="#C4BCAF" FontSize="12" Margin="0,8,0,0"
+                               TextWrapping="Wrap" />
+
+                    <TextBlock Text="Personas" Style="{StaticResource Argos.Text.CaptionStrong}"
+                               Foreground="#C4BCAF" Margin="0,20,0,4" />
+                    <TextBlock Text="{Binding PeopleText}" Foreground="#F2EDE4" FontSize="14" TextWrapping="Wrap"
+                               Visibility="{Binding PeopleText, Converter={StaticResource Argos.NullToVisibility}}" />
+                    <TextBlock Text="Nadie identificado todavía" Foreground="#C4BCAF" FontSize="14" TextWrapping="Wrap"
+                               Visibility="{Binding PeopleText, Converter={StaticResource Argos.NullToVisibilityInverted}}" />
+
+                    <TextBlock Text="Valoración y escoger" Style="{StaticResource Argos.Text.CaptionStrong}"
+                               Foreground="#C4BCAF" Margin="0,20,0,4" />
+                    <TextBlock x:Name="InfoRating" Foreground="#F2EDE4" FontSize="14" />
+                    <TextBlock x:Name="InfoPick" Foreground="#C4BCAF" FontSize="12" Margin="0,4,0,0" />
+
+                    <TextBlock Text="Color" Style="{StaticResource Argos.Text.CaptionStrong}"
+                               Foreground="#C4BCAF" Margin="0,20,0,4" />
+                    <TextBlock x:Name="InfoColor" Foreground="#C4BCAF" FontSize="12" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Tira de miniaturas. -->
+        <viewer:Filmstrip x:Name="Strip" VerticalAlignment="Bottom"
+                          CurrentIndex="{Binding Index}" />
+    </Grid>
+</Window>

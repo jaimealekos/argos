@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+.vs/
+/models/
+*.db-wal
+*.db-shm
+TestResults/
+tests/Argos.App.VisualTests/out/
+/dist/

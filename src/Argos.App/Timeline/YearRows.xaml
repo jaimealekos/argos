@@ -1,0 +1,200 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:timeline="clr-namespace:Argos.App.Timeline">
+    <!-- Filas de año compartidas por la Línea temporal y la ficha de persona
+         (docs/diseno-grafico/tarea-38-linea-temporal.md §5 y tarea-57-ficha-persona.md §3.3). -->
+
+    <!-- Fila de año (docs/diseno-grafico/tarea-38-linea-temporal.md §5.2). -->
+    <DataTemplate x:Key="Argos.Timeline.YearRow" DataType="{x:Type timeline:TimelineRow}">
+        <Grid x:Name="Row" Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
+              AutomationProperties.Name="{Binding AccessibleName}">
+            <Grid Margin="{StaticResource Argos.Tree.Plate}">
+                <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                <Border x:Name="PressedLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
+                <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                        HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
+            </Grid>
+            <Grid Margin="16,0,12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource Argos.Years.LabelColumn}" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="YearCount" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding YearText}" Style="{StaticResource Argos.Text.TimelineYear}"
+                           VerticalAlignment="Center" />
+                <Border Grid.Column="2" x:Name="Track" Background="Transparent">
+                    <Border x:Name="Bar" Height="{StaticResource Argos.Years.BarHeight}" HorizontalAlignment="Left"
+                            VerticalAlignment="Center" CornerRadius="{StaticResource Argos.Years.BarRadius}"
+                            Background="{DynamicResource Argos.Brush.ChartBar}">
+                        <Border.Width>
+                            <MultiBinding Converter="{StaticResource Argos.DensityToLength}">
+                                <Binding Path="Density" />
+                                <Binding Path="ActualWidth" ElementName="Track" />
+                            </MultiBinding>
+                        </Border.Width>
+                    </Border>
+                </Border>
+                <TextBlock Grid.Column="4" Text="{Binding CountText}" Style="{StaticResource Argos.Text.Counter}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Row}" Value="True">
+                <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                <Setter TargetName="HoverLayer" Property="Background" Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+                <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Argos.Brush.Accent}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsInSelectedDecade}" Value="True">
+                <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Argos.Brush.Accent}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Cabecera de década (§5.3). También pinta «Todos los años» en la ficha de persona. -->
+    <DataTemplate x:Key="Argos.Timeline.DecadeRow" DataType="{x:Type timeline:TimelineRow}">
+        <Grid Height="Auto" Background="Transparent" AutomationProperties.Name="{Binding AccessibleName}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Height="{StaticResource Argos.Space.12}"
+                    Visibility="{Binding TopGap, Converter={StaticResource Argos.BoolToVisibility}}" />
+            <Grid x:Name="Row" Grid.Row="1" Height="{StaticResource Argos.Height.DecadeRow}" Background="Transparent">
+                <Grid Margin="{StaticResource Argos.Tree.Plate}">
+                    <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                    <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                    <Border x:Name="PressedLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
+                    <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                            HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
+                </Grid>
+                <Grid Margin="16,0,12,0">
+                    <TextBlock Text="{Binding DecadeText}" Style="{StaticResource Argos.Text.CaptionStrong}"
+                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding CountText}" Style="{StaticResource Argos.Text.Counter}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Row}" Value="True">
+                <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                <Setter TargetName="HoverLayer" Property="Background" Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Año sin fotos (§5.4). -->
+    <DataTemplate x:Key="Argos.Timeline.EmptyYearRow" DataType="{x:Type timeline:TimelineRow}">
+        <Grid Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
+              AutomationProperties.Name="{Binding AccessibleName}">
+            <TextBlock Margin="16,0,12,0" Text="{Binding YearText}" Style="{StaticResource Argos.Text.TimelineYear}"
+                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" VerticalAlignment="Center" />
+        </Grid>
+    </DataTemplate>
+
+    <!-- Hueco plegado (§5.4). -->
+    <DataTemplate x:Key="Argos.Timeline.GapRow" DataType="{x:Type timeline:TimelineRow}">
+        <Grid Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
+              AutomationProperties.Name="{Binding AccessibleName}">
+            <TextBlock Margin="16,0,12,0" Text="{Binding GapText}" Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+        </Grid>
+    </DataTemplate>
+
+    <!-- Década sin fotos (§5.4). -->
+    <DataTemplate x:Key="Argos.Timeline.EmptyDecadeRow" DataType="{x:Type timeline:TimelineRow}">
+        <Grid Height="Auto" Background="Transparent" AutomationProperties.Name="{Binding AccessibleName}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Height="{StaticResource Argos.Space.12}"
+                    Visibility="{Binding TopGap, Converter={StaticResource Argos.BoolToVisibility}}" />
+            <TextBlock Grid.Row="1" Height="{StaticResource Argos.Height.YearRow}" Margin="16,0,12,0"
+                       Text="{Binding DecadeText}" Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" VerticalAlignment="Center" />
+        </Grid>
+    </DataTemplate>
+
+    <!-- «Sin fecha»: en la Línea temporal va fija al pie; en la ficha, dentro del desplazamiento
+         (tarea-57-ficha-persona.md §3.3). El contendor decide dónde colocarla. -->
+    <DataTemplate x:Key="Argos.Timeline.UndatedFooter" DataType="{x:Type timeline:TimelineRow}">
+        <Grid Background="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Height="1" Margin="16,4,12,4"
+                    Background="{DynamicResource Argos.Brush.StrokeSubtle}" />
+            <Grid x:Name="Row" Grid.Row="1" Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
+                  AutomationProperties.Name="{Binding AccessibleName}">
+                <Grid Margin="{StaticResource Argos.Tree.Plate}">
+                    <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                    <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                    <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                            HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
+                </Grid>
+                <Grid Margin="16,0,12,0">
+                    <TextBlock Text="{Binding YearText}" Style="{StaticResource Argos.Text.TimelineYear}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding CountText}" Style="{StaticResource Argos.Text.Counter}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Row}" Value="True">
+                <Setter TargetName="HoverLayer" Property="Opacity" Value="1" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                <Setter TargetName="HoverLayer" Property="Background" Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <timeline:TimelineRowTemplateSelector x:Key="Argos.Timeline.RowTemplate"
+        YearTemplate="{StaticResource Argos.Timeline.YearRow}"
+        DecadeTemplate="{StaticResource Argos.Timeline.DecadeRow}"
+        EmptyYearTemplate="{StaticResource Argos.Timeline.EmptyYearRow}"
+        GapTemplate="{StaticResource Argos.Timeline.GapRow}"
+        EmptyDecadeTemplate="{StaticResource Argos.Timeline.EmptyDecadeRow}" />
+
+    <!-- Contenedor de fila: sin resalte propio (la placa la pone la fila). -->
+    <Style x:Key="Argos.Timeline.RowItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Row}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Grid Background="Transparent">
+                        <ContentPresenter />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsInteractive}" Value="True">
+                <Setter Property="Cursor" Value="Hand" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsInteractive}" Value="False">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

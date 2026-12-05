@@ -1,0 +1,62 @@
+# Argos
+
+Gestor de colecciones fotográficas para Windows 11, pensado para archivos familiares extensos: negativos escaneados, diapositivas y fotos digitales de varias décadas. Organiza por carpetas y por fecha, reconoce caras, sitúa las fotos en un mapa y permite grabar y transcribir el relato oral asociado a cada imagen. Todo el procesamiento es local.
+
+## Principios
+
+- **Los originales no se tocan.** Argos nunca mueve, renombra, borra ni modifica los píxeles de una foto.
+- **Los datos viven en la foto.** Fecha, valoración, color, etiquetas, personas y lugar se escriben en los metadatos del propio fichero (EXIF/XMP, mediante ExifTool), con copia de seguridad previa. En RAW, en un `.xmp` adjunto.
+- **La colección es portable.** Todo lo que Argos genera (catálogo, miniaturas, caras, audio) se guarda en `_argos\` dentro de la carpeta de la colección, con rutas relativas.
+- **Sin nube.** El reconocimiento facial, la búsqueda por contenido y la transcripción se ejecutan en el equipo. Solo el mapa y la descarga opcional del modelo de voz usan la red.
+
+## Funciones
+
+| | |
+|---|---|
+| **Carpetas y línea temporal** | Árbol de carpetas, rejilla de miniaturas y vista previa ajustables. Línea temporal por años y meses. Valoración, escoger y color con los atajos de digiKam. |
+| **Personas y caras** | Detección (SCRFD) y reconocimiento (ArcFace) acelerados por GPU con DirectML. Agrupa caras parecidas para nombrarlas de una vez y sugiere quién es quién. Ficha de cada persona con sus años y con quién aparece. |
+| **Búsqueda** | Por persona, lugar, fecha o contenido de la imagen en lenguaje natural (M-CLIP, multilingüe). Filtros combinables. |
+| **Mapa** | Fotos con GPS agrupadas sobre cartografía con caché local para uso sin conexión. |
+| **Notas de audio y modo entrevista** | Grabación de voz asociada a cada foto. El modo entrevista recorre fotos mientras graba una sesión continua, la trocea por foto y muestra en directo la forma de onda con sus cortes. Transcripción local con Whisper (opcional, ver abajo). |
+| **Negativos** | Carretes con sus datos de película, cámara y revelado, hoja de contactos e impresión. |
+| **Otros** | Importación desde digiKam, detección de duplicados, exportación a JPG, hoja de contactos o PDF, deshacer y rehacer, tema claro y oscuro. |
+
+Formatos: JPEG, HEIC/HEIF, PNG, TIFF, WebP, GIF, BMP y RAW (DNG, ARW, CR2, CR3, NEF, RAF, ORF, RW2).
+
+## Instalación
+
+Descarga `Argos-win11-x64.zip` desde [Releases](../../releases), descomprímelo y ejecuta `Argos.exe`. El paquete incluye .NET, los modelos de caras y de búsqueda, y ExifTool; no requiere instalación. Al no estar firmado, Windows SmartScreen puede pedir confirmación la primera vez.
+
+Requisitos: Windows 11 x64. Una GPU compatible con DirectX 12 acelera el análisis; sin ella funciona en CPU.
+
+### Transcripción de voz
+
+El modelo de Whisper (large-v3, 3,1 GB) no se distribuye con Argos. Se descarga desde **Ajustes → Transcripción de voz**, o desde el aviso que aparece al tener notas pendientes de transcribir. La descarga se puede interrumpir y reanudar, se verifica con su huella SHA-256 y Argos comprueba si hay versiones nuevas. El modelo procede de [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) en Hugging Face.
+
+## Compilación
+
+Requiere el SDK de .NET 10.
+
+```
+powershell -NoProfile -File build.ps1          # compila
+powershell -NoProfile -File build.ps1 -Test    # compila y ejecuta las pruebas
+powershell -NoProfile -File export.ps1         # genera el paquete portable en dist\
+```
+
+Los modelos ONNX de caras y búsqueda no están en el repositorio: se copian a `models\` desde el paquete publicado. `export.ps1` necesita ExifTool (`-ExifToolDir`, o el de una instalación de digiKam).
+
+| Proyecto | Contenido |
+|---|---|
+| `src/Argos.Core` | Catálogo SQLite, escaneo, metadatos, caras, búsqueda, audio. Sin interfaz. |
+| `src/Argos.Engine` | Proceso aparte que ejecuta los modelos ONNX (ONNX Runtime + DirectML). |
+| `src/Argos.Transcriber` | Proceso aparte de transcripción (Whisper.net, Vulkan o CPU). |
+| `src/Argos.App` | Interfaz WPF. |
+| `tests/` | Pruebas unitarias, de integración y visuales. |
+
+## Estado
+
+Versión 0.1, primera publicación. La interfaz está en castellano.
+
+## Licencias de terceros
+
+Whisper (MIT), whisper.cpp (MIT), ONNX Runtime (MIT), ExifTool (Perl Artistic / GPL), modelos de InsightFace (SCRFD, ArcFace: uso no comercial), M-CLIP (MIT). Ver las licencias de cada proyecto.

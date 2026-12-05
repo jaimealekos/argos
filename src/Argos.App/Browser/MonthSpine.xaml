@@ -1,0 +1,32 @@
+<UserControl x:Class="Argos.App.Browser.MonthSpine"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" VerticalAlignment="Bottom" Margin="0,0,0,8"
+             Width="{Binding SpineWidth}" Height="{Binding SpineHeight}">
+    <!-- Lomo de mes (docs/DISENO.md §15.7): misma familia que el lomo de año, más fino y sin el
+         hover de estante. No se enfoca ni responde al clic. -->
+    <Grid Background="Transparent"
+          AutomationProperties.Name="{Binding MonthAutomationName}"
+          AutomationProperties.HeadingLevel="Level3"
+          ToolTip="{Binding MonthToolTip}">
+        <Border CornerRadius="{StaticResource Argos.Radius.Small}"
+                Background="{DynamicResource Argos.Brush.Spine.Fill}" />
+        <Rectangle Width="1" Margin="{StaticResource Argos.MonthSpine.CantoLeftMargin}"
+                   HorizontalAlignment="Left" Fill="{DynamicResource Argos.Brush.Spine.Highlight}" />
+        <Rectangle Width="1" Margin="{StaticResource Argos.MonthSpine.CantoRightMargin}"
+                   HorizontalAlignment="Right" Fill="{DynamicResource Argos.Brush.Spine.Shadow}" />
+
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="{Binding LabelWidth}"
+                Padding="{Binding LabelPadding}" CornerRadius="{StaticResource Argos.Radius.Nested}"
+                BorderThickness="1" Background="{DynamicResource Argos.Brush.Spine.Label}"
+                BorderBrush="{DynamicResource Argos.Brush.Spine.Band}">
+            <TextBlock Text="{Binding StackedText}" FontFamily="{StaticResource Argos.Font.Spine}"
+                       FontWeight="Bold" FontSize="{Binding MonthFontSize}"
+                       LineHeight="{Binding MonthFontSize}" LineStackingStrategy="BlockLineHeight"
+                       TextAlignment="Center" HorizontalAlignment="Center"
+                       TextOptions.TextFormattingMode="Ideal"
+                       Foreground="{DynamicResource Argos.Brush.Spine.LabelText}"
+                       Opacity="{DynamicResource Argos.MonthSpine.TextOpacity}" />
+        </Border>
+    </Grid>
+</UserControl>

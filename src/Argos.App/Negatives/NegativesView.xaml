@@ -1,0 +1,36 @@
+<UserControl x:Class="Argos.App.Negatives.NegativesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid>
+        <wv2:WebView2 x:Name="Browser" />
+
+        <Border x:Name="ImportPanel" Visibility="Collapsed"
+                Background="{DynamicResource Argos.Brush.Window}">
+            <Border Background="{DynamicResource Argos.Brush.Card}"
+                    BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                    CornerRadius="12" Padding="28" MaxWidth="660"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Importar los carretes de Almendros"
+                               Style="{StaticResource Argos.Text.Subtitle}" TextWrapping="Wrap" />
+                    <TextBlock Margin="0,12,0,0" TextWrapping="Wrap"
+                               Style="{StaticResource Argos.Text.Body}"
+                               Text="Esta colección todavía no tiene datos de Almendros. Puedes copiar los carretes de una base existente (el fichero original no se modifica) o empezar con una colección vacía." />
+                    <TextBlock x:Name="ProposedPath" Margin="0,12,0,0" TextWrapping="Wrap"
+                               Style="{StaticResource Argos.Text.Caption}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                        <Button x:Name="ImportButton" Content="Importar" MinWidth="112"
+                                Style="{StaticResource Argos.Button.Primary}" Click="OnImportClick" />
+                        <Button x:Name="ChooseButton" Content="Elegir otro fichero…" MinWidth="160"
+                                Margin="8,0,0,0" Style="{StaticResource Argos.Button.Secondary}"
+                                Click="OnChooseClick" />
+                        <Button x:Name="EmptyButton" Content="Empezar vacío" MinWidth="120"
+                                Margin="8,0,0,0" Style="{StaticResource Argos.Button.Secondary}"
+                                Click="OnEmptyClick" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

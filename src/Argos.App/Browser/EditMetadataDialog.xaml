@@ -1,0 +1,188 @@
+<Window x:Class="Argos.App.Browser.EditMetadataDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Title}" Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{DynamicResource Argos.Brush.Card}"
+        FontFamily="{StaticResource Argos.Font.Text}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="80" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="24"
+                    Visibility="{Binding IsEditView, Converter={StaticResource Argos.BoolToVisibility}}">
+            <TextBlock Text="Fecha actual" Style="{StaticResource Argos.Text.CaptionStrong}"
+                       Foreground="{DynamicResource Argos.Brush.TextPrimary}" />
+            <TextBlock Text="{Binding CurrentDateText}" Style="{StaticResource Argos.Text.Body}"
+                       TextWrapping="Wrap" Margin="0,4,0,0" />
+
+            <TextBlock Text="Fecha nueva" Style="{StaticResource Argos.Text.CaptionStrong}"
+                       Foreground="{DynamicResource Argos.Brush.TextPrimary}" Margin="0,20,0,8" />
+
+            <RadioButton Content="No cambiar la fecha" GroupName="DateMode" MinHeight="32"
+                         VerticalContentAlignment="Center"
+                         IsChecked="{Binding IsKeepDate, Mode=TwoWay}" />
+
+            <RadioButton Content="Solo el año" GroupName="DateMode" MinHeight="32"
+                         VerticalContentAlignment="Center" Margin="0,4,0,0"
+                         IsChecked="{Binding IsOnlyYear, Mode=TwoWay}" />
+            <TextBox Style="{StaticResource Argos.TextField}" Width="120" HorizontalAlignment="Left"
+                     Margin="28,4,0,0" MaxLength="4"
+                     IsEnabled="{Binding IsOnlyYear}"
+                     Text="{Binding YearText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     AutomationProperties.HelpText="{Binding ValidationMessage}" />
+
+            <RadioButton Content="Fecha exacta" GroupName="DateMode" MinHeight="32"
+                         VerticalContentAlignment="Center" Margin="0,8,0,0"
+                         IsChecked="{Binding IsExactDate, Mode=TwoWay}" />
+            <Grid Margin="28,4,0,0" IsEnabled="{Binding IsExactDate}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="96" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Día" Style="{StaticResource Argos.Text.Caption}" />
+                    <TextBox Style="{StaticResource Argos.TextField}" MaxLength="2"
+                             Text="{Binding ExactDay, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Mes" Style="{StaticResource Argos.Text.Caption}" />
+                    <TextBox Style="{StaticResource Argos.TextField}" MaxLength="2"
+                             Text="{Binding ExactMonth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="Año" Style="{StaticResource Argos.Text.Caption}" />
+                    <TextBox Style="{StaticResource Argos.TextField}" MaxLength="4"
+                             Text="{Binding ExactYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="6">
+                    <TextBlock Text="Hora (opcional)" Style="{StaticResource Argos.Text.Caption}" />
+                    <TextBox Style="{StaticResource Argos.TextField}" MaxLength="5"
+                             Text="{Binding ExactTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0"
+                        Visibility="{Binding ValidationMessage, Converter={StaticResource Argos.NullToVisibility}}">
+                <TextBlock Text="{StaticResource Argos.Glyph.Error}" FontFamily="{StaticResource Argos.Font.Icons}"
+                           FontSize="12" Foreground="{DynamicResource Argos.Brush.Danger}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ValidationMessage}" Style="{StaticResource Argos.Text.Caption}"
+                           Foreground="{DynamicResource Argos.Brush.Danger}" TextWrapping="Wrap" Margin="4,0,0,0" />
+            </StackPanel>
+
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+                    Background="{DynamicResource Argos.Brush.DangerSubtle}"
+                    BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                    Visibility="{Binding HasSaveError, Converter={StaticResource Argos.BoolToVisibility}}">
+                <TextBlock Text="{Binding SaveError}" Style="{StaticResource Argos.Text.Body}"
+                           Foreground="{DynamicResource Argos.Brush.TextPrimary}" TextWrapping="Wrap" />
+            </Border>
+
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+                    Background="{DynamicResource Argos.Brush.WarningSubtle}"
+                    BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                    Visibility="{Binding HasWarning, Converter={StaticResource Argos.BoolToVisibility}}">
+                <TextBlock Text="{Binding Warning}" Style="{StaticResource Argos.Text.Body}"
+                           Foreground="{DynamicResource Argos.Brush.TextPrimary}" TextWrapping="Wrap" />
+            </Border>
+
+            <TextBlock Text="{Binding FooterText}" Style="{StaticResource Argos.Text.Caption}"
+                       TextWrapping="Wrap" Margin="0,16,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Margin="24"
+                    Visibility="{Binding IsEraseView, Converter={StaticResource Argos.BoolToVisibility}}">
+            <TextBlock Text="Borrar metadatos" Style="{StaticResource Argos.Text.Subtitle}"
+                       Foreground="{DynamicResource Argos.Brush.TextPrimary}" />
+            <TextBlock Text="{Binding EraseSummary}" Style="{StaticResource Argos.Text.Body}"
+                       TextWrapping="Wrap" Margin="0,8,0,0" />
+
+            <CheckBox Content="{Binding DateLabel}" MinHeight="32" Margin="0,16,0,0"
+                      VerticalContentAlignment="Center"
+                      IsChecked="{Binding EraseDate, Mode=TwoWay}"
+                      IsEnabled="{Binding CanEraseDate}" />
+            <TextBlock Text="{Binding RawDateNote}" Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextWrapping="Wrap"
+                       Margin="28,0,0,0"
+                       Visibility="{Binding HasRawDateNote, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+            <CheckBox Content="{Binding LocationLabel}" MinHeight="32" Margin="0,8,0,0"
+                      VerticalContentAlignment="Center"
+                      IsChecked="{Binding EraseLocation, Mode=TwoWay}"
+                      IsEnabled="{Binding CanEraseLocation}" />
+            <TextBlock Text="{Binding RawLocationNote}" Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextWrapping="Wrap"
+                       Margin="28,0,0,0"
+                       Visibility="{Binding HasRawLocationNote, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+            <CheckBox Content="{Binding RatingLabel}" MinHeight="32" Margin="0,8,0,0"
+                      VerticalContentAlignment="Center"
+                      IsChecked="{Binding EraseRating, Mode=TwoWay}"
+                      IsEnabled="{Binding CanEraseRating}" />
+
+            <TextBlock Text="{Binding EraseLoadError}" Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.Danger}" TextWrapping="Wrap"
+                       Margin="0,8,0,0"
+                       Visibility="{Binding HasEraseLoadError, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+                    Background="{DynamicResource Argos.Brush.DangerSubtle}"
+                    BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                    Visibility="{Binding IsSecondConfirmation, Converter={StaticResource Argos.BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="Escribe sí para confirmar" Style="{StaticResource Argos.Text.BodyStrong}"
+                               Foreground="{DynamicResource Argos.Brush.TextPrimary}" />
+                    <TextBox Style="{StaticResource Argos.TextField}" Margin="0,8,0,0"
+                             Text="{Binding EraseConfirmText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Border>
+
+            <ProgressBar Margin="0,16,0,0" Height="6" Minimum="0" Maximum="100"
+                         Value="{Binding EraseProgress}"
+                         Visibility="{Binding IsErasing, Converter={StaticResource Argos.BoolToVisibility}}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource Argos.Brush.CardSecondary}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="24,0">
+                <Button DockPanel.Dock="Left" Content="Borrar metadatos…"
+                        Style="{StaticResource Argos.Button.Secondary}"
+                        Foreground="{DynamicResource Argos.Brush.Danger}"
+                        VerticalAlignment="Center"
+                        Command="{Binding OpenEraseCommand}"
+                        ToolTip="{Binding EraseUnavailableReason}"
+                        ToolTipService.ShowOnDisabled="True"
+                        Visibility="{Binding IsEditView, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding IsEditView, Converter={StaticResource Argos.BoolToVisibility}}">
+                        <Button Content="Guardar" Style="{StaticResource Argos.Button.Primary}"
+                                IsDefault="True" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                        <Button Content="Cancelar" Style="{StaticResource Argos.Button.Secondary}" IsCancel="True" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding IsEraseView, Converter={StaticResource Argos.BoolToVisibility}}">
+                        <Button Content="Volver" Style="{StaticResource Argos.Button.Secondary}"
+                                Margin="0,0,8,0" Command="{Binding CloseEraseCommand}"
+                                IsEnabled="{Binding IsErasing, Converter={StaticResource Argos.InverseBool}}" />
+                        <Button Content="Borrar…" Style="{StaticResource Argos.Button.Danger}"
+                                Command="{Binding EraseCommand}"
+                                Visibility="{Binding IsSecondConfirmation, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                        <Button Content="Borrar definitivamente" Style="{StaticResource Argos.Button.Danger}"
+                                Command="{Binding EraseDefinitelyCommand}"
+                                Visibility="{Binding IsSecondConfirmation, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

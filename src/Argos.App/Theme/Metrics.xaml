@@ -1,0 +1,213 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:win="clr-namespace:System.Windows;assembly=PresentationFramework"
+                    xmlns:core="clr-namespace:System.Windows;assembly=PresentationCore"
+                    xmlns:media="clr-namespace:System.Windows.Media.Animation;assembly=PresentationCore">
+
+    <!-- Espaciado, alturas, radios, movimiento. docs/DISENO.md §4. -->
+
+    <sys:Double x:Key="Argos.Space.2">2</sys:Double>
+    <sys:Double x:Key="Argos.Space.4">4</sys:Double>
+    <sys:Double x:Key="Argos.Space.8">8</sys:Double>
+    <sys:Double x:Key="Argos.Space.12">12</sys:Double>
+    <sys:Double x:Key="Argos.Space.16">16</sys:Double>
+    <sys:Double x:Key="Argos.Space.20">20</sys:Double>
+    <sys:Double x:Key="Argos.Space.24">24</sys:Double>
+    <sys:Double x:Key="Argos.Space.32">32</sys:Double>
+    <sys:Double x:Key="Argos.Space.48">48</sys:Double>
+    <sys:Double x:Key="Argos.Space.64">64</sys:Double>
+
+    <!-- Zona de portada de la tarjeta de colección de Inicio (docs/DISENO.md §8.1).
+         Estos son los únicos valores: HomeCover los lee de aquí también en las pruebas. -->
+    <sys:Double x:Key="Argos.Home.CoverWidth">320</sys:Double>
+    <sys:Double x:Key="Argos.Home.CoverHeight">200</sys:Double>
+    <!-- Tarjeta de la portada: foto, datos y, al pie, la casilla «Solo lectura» (tarea 106). -->
+    <sys:Double x:Key="Argos.Home.CardHeight">352</sys:Double>
+
+    <sys:Double x:Key="Argos.Height.Control">40</sys:Double>
+    <sys:Double x:Key="Argos.Height.Chip">32</sys:Double>
+    <sys:Double x:Key="Argos.Height.Row">48</sys:Double>
+    <sys:Double x:Key="Argos.Height.TreeRow">18</sys:Double>
+    <sys:Double x:Key="Argos.Height.IconButton">44</sys:Double>
+    <sys:Double x:Key="Argos.Height.TopBar">56</sys:Double>
+    <sys:Double x:Key="Argos.Height.FilterBar">52</sys:Double>
+    <sys:Double x:Key="Argos.Height.StatusBar">32</sys:Double>
+    <sys:Double x:Key="Argos.Height.DetailHeader">52</sys:Double>
+    <sys:Double x:Key="Argos.Height.SectionHeader">40</sys:Double>
+    <sys:Double x:Key="Argos.Height.TreeMin">160</sys:Double>
+    <sys:Double x:Key="Argos.Height.DataPanelMin">160</sys:Double>
+
+    <!-- Monitor de la entrevista en la vista previa (tarea 163): cabecera 28 + dibujo 96. -->
+    <sys:Double x:Key="Argos.Height.InterviewMonitor">124</sys:Double>
+    <win:GridLength x:Key="Argos.Height.InterviewMonitor.HeaderRow">28</win:GridLength>
+    <win:GridLength x:Key="Argos.Height.InterviewMonitor.AreaRow">96</win:GridLength>
+
+    <!-- Reproductor de notas de audio (docs/DISENO.md §8, tareas 123 y 124). -->
+    <sys:Double x:Key="Argos.Audio.Header">24</sys:Double>
+    <sys:Double x:Key="Argos.Audio.WaveHeight">64</sys:Double>
+    <sys:Double x:Key="Argos.Audio.MiniWaveHeight">24</sys:Double>
+    <sys:Double x:Key="Argos.Audio.Controls">36</sys:Double>
+    <sys:Double x:Key="Argos.Audio.NoteRow">32</sys:Double>
+    <sys:Double x:Key="Argos.Audio.StripOne">132</sys:Double>
+    <sys:Double x:Key="Argos.Audio.StripMany">220</sys:Double>
+    <sys:Double x:Key="Argos.Audio.PlayButton">32</sys:Double>
+
+    <!-- Árbol de carpetas compacto (docs/DISENO.md §14.2.1). -->
+    <sys:Double x:Key="Argos.Tree.Indent">16</sys:Double>
+    <sys:Double x:Key="Argos.Tree.Chevron">20</sys:Double>
+    <win:GridLength x:Key="Argos.Tree.ChevronColumn">20</win:GridLength>
+    <win:Thickness x:Key="Argos.Tree.Counter">12,0,12,0</win:Thickness>
+    <win:Thickness x:Key="Argos.Tree.Plate">4,0,4,1</win:Thickness>
+    <win:Thickness x:Key="Argos.Tree.RootGap">0,4,0,0</win:Thickness>
+
+    <sys:Double x:Key="Argos.Width.FaceChoice">96</sys:Double>
+    <sys:Double x:Key="Argos.Height.FaceChoice">128</sys:Double>
+    <sys:Double x:Key="Argos.Width.PersonTile">160</sys:Double>
+    <sys:Double x:Key="Argos.Height.PersonTile">296</sys:Double>
+    <sys:Double x:Key="Argos.Width.Portrait">144</sys:Double>
+    <sys:Double x:Key="Argos.Height.Portrait">192</sys:Double>
+    <sys:Double x:Key="Argos.Width.PortraitSmall">72</sys:Double>
+    <sys:Double x:Key="Argos.Height.PortraitSmall">96</sys:Double>
+    <!-- Retrato de la ficha de persona dentro de la columna izquierda (docs/diseno-grafico/tarea-57-ficha-persona.md §3.1). -->
+    <sys:Double x:Key="Argos.Width.PortraitMedium">96</sys:Double>
+    <sys:Double x:Key="Argos.Height.PortraitMedium">128</sys:Double>
+    <sys:Double x:Key="Argos.Height.PersonRow">44</sys:Double>
+    <sys:Double x:Key="Argos.Size.PortraitRound">32</sys:Double>
+
+    <win:GridLength x:Key="Argos.Width.Folders">288</win:GridLength>
+    <sys:Double x:Key="Argos.Width.GridMin">360</sys:Double>
+    <sys:Double x:Key="Argos.Width.FoldersWithData">264</sys:Double>
+    <sys:Double x:Key="Argos.Width.PreviewMin">320</sys:Double>
+    <sys:Double x:Key="Argos.Width.Splitter">8</sys:Double>
+
+    <!-- Columna de años de la línea temporal (docs/diseno-grafico/tarea-38-linea-temporal.md §3, §14.3);
+         los anchos (320/220/480) viven en TimelineViewModel como constantes. -->
+    <sys:Double x:Key="Argos.Height.YearRow">24</sys:Double>
+    <sys:Double x:Key="Argos.Height.DecadeRow">28</sys:Double>
+    <win:GridLength x:Key="Argos.Years.LabelColumn">36</win:GridLength>
+    <sys:Double x:Key="Argos.Years.BarHeight">12</sys:Double>
+    <sys:Double x:Key="Argos.Years.BarMin">2</sys:Double>
+    <win:CornerRadius x:Key="Argos.Years.BarRadius">0,2,2,0</win:CornerRadius>
+    <!-- Degradado de recorte del nombre de carpeta del árbol (tarea 36). -->
+    <sys:Double x:Key="Argos.Width.FadeTrim">24</sys:Double>
+    <sys:Double x:Key="Argos.Width.MenuMin">200</sys:Double>
+    <sys:Double x:Key="Argos.Width.MenuMax">400</sys:Double>
+
+    <!-- Vista previa grande (docs/DISENO.md §4.3.1, §8.2.5). -->
+    <sys:Double x:Key="Argos.Preview.Gap">4</sys:Double>
+    <win:Thickness x:Key="Argos.Preview.Padding">4</win:Thickness>
+    <sys:Int32 x:Key="Argos.Preview.MosaicMax">16</sys:Int32>
+    <sys:Double x:Key="Argos.Preview.ReferenceAspect">1.5</sys:Double>
+    <sys:Double x:Key="Argos.Preview.NameMinCell">120</sys:Double>
+    <!-- Cabecera de la vista previa: por debajo de este ancho de texto se oculta la fecha (§14.5). -->
+    <sys:Double x:Key="Argos.Preview.HeaderDateMinWidth">200</sys:Double>
+    <core:Duration x:Key="Argos.Duration.PreviewSettle">0:0:0.150</core:Duration>
+    <core:Duration x:Key="Argos.Duration.PreviewBusy">0:0:0.500</core:Duration>
+
+    <!-- Globo con la fecha al dejar el cursor quieto sobre una miniatura (tarea 29). -->
+    <sys:Int32 x:Key="Argos.Delay.ToolTip">1000</sys:Int32>
+
+    <!-- Fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §4, §5). -->
+    <sys:Double x:Key="Argos.Filter.Cell">28</sys:Double>
+    <sys:Double x:Key="Argos.Filter.CellSeries">24</sys:Double>
+    <sys:Double x:Key="Argos.Filter.CellHeight">30</sys:Double>
+    <sys:Double x:Key="Argos.Filter.DotSize">12</sys:Double>
+    <sys:Double x:Key="Argos.Filter.DotSizeChecked">16</sys:Double>
+    <sys:Double x:Key="Argos.Filter.HeaderFullMin">560</sys:Double>
+    <sys:Double x:Key="Argos.Filter.HeaderCompactMin">400</sys:Double>
+    <sys:Double x:Key="Argos.Filter.SliderCompact">96</sys:Double>
+
+    <!-- Lomo de mes (docs/DISENO.md §15.7): mitad de ancho que el de año, letra más pequeña y tenue.
+         Un juego por paso del deslizador, en el mismo orden que GridSizes.Steps. -->
+    <sys:Double x:Key="Argos.MonthSpine.W96">14</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.W128">16</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.W160">18</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.W200">20</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.W256">22</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.W320">24</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font96">9</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font128">10</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font160">11</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font200">12</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font256">13</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Font320">14</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad96">3</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad128">4</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad160">4</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad200">5</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad256">5</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Pad320">6</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin96">2</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin128">2</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin160">2</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin200">3</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin256">3</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.Margin320">3</sys:Double>
+    <sys:Double x:Key="Argos.MonthSpine.TextOpacity">0.72</sys:Double>
+    <win:Thickness x:Key="Argos.MonthSpine.CantoLeftMargin">1,3,0,3</win:Thickness>
+    <win:Thickness x:Key="Argos.MonthSpine.CantoRightMargin">0,3,1,3</win:Thickness>
+
+    <!-- Mesa de caras: barra de acciones, columna izquierda y fila de parecido
+         (docs/diseno-grafico/tarea-64-caras.md §3, §4, §5 y §6). -->
+    <sys:Double x:Key="Argos.Faces.ColumnWide">320</sys:Double>
+    <sys:Double x:Key="Argos.Faces.ColumnNarrow">264</sys:Double>
+    <sys:Double x:Key="Argos.Faces.ColumnBreak">1180</sys:Double>
+    <sys:Double x:Key="Argos.Faces.BarEndGap">24</sys:Double>
+    <sys:Double x:Key="Argos.Faces.IconOnlyWidth">44</sys:Double>
+    <sys:Double x:Key="Argos.Faces.NameMax">160</sys:Double>
+    <sys:Double x:Key="Argos.Faces.NameMin">48</sys:Double>
+    <sys:Double x:Key="Argos.Faces.SliderWidth">120</sys:Double>
+    <sys:Double x:Key="Argos.Faces.SizeFlyoutWidth">240</sys:Double>
+    <sys:Double x:Key="Argos.Faces.ScoreNumberWidth">36</sys:Double>
+    <sys:Double x:Key="Argos.Faces.LegendMin">720</sys:Double>
+
+    <!-- Recortes redondeados de los retratos 3:4 (docs/DISENO.md §8.4). -->
+    <RectangleGeometry x:Key="Argos.Clip.Portrait" Rect="0,0,144,192" RadiusX="8" RadiusY="8" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitCard" Rect="0,0,144,192" RadiusX="12" RadiusY="12" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitSmall" Rect="0,0,72,96" RadiusX="8" RadiusY="8" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitMedium" Rect="0,0,96,128" RadiusX="8" RadiusY="8" />
+
+    <win:CornerRadius x:Key="Argos.Radius.Indicator">1.5</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Nested">2</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Small">4</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Control">4</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Overlay">8</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Card">12</win:CornerRadius>
+    <!-- Anillo del cursor de teclado de Caras: radio 8 del recorte + 3 de margen (exterior) y + 2 (interior); tarea-64 §3.9. -->
+    <win:CornerRadius x:Key="Argos.Radius.FaceCursorOuter">11</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.FaceCursorInner">10</win:CornerRadius>
+
+    <win:Thickness x:Key="Argos.Focus.Margin">-3</win:Thickness>
+
+    <core:Duration x:Key="Argos.Duration.Faster">0:0:0.083</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Instant">0:0:0.120</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Fast">0:0:0.167</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Normal">0:0:0.200</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Slow">0:0:0.240</core:Duration>
+
+    <media:KeySpline x:Key="Argos.Spline.Decelerate">0,0 0,1</media:KeySpline>
+    <media:KeySpline x:Key="Argos.Spline.Accelerate">1,0 1,1</media:KeySpline>
+    <media:KeySpline x:Key="Argos.Spline.Standard">0.8,0 0.2,1</media:KeySpline>
+    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.3). -->
+    <sys:Double x:Key="Argos.Width.MapMin">360</sys:Double>
+    <sys:Double x:Key="Argos.Height.MapMin">320</sys:Double>
+    <sys:Double x:Key="Argos.Map.AutoRatio">0.6</sys:Double>
+    <sys:Double x:Key="Argos.Map.AutoRatioWithPreview">0.5</sys:Double>
+    <sys:Double x:Key="Argos.Map.MarkerSize">64</sys:Double>
+    <sys:Double x:Key="Argos.Map.MarkerFrame">4</sys:Double>
+    <sys:Double x:Key="Argos.Map.BadgeHeight">24</sys:Double>
+    <sys:Double x:Key="Argos.Map.BadgeOffset">8</sys:Double>
+    <sys:Double x:Key="Argos.Map.RingGap">2</sys:Double>
+    <sys:Double x:Key="Argos.Map.RingWidth">2</sys:Double>
+    <sys:Double x:Key="Argos.Map.FocusOffset">8</sys:Double>
+    <sys:Double x:Key="Argos.Map.DotSize">12</sys:Double>
+    <sys:Double x:Key="Argos.Map.HoverScale">1.06</sys:Double>
+    <sys:Double x:Key="Argos.Map.ShadowBlur">12</sys:Double>
+    <sys:Double x:Key="Argos.Map.ShadowDepth">3</sys:Double>
+    <sys:Double x:Key="Argos.Map.ClusterCell">72</sys:Double>
+    <sys:Double x:Key="Argos.Map.ControlMargin">12</sys:Double>
+    <sys:Double x:Key="Argos.Map.FitPadding">80</sys:Double>
+    <core:Duration x:Key="Argos.Duration.MapFly">0:0:0.320</core:Duration>
+    <core:Duration x:Key="Argos.Duration.MapSettle">0:0:0.300</core:Duration>
+</ResourceDictionary>

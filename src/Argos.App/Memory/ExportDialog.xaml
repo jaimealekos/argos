@@ -1,0 +1,88 @@
+<Window x:Class="Argos.App.Memory.ExportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Exportar" Width="640" Height="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource Argos.Brush.Card}"
+        FontFamily="{StaticResource Argos.Font.Text}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="80" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource Argos.Text.Subtitle}" />
+
+                <TextBlock Text="Formato" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <ComboBox x:Name="KindBox" Height="40" SelectedItem="{Binding Kind}" />
+
+                <TextBlock Text="Guardar en" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource Argos.TextField}"
+                             Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="1" Content="Elegir…" Style="{StaticResource Argos.Button.Secondary}"
+                            Margin="8,0,0,0" Click="OnChooseTarget" />
+                </Grid>
+
+                <TextBlock Text="Opciones" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Lado mayor (px)" Style="{StaticResource Argos.Text.Body}"
+                               VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBox Grid.Column="1" Width="120" HorizontalAlignment="Left" Style="{StaticResource Argos.TextField}"
+                             Text="{Binding MaxLongSide, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Nombre de los JPG" Style="{StaticResource Argos.Text.Body}"
+                               VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <ComboBox x:Name="NamesBox" Grid.Column="1" Width="220" HorizontalAlignment="Left" Height="40"
+                              SelectedItem="{Binding Names}" />
+                </Grid>
+                <CheckBox Content="Escribir también un XMP al lado" IsChecked="{Binding WithXmp}"
+                          MinHeight="40" VerticalContentAlignment="Center" Margin="0,8,0,0" />
+
+                <TextBlock Text="Título" Style="{StaticResource Argos.Text.CaptionStrong}" Margin="0,20,0,8" />
+                <TextBox Style="{StaticResource Argos.TextField}"
+                         Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Columnas de la hoja" Style="{StaticResource Argos.Text.Body}"
+                               VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBox Grid.Column="1" Width="120" HorizontalAlignment="Left" Style="{StaticResource Argos.TextField}"
+                             Text="{Binding Columns, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+
+                <ProgressBar Height="4" Margin="0,20,0,0" Minimum="0" Maximum="{Binding Progress.Total}"
+                             Value="{Binding Progress.Done, Mode=OneWay}"
+                             Visibility="{Binding Progress, Converter={StaticResource Argos.NullToVisibility}}" />
+                <TextBlock Text="{Binding Progress.Current}" Style="{StaticResource Argos.Text.Caption}" Margin="0,4,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Background="{DynamicResource Argos.Brush.CardSecondary}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Exportar" Style="{StaticResource Argos.Button.Primary}" IsDefault="True"
+                        Command="{Binding ExportCommand}" Margin="0,0,8,0" />
+                <Button Content="Cancelar" Style="{StaticResource Argos.Button.Secondary}" IsCancel="True"
+                        Command="{Binding CancelCommand}" Click="OnCancel" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

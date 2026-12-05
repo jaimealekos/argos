@@ -1,0 +1,65 @@
+<UserControl x:Class="Argos.App.Faces.AnalysisPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource Argos.Font.Text}">
+    <Border Width="400" Background="{DynamicResource Argos.Brush.Card}" CornerRadius="8" Padding="24"
+            BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Analizar fotos" Style="{StaticResource Argos.Text.Subtitle}" />
+
+                <TextBlock Text="{Binding ScopeSummary}" Style="{StaticResource Argos.Text.Body}"
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,4,0,16" />
+
+                <TextBlock Text="Qué fotos" Style="{StaticResource Argos.Text.CaptionStrong}"
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,8" />
+                <ComboBox x:Name="ScopeBox" Height="40" Margin="0,0,0,20" />
+
+                <TextBlock Text="Qué buscar" Style="{StaticResource Argos.Text.CaptionStrong}"
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,8" />
+                <CheckBox Content="Caras" IsChecked="{Binding Faces}" MinHeight="40"
+                          VerticalContentAlignment="Center" />
+                <CheckBox Content="Contenido, para buscar con palabras" IsChecked="{Binding Content}"
+                          MinHeight="40" VerticalContentAlignment="Center" />
+                <CheckBox Content="Volver a analizar lo ya hecho" IsChecked="{Binding Reprocess}"
+                          MinHeight="40" VerticalContentAlignment="Center" Margin="0,0,0,20" />
+
+                <Border Background="{DynamicResource Argos.Brush.DangerSubtle}" CornerRadius="8" Padding="12,16"
+                        BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1" Margin="0,0,0,16"
+                        Visibility="{Binding HasError, Converter={StaticResource Argos.BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Argos.Text.Body}"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource Argos.Brush.Danger}" />
+                        <Button Content="Reintentar" Style="{StaticResource Argos.Button.Secondary}"
+                                HorizontalAlignment="Left" Margin="0,12,0,0" Command="{Binding StartCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <Button Content="Empezar" Style="{StaticResource Argos.Button.Primary}"
+                        HorizontalAlignment="Stretch" Command="{Binding StartCommand}"
+                        Visibility="{Binding IsActive, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+
+                <StackPanel Visibility="{Binding IsActive, Converter={StaticResource Argos.BoolToVisibility}}">
+                    <ProgressBar Height="4" Minimum="0" Maximum="{Binding Progress.Total, FallbackValue=1}"
+                                 Value="{Binding Progress.Done, Mode=OneWay, FallbackValue=0}" />
+                    <TextBlock Text="{Binding ProgressText}" Style="{StaticResource Argos.Text.Caption}"
+                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,8,0,0"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding DeviceText}" Style="{StaticResource Argos.Text.Caption}"
+                               Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="0,4,0,16" />
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Pausar" Style="{StaticResource Argos.Button.Secondary}"
+                                Command="{Binding PauseCommand}" Margin="0,0,8,0"
+                                Visibility="{Binding IsRunning, Converter={StaticResource Argos.BoolToVisibility}}" />
+                        <Button Content="Continuar" Style="{StaticResource Argos.Button.Secondary}"
+                                Command="{Binding ResumeCommand}" Margin="0,0,8,0"
+                                Visibility="{Binding IsPaused, Converter={StaticResource Argos.BoolToVisibility}}" />
+                        <Button Content="Detener" Style="{StaticResource Argos.Button.Subtle}"
+                                Command="{Binding CancelCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

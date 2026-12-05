@@ -1,0 +1,91 @@
+<UserControl x:Class="Argos.App.Memory.InterviewMonitor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:memory="clr-namespace:Argos.App.Memory"
+             Height="{StaticResource Argos.Height.InterviewMonitor}"
+             Background="{DynamicResource Argos.Brush.Sunken}"
+             Focusable="True"
+             AutomationProperties.Name="Monitor de la grabación">
+    <UserControl.Resources>
+        <Style x:Key="Argos.Button.MonitorIcon" TargetType="Button"
+               BasedOn="{StaticResource Argos.Button.IconCompact}">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="{StaticResource Argos.Height.InterviewMonitor.HeaderRow}" />
+            <RowDefinition Height="{StaticResource Argos.Height.InterviewMonitor.AreaRow}" />
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera: punto rojo, tiempo, fotos, señal y botones de zoom. -->
+        <Grid Grid.Row="0" Margin="12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border x:Name="RecordingDot" Width="8" Height="8" Margin="0,0,6,0"
+                        CornerRadius="4" Background="{DynamicResource Argos.Brush.Record}"
+                        VerticalAlignment="Center">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                     From="0.4" To="1" Duration="0:0:1"
+                                                     AutoReverse="True" RepeatBehavior="Forever" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                </Border>
+
+                <TextBlock Style="{StaticResource Argos.Text.CaptionStrong}"
+                           Foreground="{DynamicResource Argos.Brush.TextPrimary}" VerticalAlignment="Center">
+                    <Run Text="Grabando la sesión · " /><Run x:Name="ElapsedRun" Text="{Binding ElapsedText, Mode=OneWay}" />
+                </TextBlock>
+
+                <TextBlock x:Name="PhotoCountText" Margin="6,0,0,0"
+                           Style="{StaticResource Argos.Text.Caption}"
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                           VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" />
+
+                <Border x:Name="SignalPill" Margin="12,0,0,0" Padding="8,2" CornerRadius="8"
+                        Background="{DynamicResource Argos.Brush.CardSecondary}" VerticalAlignment="Center">
+                    <TextBlock x:Name="SignalText" Text="Comprobando…" FontSize="11"
+                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="ZoomOutButton" Style="{StaticResource Argos.Button.MonitorIcon}"
+                        Content="{StaticResource Argos.Glyph.ZoomOut}" Click="OnZoomOutClick"
+                        ToolTip="Alejar" AutomationProperties.Name="Alejar" />
+                <Button x:Name="ZoomInButton" Style="{StaticResource Argos.Button.MonitorIcon}"
+                        Content="{StaticResource Argos.Glyph.ZoomIn}" Click="OnZoomInClick"
+                        ToolTip="Acercar" AutomationProperties.Name="Acercar" />
+                <Button x:Name="WholeSessionButton" Style="{StaticResource Argos.Button.MonitorIcon}"
+                        Content="{StaticResource Argos.Glyph.FitAll}" Click="OnWholeSessionClick"
+                        ToolTip="Toda la sesión" AutomationProperties.Name="Toda la sesión" />
+                <Button x:Name="LiveButton" Style="{StaticResource Argos.Button.MonitorIcon}"
+                        Content="{StaticResource Argos.Glyph.Play}" Click="OnLiveClick"
+                        ToolTip="Al directo" AutomationProperties.Name="Al directo"
+                        Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Dibujo de la onda y encima las miniaturas de los cortes. -->
+        <Grid Grid.Row="1" x:Name="MonitorArea"
+              PreviewMouseWheel="OnMonitorWheel"
+              PreviewMouseLeftButtonDown="OnMonitorMouseDown"
+              PreviewMouseLeftButtonUp="OnMonitorMouseUp"
+              PreviewMouseMove="OnMonitorMouseMove">
+            <memory:InterviewMonitorView x:Name="MonitorView" />
+            <Canvas x:Name="ThumbCanvas" IsHitTestVisible="False" ClipToBounds="True" />
+        </Grid>
+    </Grid>
+</UserControl>

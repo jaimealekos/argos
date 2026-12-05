@@ -1,0 +1,929 @@
+<UserControl x:Class="Argos.App.Browser.PhotoWorkspace"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:common="clr-namespace:Argos.App.Common"
+             xmlns:audio="clr-namespace:Argos.App.Audio"
+             xmlns:browser="clr-namespace:Argos.App.Browser"
+             xmlns:memory="clr-namespace:Argos.App.Memory"
+             PreviewKeyDown="OnWorkspaceKeyDown">
+    <UserControl.Resources>
+        <!-- Celda de miniatura (docs/DISENO.md §8.2.3). -->
+        <DataTemplate x:Key="Argos.Browser.Cell" DataType="{x:Type browser:PhotoCell}">
+            <Grid Margin="0" ToolTip="{Binding DateText}"
+                  ToolTipService.InitialShowDelay="{StaticResource Argos.Delay.ToolTip}">
+                <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.FillSubtleHover}"
+                        Opacity="0" IsHitTestVisible="False">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Grid}}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+                <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
+                        Opacity="0" IsHitTestVisible="False">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPressed}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+
+                <Border x:Name="Frame" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent">
+                    <Grid>
+                        <Border x:Name="SelectedBg" CornerRadius="8"
+                                Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Argos.Duration.Fast}" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                            <DataTrigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Argos.Duration.Instant}" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.ExitActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" x:Name="LabelLane">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Height" Value="6" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFolderStart}" Value="True">
+                                                <Setter Property="Height"
+                                                        Value="{Binding DataContext.Grid.LabelLaneHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
+                            <Grid Grid.Row="1" Margin="6,0,6,6">
+                                <Border CornerRadius="4" Background="{DynamicResource Argos.Brush.Sunken}" />
+                                <common:AsyncImage x:Name="Thumb" PhotoId="{Binding PhotoId}"
+                                                   Loader="{Binding DataContext.Thumbs, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                   Stretch="Uniform" />
+
+                                <!-- Miniatura que no se puede generar (docs/DISENO.md §8.2.3). -->
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Visibility="{Binding HasError, ElementName=Thumb, Converter={StaticResource Argos.BoolToVisibility}}">
+                                    <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="24"
+                                               Foreground="{DynamicResource Argos.Brush.TextTertiary}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="No se puede mostrar" FontSize="12"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                        <!-- Marbete de carpeta, solo la primera foto de cada carpeta
+                             (docs/DISENO.md §14.3.5). -->
+                        <Border x:Name="FolderLabel" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                                Margin="6,6,6,0"
+                                Height="{Binding DataContext.Grid.LabelHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.Spine.Fill}"
+                                BorderBrush="{DynamicResource Argos.Brush.Spine.Band}" BorderThickness="0,0,0,2"
+                                IsHitTestVisible="False"
+                                Visibility="{Binding IsFolderStart, Converter={StaticResource Argos.BoolToVisibility}}">
+                            <Grid Margin="8,0,8,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="&#xE8B7;" FontFamily="{StaticResource Argos.Font.Icons}"
+                                           FontSize="{Binding DataContext.Grid.LabelGlyphSize, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                           Foreground="{DynamicResource Argos.Brush.Spine.Band}" VerticalAlignment="Center"
+                                           Margin="0,0,6,0"
+                                           Visibility="{Binding DataContext.Grid.LabelHasGlyph, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Argos.BoolToVisibility}}" />
+                                <TextBlock Grid.Column="1" Text="{Binding GroupTitle}" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                           Foreground="{DynamicResource Argos.Brush.TextPrimary}" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="{Binding DataContext.Grid.LabelIsLarge, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                                <TextBlock Grid.Column="1" Text="{Binding GroupTitle}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                           Foreground="{DynamicResource Argos.Brush.TextPrimary}" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="{Binding DataContext.Grid.LabelIsLarge, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Argos.BoolToVisibility}}" />
+                                <TextBlock Grid.Column="2" Text="{Binding FolderCount}" Style="{StaticResource Argos.Text.Counter}"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0" Typography.NumeralAlignment="Tabular"
+                                           Visibility="{Binding DataContext.Grid.LabelCounterIsSmall, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Argos.BoolToVisibility}}" />
+                                <TextBlock Grid.Column="2" Text="{Binding FolderCount}" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center"
+                                           Margin="8,0,0,0" Typography.NumeralAlignment="Tabular"
+                                           Visibility="{Binding DataContext.Grid.LabelCounterIsLarge, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Argos.BoolToVisibility}}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Escoger y color, arriba a la derecha (docs/DISENO.md §8.2.3, §14.1.6). -->
+                        <Border x:Name="PickBadge" Style="{StaticResource Argos.Badge}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="PickGlyph" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                           Foreground="{DynamicResource Argos.Brush.Overlay.Text}" VerticalAlignment="Center" />
+                                <Ellipse x:Name="ColorDot" Width="10" Height="10" Margin="4,0,0,0"
+                                         Stroke="{DynamicResource Argos.Brush.Overlay.Ring}" StrokeThickness="1"
+                                         VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="{Binding StarsText}" FontSize="12"
+                                   Foreground="{DynamicResource Argos.Brush.Overlay.Star}"
+                                   HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" />
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12">
+                            <Border Style="{StaticResource Argos.Badge}" Background="{DynamicResource Argos.Brush.Audio.BadgeBack}"
+                                    Margin="0,0,4,0"
+                                    Visibility="{Binding HasNote, Converter={StaticResource Argos.BoolToVisibility}}">
+                                <TextBlock Text="&#xE70B;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                           Foreground="{DynamicResource Argos.Brush.Overlay.Text}" VerticalAlignment="Center" />
+                            </Border>
+                            <Button Style="{StaticResource Argos.BadgeButton}" Background="{DynamicResource Argos.Brush.Audio.BadgeBack}"
+                                    Click="OnAudioBadgeClick" Tag="{Binding PhotoId}"
+                                    Visibility="{Binding HasAudio, Converter={StaticResource Argos.BoolToVisibility}}"
+                                    ToolTip="Notas de audio" AutomationProperties.Name="Abrir las notas de audio de esta foto">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                               Foreground="{DynamicResource Argos.Brush.Audio.Accent}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding AudioCountText}" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.Audio.Accent}" Margin="3,0,0,0"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource Argos.Badge}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12"
+                                Visibility="{Binding IsCover, Converter={StaticResource Argos.BoolToVisibility}}">
+                            <TextBlock Text="Portada" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                       Foreground="{DynamicResource Argos.Brush.Overlay.Text}" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </Border>
+                <Border x:Name="SelectedRing" CornerRadius="8" BorderThickness="2"
+                        BorderBrush="{DynamicResource Argos.Brush.Accent}" Opacity="0" IsHitTestVisible="False">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Argos.Duration.Fast}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Argos.Duration.Instant}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Pick}" Value="None" />
+                        <Condition Binding="{Binding Color}" Value="None" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="PickBadge" Property="Visibility" Value="Collapsed" />
+                </MultiDataTrigger>
+                <DataTrigger Binding="{Binding Pick}" Value="Rejected">
+                    <Setter TargetName="PickGlyph" Property="Text" Value="&#xE711;" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Pick}" Value="Pending">
+                    <Setter TargetName="PickGlyph" Property="Text" Value="&#xE7C1;" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Pick}" Value="Accepted">
+                    <Setter TargetName="PickGlyph" Property="Text" Value="&#xE73E;" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="None">
+                    <Setter TargetName="ColorDot" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Red">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Red}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Orange">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Orange}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Yellow">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Yellow}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Green">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Green}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Blue">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Blue}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Magenta">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Magenta}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Gray">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Gray}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="Black">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.Black}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Color}" Value="White">
+                    <Setter TargetName="ColorDot" Property="Fill" Value="{DynamicResource Argos.Brush.Label.White}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Lomo de año (docs/DISENO.md §14.3.4). -->
+        <DataTemplate x:Key="Argos.Browser.Spine" DataType="{x:Type browser:YearSpineCell}">
+            <browser:YearSpine />
+        </DataTemplate>
+
+        <!-- Lomo de mes (docs/DISENO.md §15.7). -->
+        <DataTemplate x:Key="Argos.Browser.MonthSpine" DataType="{x:Type browser:MonthSpineCell}">
+            <browser:MonthSpine />
+        </DataTemplate>
+
+        <browser:BrowserGridTemplateSelector x:Key="Argos.Browser.ItemTemplate"
+                                             CellTemplate="{StaticResource Argos.Browser.Cell}"
+                                             SpineTemplate="{StaticResource Argos.Browser.Spine}"
+                                             MonthSpineTemplate="{StaticResource Argos.Browser.MonthSpine}" />
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource Argos.Brush.Surface}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="LeftColumn" Width="{StaticResource Argos.Width.Folders}" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition x:Name="GridColumn" Width="*" MinWidth="{StaticResource Argos.Width.GridMin}" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition x:Name="PreviewColumn" Width="1*" MinWidth="{StaticResource Argos.Width.PreviewMin}" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Columna izquierda: contenido propio de la pestaña + panel «Datos de la foto» al pie. -->
+        <Grid x:Name="LeftPanel" Grid.Column="0" Background="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="LeftContentRow" Height="*" MinHeight="0" />
+                <RowDefinition x:Name="DataSplitterRow" Height="0" />
+                <RowDefinition x:Name="DataRow" Height="0" MinHeight="0" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentControl Grid.Row="0" x:Name="LeftHost"
+                            Content="{Binding LeftPane, RelativeSource={RelativeSource AncestorType=browser:PhotoWorkspace}}"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+
+            <GridSplitter Grid.Row="1" x:Name="DataSplitter" Height="{StaticResource Argos.Width.Splitter}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
+                          ShowsPreview="False" Cursor="SizeNS" ResizeBehavior="PreviousAndNext"
+                          DragCompleted="OnDataSplitterDragCompleted" Visibility="Collapsed" />
+
+            <!-- Datos de la foto: las secciones que tenía la ficha (docs/DISENO.md §8.2.6). -->
+            <ScrollViewer Grid.Row="2" x:Name="DataScroller" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed"
+                          Padding="16,0,8,16">
+                <StackPanel>
+                    <Expander Header="Información" IsExpanded="True" Margin="0,12,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <StackPanel Margin="0,4,0,16">
+                            <TextBlock Text="{Binding Info.FileName}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Visibility="{Binding Info.FileName, Converter={StaticResource Argos.NullToVisibility}}" />
+                            <TextBlock Text="{Binding Info.DateText}" Style="{StaticResource Argos.Text.Body}"
+                                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding Info.FolderName}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding Info.DimensionsText}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="0,2,0,0" />
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock Text="Lugar" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                           VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="{Binding Info.PlacePath}" Style="{StaticResource Argos.Text.Body}"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding Info.PlacePath, Converter={StaticResource Argos.NullToVisibility}}" />
+                                <Button Content="Añadir lugar…" Style="{StaticResource Argos.Button.Link}" Padding="0"
+                                        Click="OnPlaceEditClick"
+                                        Visibility="{Binding Info.PlacePath, Converter={StaticResource Argos.NullToVisibilityInverted}}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Personas" IsExpanded="True" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <StackPanel Margin="0,4,0,16">
+                            <ItemsControl ItemsSource="{Binding Info.People}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Argos.Text.Body}" Margin="0,0,0,4" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="Añadir persona…" Style="{StaticResource Argos.Button.Link}"
+                                    HorizontalAlignment="Left" Margin="0,4,0,0" Click="OnAddPersonClick"
+                                    Visibility="{Binding Info.IsReadOnly, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Valoración y escoger" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <StackPanel Margin="0,4,0,16">
+                            <TextBlock Text="Varios valores" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                       Visibility="{Binding Info.HasMixedRating, Converter={StaticResource Argos.BoolToVisibility}}" />
+                            <common:Stars Rating="{Binding Info.Rating, Mode=OneWay}"
+                                          IsReadOnly="{Binding Info.IsReadOnly}"
+                                          RatingChanged="OnFichaRatingChanged" />
+                            <common:Segmented Pick="{Binding Info.Pick, Mode=OneWay}" Margin="0,8,0,0"
+                                              IsReadOnly="{Binding Info.IsReadOnly}"
+                                              PickChanged="OnFichaPickChanged" />
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Color" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <StackPanel Margin="0,4,0,16">
+                            <TextBlock Text="Varios valores" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                       Visibility="{Binding Info.HasMixedColor, Converter={StaticResource Argos.BoolToVisibility}}" />
+                            <common:ColorGrid Value="{Binding Info.Color, Mode=OneWay}"
+                                              IsReadOnly="{Binding Info.IsReadOnly}"
+                                              ValueChanged="OnFichaColorChanged" />
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Nota" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <TextBox Style="{StaticResource Argos.TextField}" Height="96" AcceptsReturn="True"
+                                 TextWrapping="Wrap" VerticalContentAlignment="Top" Margin="0,4,0,16"
+                                 Text="{Binding Info.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 LostFocus="OnNoteLostFocus" IsReadOnly="{Binding Info.IsReadOnly}" />
+                    </Expander>
+
+                    <Expander Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                              Visibility="{Binding Info.NegativeInfo, Converter={StaticResource Argos.NullToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="RollPillDot" Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center"
+                                         Fill="{Binding Info.NegativeInfo.StatusColor, Converter={StaticResource Argos.HexToBrush}}" />
+                                <TextBlock Text="Negativo" Style="{StaticResource Argos.Text.Body}" />
+                                <TextBlock Text="{Binding Info.NegativeInfo.Code}" Margin="8,0,0,0"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" />
+                            </StackPanel>
+                        </Expander.Header>
+                        <StackPanel Margin="0,4,0,12">
+                            <Grid Visibility="{Binding Info.NegativeInfo.Camera, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Cámara" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Camera}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Film, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Película" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Film}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Iso, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Forzado" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Iso}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Loaded, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Cargado" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Loaded}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Finished, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Terminado" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Finished}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Developed, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Revelado" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Developed}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Lab, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Laboratorio" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Lab}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <Grid Visibility="{Binding Info.NegativeInfo.Archive, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Archivo" Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Info.NegativeInfo.Archive}" Style="{StaticResource Argos.Text.Body}" />
+                            </Grid>
+                            <TextBlock Text="{Binding Info.NegativeInfo.Notes}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                       Style="{StaticResource Argos.Text.Body}"
+                                       Visibility="{Binding Info.NegativeInfo.Notes, Converter={StaticResource Argos.NullToVisibility}}" />
+                            <Button Style="{StaticResource Argos.Button.Link}" HorizontalAlignment="Left" Margin="0,6,0,0"
+                                    Content="Abrir ficha" Click="OnOpenNegativeRollClick" />
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Notas de audio" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <ItemsControl ItemsSource="{Binding Info.Recordings}" Margin="0,4,0,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Button Style="{StaticResource Argos.Button.Link}" Content="Escuchar"
+                                                Click="OnPlayRecordingClick" ToolTip="Escuchar esta nota"
+                                                AutomationProperties.Name="Escuchar esta nota" VerticalAlignment="Center" />
+                                        <StackPanel VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource Argos.Text.Body}" />
+                                            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Argos.Text.Caption}"
+                                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+
+                    <Expander Header="Detalles del archivo" Margin="0,4,0,0" Foreground="{DynamicResource Argos.Brush.TextSecondary}">
+                        <StackPanel Margin="0,4,0,16">
+                            <TextBlock Text="{Binding Info.DimensionsText}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" />
+                            <TextBlock Text="{Binding Info.FolderName}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Cabecera plegable del panel de datos, siempre visible al pie. -->
+            <ToggleButton Grid.Row="3" x:Name="DataHeader" Focusable="True"
+                          Height="{StaticResource Argos.Height.SectionHeader}"
+                          IsChecked="{Binding Info.IsDataOpen, Mode=TwoWay}"
+                          ToolTip="Mostrar u ocultar los datos de la foto (I)"
+                          AutomationProperties.Name="Datos de la foto">
+                <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="Transparent"
+                                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0">
+                            <Grid Margin="16,0,8,0">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="Chev" Text="&#xE76C;" FontFamily="{StaticResource Argos.Font.Icons}"
+                                               FontSize="12" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Text="Datos de la foto" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                               Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Style="{StaticResource Argos.Text.Caption}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                           Text="{Binding Info.SelectionCountText}" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Chev" Property="Text" Value="&#xE70D;" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Argos.Brush.FillSubtleHover}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </ToggleButton.Template>
+            </ToggleButton>
+        </Grid>
+
+        <!-- Velo de la columna izquierda superpuesta en ventana estrecha (docs/DISENO.md §11). -->
+        <Border x:Name="LeftScrim" Grid.Column="2" Grid.ColumnSpan="3" Background="#66000000"
+                Panel.ZIndex="20" Visibility="Collapsed" MouseLeftButtonDown="OnLeftScrimClick" />
+
+        <!-- Divisor redimensionable de la columna izquierda. -->
+        <GridSplitter Grid.Column="1" x:Name="LeftSplitter" Width="{StaticResource Argos.Width.Splitter}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                      Background="Transparent" ShowsPreview="False" Cursor="SizeWE"
+                      ResizeBehavior="PreviousAndNext" DragCompleted="OnLeftSplitterDragCompleted"
+                      MouseDoubleClick="OnLeftSplitterDoubleClick"
+                      ToolTip="Arrastra para cambiar el ancho. Doble clic: ancho normal" />
+
+        <!-- Centro: cabecera, filtros, chips y rejilla (docs/diseno-grafico/tarea-39-filtros.md §3) -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="24,16,24,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding HeaderTitle}" Style="{StaticResource Argos.Text.HeaderTitle}" />
+                    <Button Grid.Column="1" Style="{StaticResource Argos.Button.Link}" Padding="4,2" Margin="12,0,0,0"
+                            VerticalAlignment="Center" Click="OnHeaderRollClick"
+                            ToolTip="Abrir la ficha del carrete en Negativos"
+                            Visibility="{Binding HeaderRollText, Converter={StaticResource Argos.NullToVisibility}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="NegativeStatusDot" Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center"
+                                     Fill="{Binding HeaderRollColor, Converter={StaticResource Argos.HexToBrush}}" />
+                            <TextBlock Text="{Binding HeaderRollText}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Grid.Column="2" Style="{StaticResource Argos.Text.HeaderCount}" ToolTip="{Binding HeaderSubtitle}"
+                               ><Run Text="&#x200B;" FontFamily="{StaticResource Argos.Font.Display}" FontSize="20"
+                               /><Run Text="{Binding HeaderSubtitle, Mode=OneWay}" /></TextBlock>
+                </Grid>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Menu de la columna izquierda: solo en ventana estrecha, abre la superposición (§11). -->
+                    <Button x:Name="LeftMenuButton" Style="{StaticResource Argos.Button.Icon}"
+                            Content="{StaticResource Argos.Glyph.Menu}" Click="OnLeftMenuClick"
+                            ToolTip="Mostrar la columna" AutomationProperties.Name="Mostrar la columna"
+                            Visibility="Collapsed" Margin="0,0,8,0" />
+                    <!-- Enlace opcional de la cabecera (Mapa: «Ver toda la zona»). En las otras
+                         pestañas el ViewModel no tiene la propiedad y no se pinta nada. -->
+                    <Button Content="{Binding HeaderLinkText}" Command="{Binding HeaderLinkCommand}"
+                            Style="{StaticResource Argos.Button.Link}" Padding="2,6" Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding HeaderLinkText, Converter={StaticResource Argos.NullToVisibility}, FallbackValue=Collapsed, TargetNullValue=Collapsed}" />
+                    <Button x:Name="SortButton" Style="{StaticResource Argos.Button.Subtle}"
+                            Height="36" Padding="12,0" Margin="0,0,8,0" Click="OnSortClick"
+                            ToolTip="Ordenar" AutomationProperties.Name="Ordenar">
+                        <Grid>
+                            <StackPanel x:Name="SortFull" Orientation="Horizontal">
+                                <TextBlock x:Name="SortPrefix" Text="Ordenar:" Style="{StaticResource Argos.Text.Body}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Grid.SortText}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                           Margin="4,0,4,0" VerticalAlignment="Center" />
+                                <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock x:Name="SortIcon" Text="{StaticResource Argos.Glyph.Sort}"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       VerticalAlignment="Center" Visibility="Collapsed" />
+                        </Grid>
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Nombre (A-Z)" Tag="FolderThenName" IsCheckable="True"
+                                          Click="OnSortNameAscClick" />
+                                <MenuItem Header="Nombre (Z-A)" Tag="FolderThenNameDesc" IsCheckable="True"
+                                          Click="OnSortNameDescClick" />
+                                <MenuItem Header="Fecha (antiguas primero)" Tag="DateAsc" IsCheckable="True"
+                                          Click="OnSortDateAscClick" />
+                                <MenuItem Header="Fecha (recientes primero)" Tag="DateDesc" IsCheckable="True"
+                                          Click="OnSortDateDescClick" />
+                                <MenuItem Header="Valoración (menos primero)" Tag="RatingAsc" IsCheckable="True"
+                                          Click="OnSortRatingAscClick" />
+                                <MenuItem Header="Valoración (más primero)" Tag="RatingDesc" IsCheckable="True"
+                                          Click="OnSortRatingDescClick" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <!-- Casilla «Meses» (docs/DISENO.md §15.7): lomo de mes solo con orden por fecha. -->
+                    <CheckBox x:Name="MonthSpinesCheck" Content="Meses" MinHeight="32"
+                              IsChecked="{Binding Grid.ShowMonthSpines, Mode=TwoWay}"
+                              VerticalAlignment="Center" Margin="0,0,12,0"
+                              ToolTip="Lomos de mes (solo con orden por fecha)"
+                              AutomationProperties.Name="Lomos de mes" />
+                    <Slider x:Name="SizeSlider" Width="120" Minimum="96" Maximum="400" TickFrequency="32"
+                            IsMoveToPointEnabled="True"
+                            Value="{Binding Grid.CellSize, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,8,0"
+                            ToolTip="Tamaño de las miniaturas (Ctrl + rueda)" />
+
+                    <Button Style="{StaticResource Argos.Button.Icon}"
+                            Content="{StaticResource Argos.Glyph.PanelRight}"
+                            Click="OnTogglePreviewClick" ToolTip="Mostrar la vista previa (P)"
+                            AutomationProperties.Name="Mostrar la vista previa"
+                            Visibility="{Binding Preview.IsOpen, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Fila de filtros a un clic: el embudo y su menú ya no existen (tarea 39). -->
+            <browser:FilterBar x:Name="FilterControl" Grid.Row="1" DataContext="{Binding Filter}"
+                               Margin="24,0,24,8" />
+
+            <Grid Grid.Row="2" Margin="24,0,24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0"
+                            Visibility="{Binding Filter.ShowPeopleMode, Converter={StaticResource Argos.BoolToVisibility}}">
+                    <Border Style="{StaticResource Argos.Segmented.Compact.Group}">
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton Style="{StaticResource Argos.Segmented.Compact}" Content="Todas"
+                                          IsChecked="{Binding Filter.PeopleModeAll, Mode=OneWay}" Click="OnPeopleModeAllClick"
+                                          ToolTip="Fotos donde salen todas estas personas"
+                                          AutomationProperties.Name="Todas las personas" />
+                            <ToggleButton Style="{StaticResource Argos.Segmented.Compact}" Content="Alguna"
+                                          IsChecked="{Binding Filter.PeopleModeAny, Mode=OneWay}" Click="OnPeopleModeAnyClick"
+                                          ToolTip="Fotos donde sale alguna de estas personas"
+                                          AutomationProperties.Name="Alguna de las personas" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <ItemsControl Grid.Column="0" ItemsSource="{Binding Filter.Chips}" VerticalAlignment="Center" HorizontalAlignment="Left"
+                              ScrollViewer.HorizontalScrollBarVisibility="Hidden">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Style="{StaticResource Argos.Chip}" Margin="0,0,8,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Text}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.AccentText}" VerticalAlignment="Center" />
+                                    <Button Style="{StaticResource Argos.Chip.Remove}" Content="{StaticResource Argos.Glyph.Close}"
+                                            Tag="{Binding Key}" Click="OnRemoveChipClick"
+                                            ToolTip="Quitar filtro" AutomationProperties.Name="Quitar filtro" />
+                                </StackPanel>
+                            </ContentControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <ItemsControl x:Name="PhotoItems" ItemsSource="{Binding Grid.Items}"
+                              ItemTemplateSelector="{StaticResource Argos.Browser.ItemTemplate}"
+                              Focusable="True"
+                              FocusVisualStyle="{StaticResource Argos.FocusVisual.Cell}"
+                              PreviewKeyDown="OnPhotoKeyDown"
+                              PreviewMouseDown="OnPhotoMouseDown"
+                              PreviewMouseRightButtonDown="OnPhotoRightButtonDown"
+                              MouseMove="OnPhotoMouseMove"
+                              PreviewMouseUp="OnPhotoMouseUp"
+                              PreviewMouseWheel="OnPhotoWheel"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ItemsControl.Template>
+                        <ControlTemplate TargetType="ItemsControl">
+                            <ScrollViewer x:Name="GridScroll" CanContentScroll="True"
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Background="Transparent">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </ItemsControl.Template>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <browser:VirtualPhotoGrid CellSize="{Binding Grid.CellSize, Mode=OneWay}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <Canvas x:Name="SelectionCanvas" IsHitTestVisible="False" Background="Transparent">
+                    <Border x:Name="SelectionRect" Visibility="Collapsed"
+                            Background="{DynamicResource Argos.Brush.Marquee}" BorderBrush="{DynamicResource Argos.Brush.Accent}" BorderThickness="1" />
+                </Canvas>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
+                            Visibility="{Binding Grid.IsEmpty, Converter={StaticResource Argos.BoolToVisibility}}">
+                    <TextBlock Text="{Binding Grid.EmptyTitle}" Style="{StaticResource Argos.Text.Subtitle}"
+                               TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Grid.EmptyMessage}" Style="{StaticResource Argos.Text.Body}"
+                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <Button Content="Quitar filtros" Style="{StaticResource Argos.Button.Secondary}"
+                            HorizontalAlignment="Center" Margin="0,24,0,0" Click="OnClearFiltersClick"
+                            Visibility="{Binding Grid.EmptyHasFilters, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    <Button Content="Analizar contenido" Style="{StaticResource Argos.Button.Primary}"
+                            HorizontalAlignment="Center" Margin="0,24,0,0" Click="OnAnalyzeContentClick"
+                            Visibility="{Binding ContentIndexEmpty, Converter={StaticResource Argos.BoolToVisibility}}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Divisor rejilla / vista previa. -->
+        <GridSplitter x:Name="PreviewSplitter" Grid.Column="3" Width="{StaticResource Argos.Width.Splitter}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
+                      ShowsPreview="False" Cursor="SizeWE" ResizeBehavior="PreviousAndNext"
+                      DragCompleted="OnPreviewSplitterDragCompleted" MouseDoubleClick="OnPreviewSplitterDoubleClick"
+                      ToolTip="Arrastra para cambiar el reparto. Doble clic: mitad y mitad" />
+
+        <!-- Vista previa grande (docs/DISENO.md §8.2.5). -->
+        <Border x:Name="PreviewHost" Grid.Column="4" Background="{DynamicResource Argos.Brush.Sunken}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1,0,0,0">
+            <Grid SizeChanged="OnPreviewGridSizeChanged">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition x:Name="PhotoRow" Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition x:Name="AudioRow" Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Height="{StaticResource Argos.Height.DetailHeader}"
+                        Background="{DynamicResource Argos.Brush.Surface}"
+                        BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,0,0,1">
+                    <Grid x:Name="HeaderContainer" Margin="16,0,4,0" SizeChanged="OnHeaderSizeChanged">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <browser:PreviewHeaderPanel x:Name="HeaderText" Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock x:Name="HeaderTitle" Text="{Binding Preview.Title}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding Preview.HeaderToolTip}" />
+
+                            <StackPanel x:Name="HeaderDateGroup" Orientation="Horizontal"
+                                        VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock x:Name="HeaderDateSeparator" Text="|" Style="{StaticResource Argos.Text.Body}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="8,0,8,0" />
+                                <TextBlock x:Name="HeaderDateText" Text="{Binding Preview.HeaderDate}" Style="{StaticResource Argos.Text.Body}"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <Grid x:Name="HeaderFolderGroup" VerticalAlignment="Center" ClipToBounds="True"
+                                  Visibility="{Binding Preview.FolderName, Converter={StaticResource Argos.NullToVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="|" Style="{StaticResource Argos.Text.Body}"
+                                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="8,0,8,0" />
+                                <Button x:Name="HeaderFolderLink" Grid.Column="1" Content="{Binding Preview.FolderName}" Style="{StaticResource Argos.Button.Link}"
+                                        Padding="2,6" VerticalAlignment="Center"
+                                        Command="{Binding OpenSelectedFolderCommand}"
+                                        Visibility="{Binding CanOpenSelectedFolder, Converter={StaticResource Argos.BoolToVisibility}}"
+                                        ToolTip="Abrir esta carpeta con la foto seleccionada"
+                                        AutomationProperties.Name="{Binding Preview.FolderName}" />
+                                <TextBlock x:Name="HeaderFolderText" Grid.Column="1" Text="{Binding Preview.FolderName}" Style="{StaticResource Argos.Text.Body}"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Visibility="{Binding ShowSelectedFolderAsText, Converter={StaticResource Argos.BoolToVisibility}}" />
+                            </Grid>
+                        </browser:PreviewHeaderPanel>
+
+                        <StackPanel x:Name="HeaderButtons" Grid.Column="1" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <ToggleButton x:Name="PreviewFacesButton" Style="{StaticResource Argos.Button.IconToggle}"
+                                          Content="&#xE8D4;" IsChecked="{Binding Preview.ShowFaces, Mode=TwoWay}"
+                                          IsEnabled="{Binding Preview.CanToggleFaces}"
+                                          ToolTip="Caras (F)" AutomationProperties.Name="Mostrar caras" />
+                            <Button x:Name="PreviewMoreButton" Style="{StaticResource Argos.Button.Icon}"
+                                    Content="{StaticResource Argos.Glyph.More}" Click="OnInfoMoreClick"
+                                    ToolTip="Más acciones sobre la foto"
+                                    AutomationProperties.Name="Más acciones sobre la foto" />
+                            <Button Style="{StaticResource Argos.Button.Icon}" Content="{StaticResource Argos.Glyph.FullScreen}"
+                                    Click="OnFichaFullScreenClick" ToolTip="Abrir en el visor (Intro)"
+                                    AutomationProperties.Name="Abrir en el visor" />
+                            <Button Style="{StaticResource Argos.Button.Icon}" Content="{StaticResource Argos.Glyph.PanelRight}"
+                                    Click="OnTogglePreviewClick" ToolTip="Ocultar la vista previa (P)"
+                                    AutomationProperties.Name="Ocultar la vista previa" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- La foto y, debajo dentro de la misma fila, el monitor de la entrevista. El
+                     divisor del reproductor sigue redimensionando la fila de la foto (tarea 163). -->
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <browser:PreviewPane x:Name="PreviewControl" DataContext="{Binding Preview}"
+                                             TileActivated="OnPreviewTileActivated" />
+                        <!-- Botón de notas: pastilla arriba a la izquierda de la foto; crece con el número
+                             de notas (con ancho fijo «12» se cortaba, tarea 141). Doble de tamaño (tarea 144). -->
+                        <Button x:Name="AudioBadge"
+                                MinWidth="56" Height="56" Padding="14,0" Margin="12"
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Click="OnAudioToggleClick" ToolTip="Notas de audio (A)"
+                                AutomationProperties.Name="Notas de audio"
+                                Visibility="{Binding Audio.HasNotes, Converter={StaticResource Argos.BoolToVisibility}}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Argos.BadgeButton}">
+                                    <Setter Property="Background" Value="{DynamicResource Argos.Brush.Audio.BadgeBack}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAudioOpen}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.OnAccent}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="28"
+                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Audio.Notes.Count}" Style="{StaticResource Argos.Text.CaptionStrong}" FontSize="22"
+                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                           Margin="6,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding Audio.HasMultiple, Converter={StaticResource Argos.BoolToVisibility}}" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Monitor de la entrevista (tarea 163): visible mientras se graba. Recibe su
+                         DataContext del espacio de trabajo en el código, como el reproductor. -->
+                    <memory:InterviewMonitor x:Name="PreviewMonitor" Grid.Row="1" Margin="0,6,0,0"
+                                             Visibility="{Binding IsRecording, Converter={StaticResource Argos.BoolToVisibility}, FallbackValue=Collapsed}" />
+                </Grid>
+
+                <!-- Reproductor acoplado bajo la foto: la foto se reduce, no se tapa. Botón, divisor y
+                     reproductor reciben su DataContext del espacio de trabajo en el código (no de la
+                     pestaña: en Personas, Línea temporal y Mapa no existía y el reproductor salía siempre
+                     vacío; tarea 154). El reproductor se ve cuando se ve el divisor. -->
+                <GridSplitter x:Name="AudioSplitter" Grid.Row="2" Height="{StaticResource Argos.Width.Splitter}"
+                              HorizontalAlignment="Stretch" Background="Transparent" ShowsPreview="False"
+                              Cursor="SizeNS" ResizeBehavior="PreviousAndNext"
+                              DragCompleted="OnAudioSplitterDragCompleted"
+                              Visibility="{Binding IsAudioVisible, Converter={StaticResource Argos.BoolToVisibility}}" />
+                <audio:AudioStrip x:Name="PreviewAudio" Grid.Row="3"
+                                  SizeChanged="OnPreviewAudioLayoutChanged" IsVisibleChanged="OnPreviewAudioVisibleChanged"
+                                  Visibility="{Binding Visibility, ElementName=AudioSplitter}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,73 @@
+<Window x:Class="Argos.App.Audio.MoveNoteDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:audio="clr-namespace:Argos.App.Audio"
+        xmlns:common="clr-namespace:Argos.App.Common"
+        Title="Mover la nota a otra foto" Width="640" Height="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{DynamicResource Argos.Brush.Card}"
+        FontFamily="{StaticResource Argos.Font.Text}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="80" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="24,24,24,12">
+            <TextBlock Text="Mover la nota a otra foto" Style="{StaticResource Argos.Text.Subtitle}" />
+            <TextBlock Text="Primero las fotos de la misma carpeta. Busca por nombre de foto o de carpeta."
+                       Style="{StaticResource Argos.Text.Caption}"
+                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,12" />
+            <TextBox Style="{StaticResource Argos.TextField}" Height="40"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     AutomationProperties.Name="Buscar foto" />
+        </StackPanel>
+
+        <ListBox Grid.Row="1" Margin="24,0,24,12" ItemsSource="{Binding Items}"
+                 SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                 BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                 Background="{DynamicResource Argos.Brush.Surface}"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type audio:MovePhotoItem}">
+                    <Grid Height="52">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="40" Height="40" CornerRadius="{StaticResource Argos.Radius.Small}"
+                                Background="{DynamicResource Argos.Brush.Sunken}">
+                            <common:AsyncImage PhotoId="{Binding PhotoId}"
+                                               Loader="{Binding DataContext.Thumbs, RelativeSource={RelativeSource AncestorType=Window}}"
+                                               Stretch="Uniform" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding FileName}" Style="{StaticResource Argos.Text.Body}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding FolderName}" Style="{StaticResource Argos.Text.Caption}"
+                                       Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="Misma carpeta"
+                                   Style="{StaticResource Argos.Text.CaptionStrong}"
+                                   Foreground="{DynamicResource Argos.Brush.AccentText}"
+                                   VerticalAlignment="Center" Margin="8,0,0,0"
+                                   Visibility="{Binding SameFolder, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border Grid.Row="2" Background="{DynamicResource Argos.Brush.CardSecondary}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Mover" Style="{StaticResource Argos.Button.Primary}" IsDefault="True"
+                        Click="OnMoveClick" Margin="0,0,8,0" />
+                <Button Content="Cancelar" Style="{StaticResource Argos.Button.Secondary}"
+                        IsCancel="True" Click="OnCancelClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

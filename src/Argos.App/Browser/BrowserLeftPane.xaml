@@ -1,0 +1,220 @@
+<UserControl x:Class="Argos.App.Browser.BrowserLeftPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:common="clr-namespace:Argos.App.Common"
+             xmlns:browser="clr-namespace:Argos.App.Browser">
+    <UserControl.Resources>
+        <!-- Sangría de las filas del árbol según su nivel (docs/DISENO.md §14.2.1). -->
+        <common:LevelToIndentConverter x:Key="Argos.LevelToIndent" />
+
+        <!-- Fila de carpeta (docs/DISENO.md §14.2.5): solo texto, contador a la derecha. -->
+        <HierarchicalDataTemplate x:Key="Argos.Browser.Folder" DataType="{x:Type browser:FolderNode}"
+                                  ItemsSource="{Binding Children}">
+            <Grid Height="{StaticResource Argos.Height.TreeRow}" Background="Transparent"
+                  Margin="{Binding Level, Converter={StaticResource Argos.LevelToIndent}}"
+                  ToolTip="{Binding RowToolTip}" ToolTipService.InitialShowDelay="600">
+                <Grid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Analizar esta carpeta" Click="OnFolderAnalyzeClick" />
+                        <MenuItem Header="Añadir nota…" Click="OnFolderNoteClick"
+                                  Visibility="{Binding IsRoot, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                        <MenuItem Header="Lugar…" Click="OnFolderPlaceClick"
+                                  Visibility="{Binding IsRoot, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                        <Separator Visibility="{Binding IsRoot, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+                        <MenuItem Header="Abrir en el Explorador" Click="OnFolderExplorerClick" />
+                    </ContextMenu>
+                </Grid.ContextMenu>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource Argos.Tree.ChevronColumn}" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <ToggleButton x:Name="Expander" Focusable="False" ClickMode="Press"
+                                  IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource AncestorType=TreeViewItem}, Mode=TwoWay}"
+                                  Visibility="{Binding HasItems, RelativeSource={RelativeSource AncestorType=TreeViewItem}, Converter={StaticResource Argos.BoolToVisibility}}">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border Background="Transparent" Width="{StaticResource Argos.Tree.Chevron}"
+                                        Height="{StaticResource Argos.Height.TreeRow}">
+                                    <TextBlock x:Name="Chevron" Text="&#xE76C;"
+                                               FontFamily="{StaticResource Argos.Font.Icons}" FontSize="10"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Chevron" Property="Text" Value="&#xE70D;" />
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Chevron" Property="Foreground"
+                                                Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <TextBlock x:Name="RootGlyph" Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}"
+                               FontSize="12" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Grid>
+
+                <!-- Punto de estado del carrete (negativos): en la misma celda que el nombre; el nombre
+                     se aparta con Padding solo cuando hay punto, para no romper su difuminado. -->
+                <Ellipse x:Name="RollStatusDot" Grid.Column="1" Width="6" Height="6"
+                         HorizontalAlignment="Left" VerticalAlignment="Center"
+                         ToolTip="{Binding RollTooltip}"
+                         Fill="{Binding RollStatusColor, Converter={StaticResource Argos.HexToBrush}}"
+                         Visibility="{Binding RollStatusColor, Converter={StaticResource Argos.NullToVisibility}}" />
+                <common:FadeTextBlock x:Name="RowName" Grid.Column="1" Text="{Binding Name}" Padding="12,0,0,0"
+                                      Style="{StaticResource Argos.Text.TreeRow}" VerticalAlignment="Center"
+                                      FadeWidth="{StaticResource Argos.Width.FadeTrim}" />
+
+                <TextBlock x:Name="NoteGlyph" Grid.Column="2" Text="&#xE70B;"
+                           FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                           Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="6,0,0,0"
+                           VerticalAlignment="Center"
+                           Visibility="{Binding HasNote, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+                <TextBlock x:Name="Counter" Grid.Column="3" Text="{Binding CountNumber}"
+                           Style="{StaticResource Argos.Text.Counter}" VerticalAlignment="Center"
+                           HorizontalAlignment="Right" Margin="{StaticResource Argos.Tree.Counter}" />
+            </Grid>
+            <HierarchicalDataTemplate.Triggers>
+                <DataTrigger Binding="{Binding RollStatusColor}" Value="{x:Null}">
+                    <Setter TargetName="RowName" Property="Padding" Value="0" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsRoot}" Value="True">
+                    <Setter TargetName="Expander" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="RootGlyph" Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter TargetName="Counter" Property="Foreground"
+                            Value="{DynamicResource Argos.Brush.TextSecondary}" />
+                </DataTrigger>
+            </HierarchicalDataTemplate.Triggers>
+        </HierarchicalDataTemplate>
+
+        <!-- Fila del árbol (docs/DISENO.md §14.2.1, §14.2.5). -->
+        <Style x:Key="Argos.Browser.TreeRow" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual.Row}" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TreeViewItem">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid x:Name="RowHost" Grid.Row="0" Height="{StaticResource Argos.Height.TreeRow}"
+                                  Background="Transparent">
+                                <Grid.Triggers>
+                                    <EventTrigger RoutedEvent="Mouse.MouseDown">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="PressedLayer"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <EventTrigger RoutedEvent="Mouse.MouseUp">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="PressedLayer"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Grid.Triggers>
+                                <Grid Margin="{StaticResource Argos.Tree.Plate}">
+                                    <Border x:Name="SelectionLayer" CornerRadius="4" IsHitTestVisible="False"
+                                            Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                                    <Border x:Name="HoverLayer" CornerRadius="4" IsHitTestVisible="False"
+                                            Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                                    <Border x:Name="PressedLayer" CornerRadius="4" IsHitTestVisible="False"
+                                            Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
+                                    <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="1.5"
+                                            IsHitTestVisible="False"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
+                                </Grid>
+                                <ContentPresenter x:Name="PART_Header" ContentSource="Header" />
+                            </Grid>
+
+                            <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="False">
+                                <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=RowHost}" Value="True">
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverLayer"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="{StaticResource Argos.Duration.Instant}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="HoverLayer"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="{StaticResource Argos.Duration.Fast}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.ExitActions>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="HoverLayer" Property="Background"
+                                        Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsRoot}" Value="True">
+                                <Setter TargetName="ItemsHost" Property="Margin"
+                                        Value="{StaticResource Argos.Tree.RootGap}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="0" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="16,12,8,8">
+            <TextBlock Text="Carpetas" Style="{StaticResource Argos.Text.CaptionStrong}"
+                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
+            <Button Style="{StaticResource Argos.Button.Icon}" Content="&#xE70D;"
+                    HorizontalAlignment="Right" Click="OnCollapseAllClick"
+                    ToolTip="Plegar todas las carpetas" AutomationProperties.Name="Plegar todas las carpetas" />
+        </Grid>
+
+        <!-- La raíz «Toda la colección» es una fila más del mismo árbol (docs/DISENO.md §14.2.3). -->
+        <browser:FolderTreeView x:Name="FolderTree" Grid.Row="1" ItemsSource="{Binding Tree.Nodes}"
+                  ItemTemplate="{StaticResource Argos.Browser.Folder}"
+                  ItemContainerStyle="{StaticResource Argos.Browser.TreeRow}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  BorderThickness="0" Background="Transparent"
+                  PreviewMouseLeftButtonDown="OnTreeMouseDown"
+                  PreviewKeyDown="OnTreeKeyDown"
+                  SelectedItemChanged="OnTreeSelectionChanged" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,110 @@
+<UserControl x:Class="Argos.App.Timeline.TimelineLeftPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="YearRows.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="0" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera de la columna (§5.1): elegirla quita el filtro de año o década. -->
+        <Grid Grid.Row="0" x:Name="AllYearsRow" Height="44" Margin="8,4,8,0" Background="Transparent"
+              Cursor="Hand" MouseLeftButtonDown="OnAllYearsMouseDown"
+              AutomationProperties.Name="Todos los años">
+            <Grid Margin="{StaticResource Argos.Tree.Plate}">
+                <Border x:Name="AllSelectionLayer" CornerRadius="4"
+                        Background="{DynamicResource Argos.Brush.SelectionFill}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding AllYearsSelected}" Value="True">
+                                    <Setter Property="Opacity" Value="1" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+                <Border x:Name="AllHoverLayer" CornerRadius="4">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource Argos.Brush.FillSubtleHover}" />
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=AllYearsRow}" Value="True">
+                                    <Setter Property="Opacity" Value="1" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding AllYearsSelected}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource Argos.Brush.SelectionFillHover}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+                <Border x:Name="AllIndicator" Width="3" Height="12"
+                        CornerRadius="{StaticResource Argos.Radius.Indicator}"
+                        HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding AllYearsSelected}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+            </Grid>
+            <Grid Margin="16,0,8,0">
+                <TextBlock Text="Años" Style="{StaticResource Argos.Text.CaptionStrong}"
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding DatedSummaryText}" Style="{StaticResource Argos.Text.Caption}"
+                           Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Typography.NumeralAlignment="Tabular" />
+            </Grid>
+        </Grid>
+
+        <ListBox Grid.Row="1" x:Name="YearsList" ItemsSource="{Binding ScrollRows}"
+                 ItemTemplateSelector="{StaticResource Argos.Timeline.RowTemplate}"
+                 ItemContainerStyle="{StaticResource Argos.Timeline.RowItem}"
+                 SelectionMode="Single" Background="Transparent" BorderThickness="0"
+                 Grid.IsSharedSizeScope="True"
+                 VirtualizingPanel.IsVirtualizing="False"
+                 ScrollViewer.CanContentScroll="False"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 KeyboardNavigation.TabNavigation="Once"
+                 AutomationProperties.Name="Años"
+                 PreviewMouseLeftButtonDown="OnRowsMouseDown"
+                 PreviewKeyDown="OnRowsKeyDown">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+        </ListBox>
+
+        <!-- Ninguna foto fechada pero con fotos sin fecha (§11). -->
+        <TextBlock Grid.Row="1" Margin="16" Text="Ninguna foto tiene fecha todavía"
+                   Style="{StaticResource Argos.Text.Body}" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                   TextWrapping="Wrap"
+                   Visibility="{Binding ShowNoDatesMessage, Converter={StaticResource Argos.BoolToVisibility}}" />
+
+        <!-- «Sin fecha», fija al pie de la lista (§5.5). -->
+        <ContentControl Grid.Row="2" Content="{Binding UndatedRow}"
+                        ContentTemplate="{StaticResource Argos.Timeline.UndatedFooter}"
+                        Visibility="{Binding UndatedRow, Converter={StaticResource Argos.NullToVisibility}}"
+                        MouseLeftButtonDown="OnUndatedMouseDown" />
+    </Grid>
+</UserControl>

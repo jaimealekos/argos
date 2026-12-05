@@ -1,0 +1,27 @@
+<Application x:Class="Argos.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:common="clr-namespace:Argos.App.Common">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme/Colors.Dark.xaml" />
+                <ResourceDictionary Source="Theme/Colors.Shared.xaml" />
+                <ResourceDictionary Source="Theme/Metrics.xaml" />
+                <ResourceDictionary Source="Theme/Typography.xaml" />
+                <ResourceDictionary Source="Theme/Icons.xaml" />
+                <ResourceDictionary Source="Theme/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <common:BoolToVisibilityConverter x:Key="Argos.BoolToVisibility" />
+            <common:BoolToVisibilityConverter x:Key="Argos.BoolToVisibilityInverted" Invert="True" />
+            <common:NullToVisibilityConverter x:Key="Argos.NullToVisibility" />
+            <common:NullToVisibilityConverter x:Key="Argos.NullToVisibilityInverted" Invert="True" />
+            <common:NullToStarWidthConverter x:Key="Argos.NullToStarWidth" />
+            <common:ScreenToVisibilityConverter x:Key="Argos.ScreenToVisibility" />
+            <common:InverseBoolConverter x:Key="Argos.InverseBool" />
+            <common:DensityToLengthConverter x:Key="Argos.DensityToLength" />
+            <common:RatingAtLeastConverter x:Key="Argos.RatingAtLeast" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

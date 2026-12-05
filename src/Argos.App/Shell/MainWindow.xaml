@@ -1,0 +1,187 @@
+<Window x:Class="Argos.App.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:Argos.App.Shell"
+        xmlns:common="clr-namespace:Argos.App.Common"
+        xmlns:memory="clr-namespace:Argos.App.Memory"
+        Title="Argos" MinWidth="760" MinHeight="560"
+        Width="1440" Height="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Argos.Brush.Window}"
+        FontFamily="{StaticResource Argos.Font.Text}"
+        PreviewKeyDown="OnMainKeyDown"
+        PreviewTextInput="OnMainTextInput"
+        PreviewMouseDown="OnMainMouseDown">
+    <Window.InputBindings>
+        <KeyBinding Key="Home" Modifiers="Alt" Command="{Binding GoHomeCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Barra superior -->
+        <Border Grid.Row="0" Height="56" Background="Transparent"
+                Visibility="{Binding Current, Converter={StaticResource Argos.ScreenToVisibility}}">
+            <Grid Margin="8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <Button x:Name="HomeButton" Style="{StaticResource Argos.Button.Icon}" Content="&#xE80F;"
+                            Command="{Binding GoHomeCommand}" Margin="0,0,4,0"
+                            ToolTip="Inicio: todas las colecciones (Alt+Inicio)"
+                            AutomationProperties.Name="Inicio: todas las colecciones (Alt+Inicio)" />
+                    <Button x:Name="CollectionButton" Click="OnCollectionClick"
+                            Style="{StaticResource Argos.Button.Subtle}"
+                            ToolTip="Cambiar de colección">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                                       Foreground="{DynamicResource Argos.Brush.TextPrimary}" Margin="0,0,8,0" />
+                            <TextBlock Text="{Binding CollectionName}" Style="{StaticResource Argos.Text.BodyStrong}"
+                                       MaxWidth="220" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <Button x:Name="BackButton" Style="{StaticResource Argos.Button.Icon}" Content="&#xE72B;"
+                            Command="{Binding GoBackCommand}"
+                            ToolTip="Atrás (Alt+Izquierda)" AutomationProperties.Name="Atrás (Alt+Izquierda)" />
+                    <Button x:Name="ForwardButton" Style="{StaticResource Argos.Button.Icon}" Content="&#xE72A;"
+                            Command="{Binding GoForwardCommand}"
+                            ToolTip="Adelante (Alt+Derecha)" AutomationProperties.Name="Adelante (Alt+Derecha)" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton x:Name="TabBrowser" Style="{StaticResource Argos.Tab}" Tag="&#xE8B7;"
+                                 Content="Carpetas" GroupName="ArgosTabs"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.Browser}" />
+                    <RadioButton x:Name="TabPeople" Style="{StaticResource Argos.Tab}" Tag="&#xE716;"
+                                 Content="Personas" GroupName="ArgosTabs" Click="OnPeopleTabClick"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.People}" />
+                    <RadioButton x:Name="TabTimeline" Style="{StaticResource Argos.Tab}" Tag="&#xE787;"
+                                 Content="Línea temporal" GroupName="ArgosTabs"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.Timeline}" />
+                    <RadioButton x:Name="TabFaces" Style="{StaticResource Argos.Tab}" Tag="&#xE8D4;"
+                                 Content="Caras" GroupName="ArgosTabs"
+                                 Visibility="{Binding OrganizeMode, Converter={StaticResource Argos.BoolToVisibility}}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.Faces}" />
+                    <RadioButton x:Name="TabMap" Style="{StaticResource Argos.Tab}" Tag="&#xE800;"
+                                 Content="Mapa" GroupName="ArgosTabs"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.Map}" />
+                    <RadioButton x:Name="TabNegatives" Style="{StaticResource Argos.Tab}" Tag="&#xE8B2;"
+                                 Content="Negativos" GroupName="ArgosTabs"
+                                 Visibility="{Binding IsNegativesCollection, Converter={StaticResource Argos.BoolToVisibility}}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.Negatives}" />
+
+                    <!-- Acción, no pantalla: divisor discreto y botón con aspecto de pestaña que nunca queda marcado. -->
+                    <Border Width="1" Height="20" Margin="8,0" VerticalAlignment="Center"
+                            Background="{DynamicResource Argos.Brush.StrokeControl}" />
+                    <memory:InterviewButton x:Name="InterviewButton" DataContext="{Binding Interview}" />
+
+                    <!-- Pantalla Notas de audio: icono de casete dibujado en vectores (16 px). -->
+                    <RadioButton x:Name="TabAudioNotes" Style="{StaticResource Argos.Tab}" GroupName="ArgosTabs"
+                                 Command="{Binding NavigateCommand}" CommandParameter="{x:Static shell:Screen.AudioNotes}"
+                                 Visibility="{Binding HasAudioNotes, Converter={StaticResource Argos.BoolToVisibility}}"
+                                 AutomationProperties.Name="Notas de audio">
+                        <StackPanel Orientation="Horizontal">
+                            <Canvas Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Rectangle Canvas.Left="0.5" Canvas.Top="2.5" Width="15" Height="11"
+                                           RadiusX="2" RadiusY="2" StrokeThickness="1.2" Fill="Transparent"
+                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                <Rectangle Canvas.Left="3" Canvas.Top="5" Width="10" Height="4.5"
+                                           StrokeThickness="1.2" Fill="Transparent"
+                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                <Ellipse x:Name="CassetteReelLeft" Canvas.Left="4.5" Canvas.Top="6" Width="3" Height="2.5"
+                                         StrokeThickness="1.2" Fill="Transparent"
+                                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                <Ellipse x:Name="CassetteReelRight" Canvas.Left="9" Canvas.Top="6" Width="3" Height="2.5"
+                                         StrokeThickness="1.2" Fill="Transparent"
+                                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                <Path Data="M3,12 L5,10 L11,10 L13,12 Z"
+                                      StrokeThickness="1.2" Fill="Transparent"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                            </Canvas>
+                            <TextBlock Text="Notas de audio" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                    <Button x:Name="PrepareButton" Style="{StaticResource Argos.Button.Icon}" Content="&#xE749;"
+                            Click="OnPrepareClick" ToolTip="Preparar e imprimir (Ctrl+P)"
+                            AutomationProperties.Name="Preparar e imprimir" />
+                    <Button x:Name="PrintLogButton" Style="{StaticResource Argos.Button.Icon}" Content="&#xE81C;"
+                            Click="OnPrintLogClick" ToolTip="Registro de impresión (Ctrl+Mayús+P)"
+                            AutomationProperties.Name="Registro de impresión" />
+                </StackPanel>
+
+                <common:SearchBox x:Name="SearchBox" Grid.Column="6" MinWidth="240" MaxWidth="480"
+                                  HorizontalAlignment="Right" Margin="16,0" />
+
+                <StackPanel Grid.Column="7" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                    <Button Style="{StaticResource Argos.Button.Icon}" Content="&#xE7A7;"
+                            Command="{Binding UndoCommand}" ToolTip="Deshacer (Ctrl+Z)" AutomationProperties.Name="Deshacer"
+                            Visibility="{Binding OrganizeMode, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    <Button Style="{StaticResource Argos.Button.Icon}" Content="&#xE7A6;"
+                            Command="{Binding RedoCommand}" ToolTip="Rehacer (Ctrl+Y)" AutomationProperties.Name="Rehacer"
+                            Visibility="{Binding OrganizeMode, Converter={StaticResource Argos.BoolToVisibility}}" />
+                </StackPanel>
+
+                <Button Grid.Column="8" Style="{StaticResource Argos.Button.Icon}" Content="&#xE713;"
+                        Click="OnSettingsClick" ToolTip="Ajustes (?)" AutomationProperties.Name="Ajustes" />
+            </Grid>
+        </Border>
+
+        <!-- Banda de solo lectura -->
+        <Border Grid.Row="1" Margin="8,0" Padding="12,8" CornerRadius="8"
+                Background="{DynamicResource Argos.Brush.WarningSubtle}"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                Visibility="{Binding IsReadOnly, Converter={StaticResource Argos.BoolToVisibility}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
+                           Foreground="{DynamicResource Argos.Brush.Warning}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding ReadOnlyReason}" Style="{StaticResource Argos.Text.Body}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Contenido -->
+        <Grid Grid.Row="2">
+            <ContentControl x:Name="HomeRegion" />
+            <ContentControl x:Name="ScreenRegion" />
+        </Grid>
+
+        <!-- Barra de estado -->
+        <Border Grid.Row="3" Height="32" Background="Transparent"
+                BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="0,1,0,0"
+                Cursor="Hand" MouseLeftButtonDown="OnStatusClick"
+                Visibility="{Binding HasStatus, Converter={StaticResource Argos.BoolToVisibility}}">
+            <Grid Margin="16,0">
+                <TextBlock Text="{Binding StatusText}" Style="{StaticResource Argos.Text.Caption}"
+                           ToolTip="{Binding StatusTooltip}" VerticalAlignment="Center"
+                           Visibility="{Binding StatusText, Converter={StaticResource Argos.NullToVisibility}}" />
+                <ProgressBar Width="120" Height="4" HorizontalAlignment="Right" VerticalAlignment="Center"
+                             Value="{Binding StatusProgress, Mode=OneWay}" Maximum="1"
+                             Visibility="{Binding StatusProgress, Converter={StaticResource Argos.NullToVisibility}}" />
+            </Grid>
+        </Border>
+
+        <!-- Pantalla de carga al abrir una colección (tarea 145): tapa toda la ventana. -->
+        <shell:OpeningOverlay x:Name="OpeningOverlay" Grid.RowSpan="4" />
+    </Grid>
+</Window>

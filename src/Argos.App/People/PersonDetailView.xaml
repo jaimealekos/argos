@@ -1,0 +1,12 @@
+<UserControl x:Class="Argos.App.People.PersonDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:browser="clr-namespace:Argos.App.Browser"
+             xmlns:people="clr-namespace:Argos.App.People"
+             Background="{DynamicResource Argos.Brush.Surface}">
+    <browser:PhotoWorkspace x:Name="WorkspaceControl">
+        <browser:PhotoWorkspace.LeftPane>
+            <people:PersonLeftPane />
+        </browser:PhotoWorkspace.LeftPane>
+    </browser:PhotoWorkspace>
+</UserControl>

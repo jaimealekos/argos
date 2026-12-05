@@ -1,0 +1,181 @@
+<UserControl x:Class="Argos.App.Browser.PreviewPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:browser="clr-namespace:Argos.App.Browser"
+             xmlns:viewer="clr-namespace:Argos.App.Viewer"
+             MinWidth="0" Background="{DynamicResource Argos.Brush.Sunken}"
+             Focusable="True" FocusVisualStyle="{StaticResource Argos.FocusVisual}"
+             AutomationProperties.Name="{Binding AutomationName}">
+    <Grid>
+        <Border Padding="{StaticResource Argos.Preview.Padding}" ClipToBounds="True">
+          <Grid>
+            <ItemsControl x:Name="Mosaic" ItemsSource="{Binding Tiles}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="ItemsControl">
+                        <ItemsPresenter />
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas x:Name="MosaicCanvas" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding X}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                        <Setter Property="Width" Value="{Binding Width}" />
+                        <Setter Property="Height" Value="{Binding Height}" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type browser:PreviewTile}">
+                        <Grid>
+                            <!-- Fondo Card solo mientras no hay nada que pintar. -->
+                            <Border CornerRadius="4" Background="{DynamicResource Argos.Brush.Card}"
+                                    Visibility="{Binding HasImage, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
+
+                            <!-- Imagen recortada con Clip de radio 4, en su rectángulo real. -->
+                            <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    Width="{Binding ImageWidth}" Height="{Binding ImageHeight}"
+                                    Margin="{Binding ImageMargin}">
+                                <Border.Clip>
+                                    <RectangleGeometry RadiusX="4" RadiusY="4" Rect="{Binding ImageClipRect}" />
+                                </Border.Clip>
+                                <Grid>
+                                    <Image Source="{Binding Thumbnail}" Stretch="Fill" />
+                                    <Image x:Name="SharpImage" Source="{Binding Image}" Stretch="Fill" Opacity="0" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Rectángulos de cara (tarea 30): los mismos trazos del visor, en solo
+                                 lectura, sobre el rectángulo real de la imagen de esta celda. -->
+                            <viewer:FaceOverlay Faces="{Binding Faces}" ImageRect="{Binding ImageRect}"
+                                                ShowFaces="{Binding DataContext.ShowFaces, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CanEdit="False" IsHitTestVisible="False" />
+
+                            <!-- Error: ausencia o lectura imposible, textos §13 (docs/DISENO.md §8.2.5). -->
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        Visibility="{Binding HasError, Converter={StaticResource Argos.BoolToVisibility}}">
+                                <TextBlock x:Name="ErrorGlyph" Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}"
+                                           FontSize="24" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock x:Name="ErrorText" Text="No se puede mostrar" FontSize="12"
+                                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" HorizontalAlignment="Center" />
+                            </StackPanel>
+
+                            <!-- Insignia del nombre, anclada a la imagen y solo en mosaico (§8.2.5, §14.1.2). -->
+                            <Border x:Name="NamePill" Style="{StaticResource Argos.Badge}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                    Margin="{Binding PillMargin}" MaxWidth="{Binding PillMaxWidth}"
+                                    Visibility="{Binding ShowNamePill, Converter={StaticResource Argos.BoolToVisibility}}">
+                                <TextBlock Text="{Binding FileName}" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                           Foreground="{DynamicResource Argos.Brush.Overlay.Text}"
+                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsSharp}" Value="True">
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="SharpImage"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             From="0" To="1"
+                                                             Duration="{StaticResource Argos.Duration.Fast}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="SharpImage"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.ExitActions>
+                            </DataTrigger>
+                            <!-- Con una sola foto el nombre va en la cabecera, no sobre la foto. -->
+                            <DataTrigger Binding="{Binding DataContext.IsMultiple, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                         Value="False">
+                                <Setter TargetName="NamePill" Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ErrorKind}" Value="Missing">
+                                <Setter TargetName="ErrorGlyph" Property="Text" Value="&#xE7BA;" />
+                                <Setter TargetName="ErrorText" Property="Text" Value="No se encuentra" />
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Cara manual sobre la foto única (tarea 91): rectángulo de arrastre y caja de
+                 nombre junto a él. La capa no intercepta el ratón salvo la propia caja. -->
+            <Canvas x:Name="FaceLayer">
+                <Rectangle x:Name="FaceDraft" Visibility="Collapsed" IsHitTestVisible="False"
+                           Stroke="{DynamicResource Argos.Brush.Face.Confirmed}" StrokeThickness="2"
+                           StrokeDashArray="4 3" Fill="{DynamicResource Argos.Brush.Face.DrawFill}" />
+                <Border x:Name="FaceEditor" Visibility="Collapsed"
+                        Background="{DynamicResource Argos.Brush.Card}"
+                        BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
+                        CornerRadius="{StaticResource Argos.Radius.Card}"
+                        Effect="{DynamicResource Argos.Shadow.Flyout}" Padding="12">
+                    <StackPanel Width="220">
+                        <TextBlock Text="¿Quién es?" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}" />
+                        <TextBox x:Name="FaceNameBox" Margin="0,6,0,0" Style="{StaticResource Argos.TextField}"
+                                 Text="{Binding FaceName, UpdateSourceTrigger=PropertyChanged}"
+                                 LostKeyboardFocus="OnFaceNameLostKeyboardFocus"
+                                 AutomationProperties.Name="Nombre de la persona" />
+                        <TextBlock x:Name="FaceSuggestionText" Margin="0,6,0,0" Cursor="Hand"
+                                   Text="{Binding FaceNameSuggestion, StringFormat='Sugerencia: {0}'}"
+                                   Style="{StaticResource Argos.Text.Caption}"
+                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                   PreviewMouseLeftButtonDown="OnFaceSuggestionClick"
+                                   Visibility="{Binding HasFaceNameSuggestion, Converter={StaticResource Argos.BoolToVisibility}}" />
+                    </StackPanel>
+                </Border>
+            </Canvas>
+          </Grid>
+        </Border>
+
+        <!-- Indicador si la carga pasa de 500 ms (docs/DISENO.md §8.2.5). -->
+        <Grid Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"
+              Visibility="{Binding IsBusy, Converter={StaticResource Argos.BoolToVisibility}}">
+            <Ellipse x:Name="BusyRing" Width="32" Height="32" Stroke="{DynamicResource Argos.Brush.Accent}" StrokeThickness="3"
+                     StrokeDashArray="1 3" RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform>
+                    <RotateTransform />
+                </Ellipse.RenderTransform>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                 From="0" To="360" Duration="0:0:1" RepeatBehavior="Forever" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
+        </Grid>
+
+        <!-- Sin selección: estado vacío §13. -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource Argos.BoolToVisibility}}">
+            <Border Width="96" Height="96" CornerRadius="{StaticResource Argos.Radius.Card}" HorizontalAlignment="Center"
+                    Background="{DynamicResource Argos.Brush.Card}">
+                <TextBlock x:Name="EmptyGlyph" Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}"
+                           FontSize="40" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Text="Elige una foto para verla en grande" Style="{StaticResource Argos.Text.Subtitle}"
+                       TextAlignment="Center" TextWrapping="Wrap" Margin="0,16,0,0" />
+            <TextBlock Text="Haz clic en una miniatura. Con Ctrl o Mayús puedes elegir varias y compararlas aquí."
+                       Style="{StaticResource Argos.Text.Body}" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                       TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+    </Grid>
+</UserControl>

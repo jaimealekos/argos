@@ -43,8 +43,9 @@ try {
     }
 
     $models = Join-Path $repo 'models'
+    # reference*: imagen y vectores de las pruebas de modelos; no se distribuyen.
     # El modelo grande de Whisper no se distribuye: Argos lo descarga desde Ajustes (tarea 167).
-    Copy-Tree $models (Join-Path $stage 'models') '/XD', (Join-Path $models 'dl'), '/XF', 'ggml-large-v3*.bin', '*.part', '*.sha256'
+    Copy-Tree $models (Join-Path $stage 'models') '/XD', (Join-Path $models 'dl'), '/XF', 'ggml-large-v3*.bin', '*.part', '*.sha256', 'reference*'
 
     # ExifTool: el de -ExifToolDir o, si no, el de digiKam.
     $exifSource = @($ExifToolDir, 'C:\Program Files\digiKam') |

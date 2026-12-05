@@ -23,6 +23,20 @@ Gestor de colecciones fotográficas para Windows 11, pensado para archivos famil
 
 Formatos: JPEG, HEIC/HEIF, PNG, TIFF, WebP, GIF, BMP y RAW (DNG, ARW, CR2, CR3, NEF, RAF, ORF, RW2).
 
+## Capturas
+
+![Colecciones](docs/capturas/1-colecciones.webp)
+*Pantalla de inicio con las colecciones.*
+
+![Línea temporal](docs/capturas/2-linea-temporal.webp)
+*Línea temporal por años, rejilla, vista previa y notas de audio de la foto.*
+
+![Notas de audio](docs/capturas/3-notas-de-audio.webp)
+*Notas de audio agrupadas por sesión, con su forma de onda y la transcripción.*
+
+![Modo entrevista](docs/capturas/4-entrevista.webp)
+*Modo entrevista: la sesión continua se trocea por foto mientras se graba.*
+
 ## Instalación
 
 Descarga `Argos-win11-x64.zip` desde [Releases](../../releases), descomprímelo y ejecuta `Argos.exe`. El paquete incluye .NET, los modelos de caras y de búsqueda, y ExifTool; no requiere instalación. Al no estar firmado, Windows SmartScreen puede pedir confirmación la primera vez.

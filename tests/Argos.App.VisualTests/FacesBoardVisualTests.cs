@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 15: la tarjeta de la mesa de caras enlazaba `ProgressBar.Value` (TwoWay por defecto) con
+/// La tarjeta de la mesa de caras enlazaba `ProgressBar.Value` (TwoWay por defecto) con
 /// `BoardFaceItem.Score` de solo lectura, así que abrir la pestaña Caras lanzaba un
 /// XamlParseException por cada cara. Esta prueba compone la vista con un ViewModel de varias caras
 /// y comprueba que se generan todas sus tarjetas sin lanzar.

@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Negatives;
 
-/// <summary>Tarea 116: importar la base de Almendros sin tocar el origen y ajustar códigos a carpetas.</summary>
+/// <summary>Importar la base de Almendros sin tocar el origen y ajustar códigos a carpetas.</summary>
 public class AlmendrosImportTests
 {
     [Fact]

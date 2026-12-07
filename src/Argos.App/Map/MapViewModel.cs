@@ -18,7 +18,7 @@ namespace Argos.App.Map;
 public sealed record MapHeader(string Title, string Subtitle, string? Tooltip);
 
 /// <summary>
-/// Pantalla Mapa (tarea 68): índice de agrupación de las fotos con GPS, vista del mapa, rejilla y
+/// Pantalla Mapa: índice de agrupación de las fotos con GPS, vista del mapa, rejilla y
 /// vista previa compartidas con Carpetas y el estado del historial. La lectura de GPS pendiente se
 /// lanza aquí, en segundo plano, la primera vez que se entra en una colección con fotos sin leer.
 /// </summary>
@@ -65,7 +65,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
     {
         _services = services ?? throw new ArgumentNullException(nameof(services));
         Dispatcher = System.Windows.Application.Current?.Dispatcher;
-        // Vista previa propia del Mapa, oculta por omisión (tarea-68 §3.1).
+        // Vista previa propia del Mapa, oculta por omisión.
         Workspace = new PhotoWorkspaceViewModel(services, PreviewOpenKey, previewOpenByDefault: false)
         {
             AlwaysShowFolderLink = true,

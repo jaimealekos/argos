@@ -7,7 +7,7 @@ namespace Argos.App.Shell;
 /// <summary>
 /// Duración medida de cada paso de la última apertura de cada colección, en
 /// %LOCALAPPDATA%\Argos\opening-times.json. Sirve para que la barra de la pantalla de carga avance
-/// al ritmo real de esa colección en este ordenador (tarea 145). Es una caché: si falta o no se
+/// al ritmo real de esa colección en este ordenador. Es una caché: si falta o no se
 /// puede leer, la barra usa las duraciones por defecto.
 /// </summary>
 public sealed class OpeningTimes

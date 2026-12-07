@@ -19,13 +19,13 @@ public sealed record DecadeLabel(int Decade, int Count, int FirstYear, int LastY
     /// <summary>Etiqueta de la década («Años 60», y «Años 2000» desde el año 2000).</summary>
     public string Label => DecadeLabelText(Decade);
 
-    /// <summary>Texto de la etiqueta de una década (docs/diseno-grafico/tarea-38-linea-temporal.md §4).</summary>
+    /// <summary>Texto de la etiqueta de una década.</summary>
     public static string DecadeLabelText(int decade) =>
         decade >= 2000 ? $"Años {decade}" : $"Años {decade % 100:00}";
 }
 
 /// <summary>
-/// Línea temporal (docs/diseno-grafico/tarea-38-linea-temporal.md): la vista de Carpetas con la
+/// Línea temporal: la vista de Carpetas con la
 /// columna izquierda sustituida por la gráfica de años en vertical. Reutiliza la rejilla y la vista
 /// previa por composición (<see cref="PhotoWorkspaceViewModel"/>).
 /// </summary>
@@ -33,7 +33,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
 {
     private static readonly CultureInfo Spanish = new("es-ES");
 
-    /// <summary>Anchos de la columna de años (docs/diseno-grafico/tarea-38-linea-temporal.md §3).</summary>
+    /// <summary>Anchos de la columna de años.</summary>
     public const double MinYearsWidth = 220;
     public const double MaxYearsWidth = 480;
     public const double DefaultYearsWidth = 320;
@@ -101,7 +101,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         };
 
         // La lista de años se lee al activar la pantalla (ReloadAsync); sin ventana la cargan las pruebas.
-        // En esta pestaña la rejilla empieza siempre por fecha, las más antiguas primero (tarea 92).
+        // En esta pestaña la rejilla empieza siempre por fecha, las más antiguas primero.
         Grid.Sort = PhotoSort.DateAsc;
         YearsWidth = LoadYearsWidth();
         _services.PhotosChanged += OnPhotosChanged;
@@ -177,7 +177,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         : string.Empty;
 
     /// <summary>
-    /// Recuento de la cabecera del contenido (docs/diseno-grafico/tarea-38-linea-temporal.md §8):
+    /// Recuento de la cabecera del contenido:
     /// «46 fotos», «412 fotos · de 1962 a 1969», «46 fotos · en 1968», «760 fotos»; con algún chip
     /// activo añade «· x de N fotos», con N las fotos del periodo sin chips.
     /// </summary>
@@ -352,7 +352,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
             OnPropertyChanged(nameof(HeaderSubtitle));
     }
 
-    /// <summary>Filtro base de los chips, sin el año del periodo (docs/…/tarea-38-linea-temporal.md §8).</summary>
+    /// <summary>Filtro base de los chips, sin el año del periodo.</summary>
     private PhotoFilter ChipsFilter() =>
         (Filter.Filter ?? new PhotoFilter()) with { YearFrom = null, YearTo = null, Undated = false };
 
@@ -381,7 +381,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         OnPropertyChanged(nameof(HeaderSubtitle));
     }
 
-    /// <summary>Estado vacío de la rejilla cuando no hay periodo elegido (docs/…/tarea-38-linea-temporal.md §11).</summary>
+    /// <summary>Estado vacío de la rejilla cuando no hay periodo elegido.</summary>
     private void ApplyNoPeriodEmptyState()
     {
         if (!Grid.IsEmpty)

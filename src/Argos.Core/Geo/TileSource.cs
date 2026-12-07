@@ -23,14 +23,14 @@ public sealed record TileSource(string Name, string UrlTemplate, IReadOnlyList<s
     string Attribution, TileSource? Labels = null, TileSource? Detail = null,
     TileRecolor Recolor = TileRecolor.None)
 {
-    // Esri Canvas sin clave (tarea 70): CARTO pide clave desde 2026 y sin ella sirve teselas con
+    // Esri Canvas sin clave: CARTO pide clave desde 2026 y sin ella sirve teselas con
     // el aviso «API KEY REQUIRED». Esri tiene datos hasta el zoom 16; más cerca devuelve
     // «Map data not yet available».
     private const string EsriCanvas = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
     private const int EsriCanvasMaxZoom = 16;
     private const string EsriAttribution = "Esri, HERE, Garmin · © OpenStreetMap";
 
-    // Tarea 73: por encima del zoom 16 la capa Canvas no tiene datos. World Street Map sí llega al
+    // Por encima del zoom 16 la capa Canvas no tiene datos. World Street Map sí llega al
     // 19 con calles y nombres; se recolorea a gris para que combine con cada tema.
     private const string EsriStreet =
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";

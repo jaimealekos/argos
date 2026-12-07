@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Settings;
 
-/// <summary>Tarea 167: la sección «Transcripción de voz» y sus textos por estado.</summary>
+/// <summary>La sección «Transcripción de voz» y sus textos por estado.</summary>
 public class WhisperModelSectionTests
 {
     private const long TotalBytes = 3_095_033_483;

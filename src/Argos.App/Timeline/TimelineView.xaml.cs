@@ -5,8 +5,7 @@ using Argos.App.Shell;
 namespace Argos.App.Timeline;
 
 /// <summary>
-/// Pestaña Línea temporal: la vista de Carpetas con la columna de años en vertical
-/// (docs/diseno-grafico/tarea-38-linea-temporal.md).
+/// Pestaña Línea temporal: la vista de Carpetas con la columna de años en vertical.
 /// </summary>
 public partial class TimelineView : UserControl, IScreenActivation, IDisposable
 {
@@ -46,7 +45,7 @@ public partial class TimelineView : UserControl, IScreenActivation, IDisposable
         };
     }
 
-    /// <summary>Suelta la rejilla al cambiar de colección, sin esperar a <c>Unloaded</c> (tarea 157).</summary>
+    /// <summary>Suelta la rejilla al cambiar de colección, sin esperar a <c>Unloaded</c>.</summary>
     public void Dispose() => _viewModel.Dispose();
 
     /// <summary>Al volver a la pestaña, recarga solo si hay avisos pendientes o cambió el catálogo.</summary>

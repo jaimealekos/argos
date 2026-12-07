@@ -5,7 +5,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 88: revisión estática de la tarjeta de cara (`Argos.Faces.Card`). La insignia y el
+/// Revisión estática de la tarjeta de cara (`Argos.Faces.Card`). La insignia y el
 /// atenuado viven en disparadores que solo se activan con caras seleccionadas, así que se comprueba
 /// el marcado sin componer la vista.
 /// </summary>

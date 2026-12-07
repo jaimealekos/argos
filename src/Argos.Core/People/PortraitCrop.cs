@@ -4,7 +4,7 @@ using Argos.Core.Model;
 namespace Argos.Core.People;
 
 /// <summary>
-/// Encuadre del retrato de una persona (docs/DISENO.md §8.4): marco fijo con la proporción de la
+/// Encuadre del retrato de una persona: marco fijo con la proporción de la
 /// tarjeta de Personas (3:4) y rectángulo normalizado sobre la foto ya orientada. Comparte la
 /// geometría de la portada de colección (<see cref="CoverViewport"/>) para no duplicarla.
 /// </summary>

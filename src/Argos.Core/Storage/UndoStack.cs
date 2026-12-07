@@ -11,7 +11,7 @@ public sealed class UndoStack
     private readonly List<Entry> _redo = new();
 
     /// <summary>
-    /// Grupo abierto en cada hilo (tarea 152): unir notas deja el grupo abierto mientras ffmpeg
+    /// Grupo abierto en cada hilo: unir notas deja el grupo abierto mientras ffmpeg
     /// trabaja en segundo plano, y las ediciones de la interfaz en ese rato no deben caer dentro
     /// ni impedir deshacer.
     /// </summary>

@@ -14,7 +14,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Casilla «Solo lectura» de la portada (tarea 103): presencia y estado en la tarjeta, y captura en
+/// Casilla «Solo lectura» de la portada: presencia y estado en la tarjeta, y captura en
 /// oscuro. Deja el PNG en <c>tests/Argos.App.VisualTests/out</c>.
 /// </summary>
 [Collection(VisualTestCollection.Name)]
@@ -72,7 +72,7 @@ public class HomeReadOnlyVisualTests
                 Assert.True(second.IsChecked);
                 Assert.Same(home.ToggleReadOnlyCommand, second.Command);
 
-                // Tarea 106: la casilla va al pie de la tarjeta, sin pisar la foto.
+                // La casilla va al pie de la tarjeta, sin pisar la foto.
                 Button card = buttons[0];
                 CheckBox check = CheckBoxOf(card);
                 Rect bounds = check.TransformToAncestor(card)
@@ -80,7 +80,7 @@ public class HomeReadOnlyVisualTests
                 double coverHeight = (double)view.FindResource("Argos.Home.CoverHeight");
                 Assert.True(bounds.Top >= coverHeight, $"La casilla empieza en {bounds.Top}, dentro de la foto.");
                 Assert.True(bounds.Bottom <= card.ActualHeight, $"La casilla se sale de la tarjeta ({bounds.Bottom}).");
-                // Tarea 107: aire bajo la casilla, no pegada al borde de la tarjeta.
+                // Aire bajo la casilla, no pegada al borde de la tarjeta.
                 Assert.True(card.ActualHeight - bounds.Bottom >= 14, $"La casilla queda a {card.ActualHeight - bounds.Bottom} px del borde; debe tener aire.");
                 Assert.True(bounds.Height <= 16, $"La casilla mide {bounds.Height} px de alto; debe ser pequeña.");
 

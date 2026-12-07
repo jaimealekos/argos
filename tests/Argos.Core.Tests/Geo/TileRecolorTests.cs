@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Geo;
 
-/// <summary>Recoloreado de las teselas de detalle (tarea 73).</summary>
+/// <summary>Recoloreado de las teselas de detalle.</summary>
 public class TileRecolorTests
 {
     [Fact]

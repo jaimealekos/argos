@@ -167,7 +167,7 @@ public sealed class CollectionSession : IDisposable
             session._changesAtOpen = session.TotalChanges();
             session.StartHeartbeat();
 
-            // Tarea 118: las impresiones que quedaron pendientes de este equipo se pasan al
+            // Las impresiones que quedaron pendientes de este equipo se pasan al
             // registro en cuanto la colección se puede escribir.
             if (!session.ReadOnly)
             {

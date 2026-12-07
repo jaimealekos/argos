@@ -70,7 +70,7 @@
                     Command="{Binding OpenInEditorCommand}" />
         </StackPanel>
 
-        <!-- Botón de notas de audio, arriba a la izquierda (tarea 129). -->
+        <!-- Botón de notas de audio, arriba a la izquierda. -->
         <Button x:Name="AudioButton"
                 Width="28" Height="28" Padding="0" Margin="16"
                 HorizontalAlignment="Left" VerticalAlignment="Top"
@@ -171,7 +171,7 @@
                 Command="{Binding NextCommand}" ToolTip="Foto siguiente (flecha derecha)" Focusable="False"
                 AutomationProperties.Name="Foto siguiente" />
 
-        <!-- Indicador de zoom (docs/DISENO.md §8.3, §14.1.2): insignia grande, ya no píldora. -->
+        <!-- Indicador de zoom: insignia grande, ya no píldora. -->
         <Border x:Name="ZoomPill" Style="{StaticResource Argos.Badge.Large}"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom"
                 Margin="0,0,0,104" Visibility="Collapsed" IsHitTestVisible="False">

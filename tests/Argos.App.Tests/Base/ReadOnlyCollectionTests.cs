@@ -12,7 +12,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Base;
 
-/// <summary>Tarea 103: «Solo lectura» por colección en la portada.</summary>
+/// <summary>«Solo lectura» por colección en la portada.</summary>
 public class ReadOnlyCollectionTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);

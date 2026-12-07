@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Alto contraste de Windows. Mantiene las claves Argos.Color.* y Argos.Brush.* que usan los
-         estilos propios, pero con los colores del sistema en lugar de la paleta de DISENO. Así los
+         estilos propios, pero con los colores del sistema en lugar de la paleta. Así los
          controles (incluidos los estilos implícitos de ComboBox/CheckBox/Expander) no se quedan
          sin pincel cuando ThemeManager no carga Colors.Dark/Light. -->
 

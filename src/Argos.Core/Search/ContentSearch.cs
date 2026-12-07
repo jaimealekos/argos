@@ -132,7 +132,7 @@ public sealed class ContentSearch
             return Snapshot.Empty(null);
 
         // Con el cerrojo del catálogo: el cierre de la colección libera las bases bajo él, y una
-        // lectura sin cerrojo en el pool de hilos rompía SqliteConnection.Close (tarea 153).
+        // lectura sin cerrojo en el pool de hilos rompía SqliteConnection.Close.
         IReadOnlyDictionary<long, float[]> vectors;
         lock (CatalogGate.Lock)
             vectors = _session.Vectors.GetImageVectors(modelId);

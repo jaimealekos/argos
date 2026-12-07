@@ -18,7 +18,7 @@ public sealed class InterviewProcessingException : Exception
 }
 
 /// <summary>Resumen de una grabación troceada.</summary>
-/// <param name="PhotoIds">Fotos que han recibido alguna nota, sin repetir (tarea 158).</param>
+/// <param name="PhotoIds">Fotos que han recibido alguna nota, sin repetir.</param>
 public sealed record InterviewProcessingResult(int Segments, int Recordings, long DurationMs,
     IReadOnlyList<long> PhotoIds);
 

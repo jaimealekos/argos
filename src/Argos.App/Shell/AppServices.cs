@@ -123,7 +123,7 @@ public sealed class AppServices
     /// <summary>Ajustes de usuario actuales.</summary>
     public AppSettings Settings { get; private set; }
 
-    /// <summary>Tamaño de los divisores recordado por colección (tarea 117).</summary>
+    /// <summary>Tamaño de los divisores recordado por colección.</summary>
     public CollectionViewState ViewState { get; }
 
     /// <summary>Grabación de entrevistas: un único controlador por aplicación.</summary>
@@ -134,7 +134,7 @@ public sealed class AppServices
 
     /// <summary>
     /// Almacén del modelo grande de Whisper, uno por aplicación e independiente de la colección
-    /// abierta (tarea 167). Se crea al arrancar y se libera al salir.
+    /// abierta. Se crea al arrancar y se libera al salir.
     /// </summary>
     public WhisperModelStore WhisperModel { get; }
 
@@ -546,7 +546,7 @@ public sealed class AppServices
     }
 
     // Las teselas de un origen retirado no se vuelven a usar; las de CARTO, además, solo traían
-    // el aviso «API KEY REQUIRED» (tarea 70).
+    // el aviso «API KEY REQUIRED».
     private void DeleteRetiredTileCaches(string root)
     {
         foreach (string name in TileSource.RetiredCacheNames)
@@ -827,7 +827,7 @@ public sealed class AppServices
         _ = prefetcher.ReleaseAsync();
     }
 
-    /// <summary>Pantalla de carga de la apertura de una colección (tarea 145).</summary>
+    /// <summary>Pantalla de carga de la apertura de una colección.</summary>
     public OpeningProgress Opening { get; } = new(new OpeningTimes(OpeningTimes.DefaultPath));
 
     /// <summary>
@@ -1010,7 +1010,7 @@ public sealed class AppServices
     }
 
     /// <summary>
-    /// Vuelve a la carpeta de la última foto vista al abrir la colección (tarea 117), si el ajuste
+    /// Vuelve a la carpeta de la última foto vista al abrir la colección, si el ajuste
     /// está activo y la foto sigue en el catálogo. Una foto desaparecida no impide abrir la colección.
     /// </summary>
     private void TryReopenLastPhoto(CollectionSession session)

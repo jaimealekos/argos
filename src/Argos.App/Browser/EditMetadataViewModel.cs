@@ -24,7 +24,7 @@ public enum DateEditMode
 }
 
 /// <summary>
-/// Diálogo «Editar metadatos» (tareas 61 y 62): cambia la fecha de una selección de fotos en lote,
+/// Diálogo «Editar metadatos»: cambia la fecha de una selección de fotos en lote,
 /// con una sola entrada de deshacer, y avisa a <see cref="MetadataSyncHost"/> para escribirla en
 /// los ficheros.
 /// </summary>

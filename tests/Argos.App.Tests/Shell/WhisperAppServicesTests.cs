@@ -11,7 +11,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Shell;
 
-/// <summary>Tarea 167: al instalar el modelo, AppServices retoma la cola de transcripción.</summary>
+/// <summary>Al instalar el modelo, AppServices retoma la cola de transcripción.</summary>
 public class WhisperAppServicesTests
 {
     [Fact]

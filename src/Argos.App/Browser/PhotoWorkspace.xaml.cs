@@ -13,8 +13,7 @@ using Argos.Core.Queries;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Control común de la pantalla Principal y la Línea temporal (docs/diseno-grafico/
-/// tarea-38-linea-temporal.md §9): columna izquierda + divisor + rejilla con cabecera y filtros +
+/// Control común de la pantalla Principal y la Línea temporal: columna izquierda + divisor + rejilla con cabecera y filtros +
 /// divisor + vista previa con cabecera. La columna izquierda la rellena cada pestaña con
 /// <see cref="LeftPane"/>; el panel «Datos de la foto» al pie es del control.
 /// </summary>
@@ -59,7 +58,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// El botón, el divisor y el reproductor de notas se enlazan al espacio de trabajo y no al
-    /// DataContext de la pestaña, que solo en Carpetas reenviaba el audio (tarea 154).
+    /// DataContext de la pestaña, que solo en Carpetas reenviaba el audio.
     /// </summary>
     private void BindAudio(PhotoWorkspaceViewModel? workspace)
     {
@@ -102,7 +101,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// La columna izquierda se superpone al estrechar; el Mapa lo desactiva porque un mapa de 300 px
-    /// superpuesto no sirve (docs/diseno-grafico/tarea-68-mapa.md §3.1).
+    /// superpuesto no sirve.
     /// </summary>
     public bool LeftCollapsible { get; set; } = true;
 
@@ -157,7 +156,7 @@ public partial class PhotoWorkspace : UserControl
         LeftMenuButton.ToolTip = LeftPaneName;
         System.Windows.Automation.AutomationProperties.SetName(LeftMenuButton, LeftPaneName);
         Workspace.Preview.PixelsPerDip = VisualTreeHelper.GetDpi(this).DpiScaleX;
-        // Las caras sin nombre solo se filtran en modo organizar (tarea 39 §2.8).
+        // Las caras sin nombre solo se filtran en modo organizar.
         Workspace.Filter.ShowUnnamedFacesFilter = Workspace.Services.Settings.OrganizeMode;
         ApplyPreviewLayout();
         ApplyDataVisibility();
@@ -201,7 +200,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Reparte el ancho entre la rejilla y la vista previa: automático (ambas a partes iguales) o
-    /// el ancho guardado para la vista previa (docs/DISENO.md §8.2.5).
+    /// el ancho guardado para la vista previa.
     /// </summary>
     private void ApplyPreviewLayout()
     {
@@ -381,7 +380,7 @@ public partial class PhotoWorkspace : UserControl
     }
 
     /// <summary>
-    /// Compacta la cabecera al estrechar (docs/diseno-grafico/tarea-39-filtros.md §5.2): «Ordenar:»
+    /// Compacta la cabecera al estrechar: «Ordenar:»
     /// completo ≥ 560, sin «Ordenar:» entre 400 y 559, y solo el icono con el deslizador a 96 por
     /// debajo de 400. Nunca se oculta el título ni el tamaño.
     /// </summary>
@@ -562,7 +561,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Doble clic en una celda de la vista previa: abre el visor en esa foto con la selección como
-    /// secuencia, sin cambiarla (docs/DISENO.md §8.2.5).
+    /// secuencia, sin cambiarla.
     /// </summary>
     private void OnPreviewTileActivated(object? sender, long photoId)
     {
@@ -964,7 +963,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Parte del alto de la vista previa que puede ocupar el reproductor de notas, también al mover
-    /// el divisor a mano: con muchas notas la foto no desaparece y la lista se desplaza (tarea 139).
+    /// el divisor a mano: con muchas notas la foto no desaparece y la lista se desplaza.
     /// </summary>
     private const double AudioMaxShare = 0.5;
     private const double InterviewMonitorMargin = 6;
@@ -977,7 +976,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Tope del reproductor: el monitor de la entrevista se lleva su alto, así que el tope se
-    /// recalcula al cambiar el tamaño y también al empezar o parar la grabación (tarea 163).
+    /// recalcula al cambiar el tamaño y también al empezar o parar la grabación.
     /// </summary>
     private void UpdateAudioMaxHeight()
     {
@@ -992,7 +991,7 @@ public partial class PhotoWorkspace : UserControl
     }
 
     /// <summary>
-    /// El divisor no deja el reproductor por debajo de onda, controles y primera nota (tarea 141).
+    /// El divisor no deja el reproductor por debajo de onda, controles y primera nota.
     /// Oculto no reserva nada.
     /// </summary>
     private void UpdateAudioMinHeight() =>
@@ -1081,7 +1080,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Flechas ↑ ↓: la foto de la fila vecina cuyo centro queda más cerca en horizontal; en su
-    /// defecto, un salto por fotos (docs/DISENO.md §14.3.2).
+    /// defecto, un salto por fotos.
     /// </summary>
     private void MoveVertical(PhotoGridViewModel grid, int direction, bool extend)
     {
@@ -1263,7 +1262,7 @@ public partial class PhotoWorkspace : UserControl
 
     /// <summary>
     /// Un clic sin arrastre limpia la selección salvo que empezara sobre un lomo de año, que no
-    /// cambia la selección ni la vista previa (tarea 51).
+    /// cambia la selección ni la vista previa.
     /// </summary>
     internal static bool ShouldClearSelection(Rect rectangle, bool startedOnSpine) =>
         IsPlainClick(rectangle) && !startedOnSpine;
@@ -1313,12 +1312,12 @@ public partial class PhotoWorkspace : UserControl
     /// <summary>Fila de filtros del espacio de trabajo; la usan las pruebas visuales.</summary>
     internal FilterBar FilterControlHost => FilterControl;
 
-    /// <summary>Fija el ancho de la columna de la rejilla; lo usan las pruebas visuales (tarea 39).</summary>
+    /// <summary>Fija el ancho de la columna de la rejilla; lo usan las pruebas visuales.</summary>
     internal void SetGridWidthForTests(double width) => GridColumn.Width = new GridLength(width);
 
     /// <summary>
     /// Fija el menú contextual de la rejilla, de «Más acciones» y del clic derecho en la vista
-    /// previa (tarea 114); lo llama la pestaña.
+    /// previa; lo llama la pestaña.
     /// </summary>
     internal void AttachGridActionsMenu()
     {

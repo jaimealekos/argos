@@ -4,7 +4,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Texto y medidas del lomo de mes (docs/DISENO.md §15.7): la mitad de ancho que el de año, letra
+/// Texto y medidas del lomo de mes: la mitad de ancho que el de año, letra
 /// más pequeña y el mes con el año en la etiqueta.
 /// </summary>
 public class MonthSpineCellTests

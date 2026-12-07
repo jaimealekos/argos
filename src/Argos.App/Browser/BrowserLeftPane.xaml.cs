@@ -6,7 +6,7 @@ using System.Windows.Media;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Columna izquierda de la pestaña Carpetas (docs/diseno-grafico/tarea-38-linea-temporal.md §9): el
+/// Columna izquierda de la pestaña Carpetas: el
 /// árbol de carpetas y su ratón/teclado. La hospeda el <see cref="PhotoWorkspace"/>.
 /// </summary>
 public partial class BrowserLeftPane : UserControl
@@ -26,7 +26,7 @@ public partial class BrowserLeftPane : UserControl
     }
 
     /// <summary>
-    /// Ratón del árbol: clic, Ctrl+clic, Mayús+clic y Ctrl+Mayús+clic (docs/DISENO.md §14.2.4).
+    /// Ratón del árbol: clic, Ctrl+clic, Mayús+clic y Ctrl+Mayús+clic.
     /// El chevron despliega o pliega sin cambiar la selección.
     /// </summary>
     private void OnTreeMouseDown(object sender, MouseButtonEventArgs e)
@@ -49,7 +49,7 @@ public partial class BrowserLeftPane : UserControl
         FolderTree.Focus();
         if (e.ClickCount == 2)
         {
-            // En una colección de negativos el doble clic lleva al carrete de la carpeta (tarea 128);
+            // En una colección de negativos el doble clic lleva al carrete de la carpeta;
             // una carpeta sin carrete sigue plegando y desplegando.
             if (!ViewModel.OpenRollOfFolder(node.RelPath))
                 node.IsExpanded = !node.IsExpanded;

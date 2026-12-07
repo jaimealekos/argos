@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 120: troceado de una entrevista por fotos y conversión a MP3.</summary>
+/// <summary>Troceado de una entrevista por fotos y conversión a MP3.</summary>
 public class InterviewAudioProcessorTests
 {
     private const string Stamp = "20261119214000";

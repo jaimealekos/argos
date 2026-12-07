@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Settings;
 
-/// <summary>Tarea 117: ajustes por colección de ventana, divisores y última foto vista.</summary>
+/// <summary>Ajustes por colección de ventana, divisores y última foto vista.</summary>
 public class CollectionViewSettingsTests : IDisposable
 {
     private readonly string _dir;

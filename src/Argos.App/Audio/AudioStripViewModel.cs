@@ -22,7 +22,7 @@ public sealed partial class AudioNoteRow : ObservableObject
     {
         Note = note ?? throw new ArgumentNullException(nameof(note));
         Number = number;
-        // Sin fichero o sin duración no hay nada que oír ni dibujar (tarea 130).
+        // Sin fichero o sin duración no hay nada que oír ni dibujar.
         IsMissing = !fileExists || note.Recording.DurationMs <= 0;
         Stamp = DateTimeOffset.FromUnixTimeSeconds(note.Recording.CreatedUtc).LocalDateTime
             .ToString(CoreAudioNotes.StampFormat, CultureInfo.InvariantCulture);
@@ -57,7 +57,7 @@ public sealed partial class AudioNoteRow : ObservableObject
     [ObservableProperty]
     private bool isCurrent;
 
-    /// <summary>Está seleccionada para las acciones en lote (tarea 152).</summary>
+    /// <summary>Está seleccionada para las acciones en lote.</summary>
     [ObservableProperty]
     private bool isSelected;
 
@@ -106,7 +106,7 @@ public sealed partial class TranscriptSegmentRow : ObservableObject
 }
 
 /// <summary>
-/// Reproductor de notas de audio (docs/modulos/notas-reproductor.md §3 y §4): cabecera, onda,
+/// Reproductor de notas de audio: cabecera, onda,
 /// controles, lista de notas y texto transcrito. Comparte la reproducción con el resto de la
 /// aplicación a través de <see cref="AudioPlayback"/>.
 /// </summary>
@@ -300,8 +300,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
 
         IReadOnlyList<AudioNoteRow> source = await LoadNotesAsync(photoId).ConfigureAwait(true);
-        // Al pasar rápido de foto, una carga vieja que termina tarde no pisa la de la foto actual
-        // (tarea 138).
+        // Al pasar rápido de foto, una carga vieja que termina tarde no pisa la de la foto actual.
         if (_disposed || _photoId != photoId)
             return;
 
@@ -314,7 +313,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
             CurrentRow = null;
             Peaks = null;
             TranscriptSegments = Array.Empty<TranscriptSegmentRow>();
-            // Sin notas no queda estado de transcripción de la foto anterior (tarea 131).
+            // Sin notas no queda estado de transcripción de la foto anterior.
             TranscriptState = TranscriptState.Pending;
             OnPropertyChanged(nameof(TranscriptStatusText));
             OnPropertyChanged(nameof(HasSegments));
@@ -668,8 +667,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            // Sin onda la nota se sigue oyendo: se anota en el log y no se interrumpe con un diálogo
-            // (tarea 130).
+            // Sin onda la nota se sigue oyendo: se anota en el log y no se interrumpe con un diálogo.
             System.Diagnostics.Trace.TraceWarning(
                 $"La forma de onda de «{Path.GetFileName(row.Note.AbsolutePath)}» no se ha podido calcular: {ex.Message}");
         }
@@ -1032,7 +1030,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// La foto abierta no tenía notas y acaba de recibir la primera (grabada en la entrevista o
-    /// recuperada al deshacer): la vista previa despliega el reproductor (tarea 159).
+    /// recuperada al deshacer): la vista previa despliega el reproductor.
     /// </summary>
     public event EventHandler? FirstNoteArrived;
 

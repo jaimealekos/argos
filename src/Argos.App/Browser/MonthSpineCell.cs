@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Lomo de mes de la rejilla (docs/DISENO.md §15.7): una columna más fina que el lomo de año, con
+/// Lomo de mes de la rejilla: una columna más fina que el lomo de año, con
 /// «MM.AAAA» apilado y el número de fotos de ese mes. Aparece antes de la primera foto de cada mes
 /// dentro de un año, solo con orden por fecha. Las fotos sin fecha o con el mes desconocido (00) no
 /// llevan lomo de mes.
@@ -81,7 +81,7 @@ public sealed partial class MonthSpineCell : GridItem
     [ObservableProperty]
     private Thickness labelPadding;
 
-    /// <summary>Reajusta las medidas al tamaño de miniatura actual (zoom, tarea 3).</summary>
+    /// <summary>Reajusta las medidas al tamaño de miniatura actual (zoom).</summary>
     public void ApplyCellSize(double cellSize)
     {
         MonthSpineMetrics metrics = MetricsFor(GridSizes.StepIndex(cellSize));
@@ -109,6 +109,6 @@ public sealed partial class MonthSpineCell : GridItem
     private static double Resource(string key, double fallback) =>
         Application.Current?.TryFindResource(key) is double value ? value : fallback;
 
-    /// <summary>Medidas de un paso del deslizador (docs/DISENO.md §15.7).</summary>
+    /// <summary>Medidas de un paso del deslizador.</summary>
     private readonly record struct MonthSpineMetrics(double Width, double FontSize, double Padding, double Margin);
 }

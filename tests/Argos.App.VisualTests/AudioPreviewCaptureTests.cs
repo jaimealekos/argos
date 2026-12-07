@@ -98,7 +98,7 @@ public class AudioPreviewCaptureTests
         }
 
         Assert.True(new FileInfo(path).Length > 0);
-        // Con muchas notas el reproductor no pasa de la mitad de la vista previa (tarea 139).
+        // Con muchas notas el reproductor no pasa de la mitad de la vista previa.
         Assert.True(audioHeight <= previewHeight / 2 + 1, $"Reproductor {audioHeight} de {previewHeight}.");
     }
 
@@ -180,7 +180,7 @@ public class AudioPreviewCaptureTests
     }
 
     /// <summary>
-    /// Tarea 154: fuera de Carpetas (Personas, Línea temporal, Mapa) la pestaña no reenviaba el
+    /// Fuera de Carpetas (Personas, Línea temporal, Mapa) la pestaña no reenviaba el
     /// audio y el reproductor salía siempre, vacío, y el micrófono no lo cerraba.
     /// </summary>
     [Fact]

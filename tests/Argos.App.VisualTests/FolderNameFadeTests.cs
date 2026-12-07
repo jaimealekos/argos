@@ -14,7 +14,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Degradado de recorte del nombre de carpeta del árbol (tarea 36, docs/DISENO.md §14.2.1): un nombre
+/// Degradado de recorte del nombre de carpeta del árbol: un nombre
 /// largo se funde a transparente en sus últimos 24 px —sin elipsis y sin pisar el scroll vertical— y
 /// el recorte sigue al ancho real de la columna. Deja además capturas del caso recortado, en oscuro y
 /// claro, en <c>tests/Argos.App.VisualTests/out</c>.

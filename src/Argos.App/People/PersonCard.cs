@@ -7,7 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.People;
 
 /// <summary>
-/// Retrato de una persona en la rejilla de Personas (docs/DISENO.md §8.4): nombre, número de
+/// Retrato de una persona en la rejilla de Personas: nombre, número de
 /// fotos y años de vida, con el recorte de su cara de portada cuando ya se ha cargado.
 /// </summary>
 public sealed partial class PersonCard : ObservableObject
@@ -76,7 +76,7 @@ public sealed partial class PersonCard : ObservableObject
         _ => null,
     };
 
-    /// <summary>Iniciales con la regla de docs/DISENO.md §8.4, sin partículas («de la», «y»…).</summary>
+    /// <summary>Iniciales, sin partículas («de la», «y»…).</summary>
     internal static string BuildInitials(string name)
     {
         string[] significant = name.Split(' ', StringSplitOptions.RemoveEmptyEntries)

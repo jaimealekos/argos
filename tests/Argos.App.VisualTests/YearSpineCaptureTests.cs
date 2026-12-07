@@ -11,7 +11,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Capturas del lomo de año y del marbete de carpeta (tarea 34) para revisar el trabajo gráfico a
+/// Capturas del lomo de año y del marbete de carpeta para revisar el trabajo gráfico a
 /// ojo: oscuro y claro, con S = 96 y S = 200, un lomo «Sin fecha» y una foto vertical con marbete.
 /// No comprueba píxeles: deja los PNG en <c>tests/Argos.App.VisualTests/out</c> (no versionado).
 /// </summary>

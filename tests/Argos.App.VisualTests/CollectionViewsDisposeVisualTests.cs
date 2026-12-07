@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 157: al cambiar de colección <c>ScreenHost.Reset</c> libera las vistas <see cref="IDisposable"/>.
+/// Al cambiar de colección <c>ScreenHost.Reset</c> libera las vistas <see cref="IDisposable"/>.
 /// Personas debe soltar también la ficha abierta, cuya rejilla seguía escuchando los cambios de la
 /// colección nueva y leía con la conexión ya cerrada.
 /// </summary>

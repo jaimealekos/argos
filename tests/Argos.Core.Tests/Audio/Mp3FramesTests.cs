@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: lectura y escritura de tramas MP3 sin recodificar.</summary>
+/// <summary>Lectura y escritura de tramas MP3 sin recodificar.</summary>
 public class Mp3FramesTests
 {
     [Fact]

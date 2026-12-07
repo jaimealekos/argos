@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Geo;
 
-/// <summary>Orígenes de teselas por defecto (tareas 70 y 73).</summary>
+/// <summary>Orígenes de teselas por defecto.</summary>
 public class TileSourceTests
 {
     [Fact]

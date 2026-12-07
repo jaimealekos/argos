@@ -11,8 +11,8 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Capturas del diálogo de encuadre de portada y de una tarjeta con portada propia (tarea 80), y del
-/// mismo diálogo con la proporción del retrato de persona (tarea 101), para revisar el trabajo
+/// Capturas del diálogo de encuadre de portada y de una tarjeta con portada propia, y del
+/// mismo diálogo con la proporción del retrato de persona, para revisar el trabajo
 /// gráfico a ojo. Deja los PNG en <c>tests/Argos.App.VisualTests/out</c>.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

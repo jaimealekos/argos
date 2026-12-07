@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Argos.App.Tests.AudioNotes;
 
-/// <summary>Tarea 129 F: el botón Entrevista solo se enciende donde hay una foto.</summary>
+/// <summary>El botón Entrevista solo se enciende donde hay una foto.</summary>
 public class InterviewAvailabilityTests
 {
     [Fact]

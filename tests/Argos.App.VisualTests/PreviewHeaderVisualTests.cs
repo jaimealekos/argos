@@ -11,7 +11,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Cabecera de la vista previa (tareas 26, 28, 30 y 40, docs/DISENO.md §14.5): título, fecha y
+/// Cabecera de la vista previa: título, fecha y
 /// carpeta seguidos y alineados a la izquierda, sin solaparse con los botones, con la fecha oculta
 /// por debajo del mínimo de texto. Deja capturas en <c>tests/Argos.App.VisualTests/out</c>.
 /// </summary>
@@ -180,12 +180,12 @@ public class PreviewHeaderVisualTests
             var viewModel = (BrowserViewModel)browser.DataContext;
             var host = (FrameworkElement)browser.Workspace.FindName("PreviewHost")!;
 
-            // Tarea 114: el clic derecho en la foto abre el mismo menú que «Más acciones».
+            // El clic derecho en la foto abre el mismo menú que «Más acciones».
             var previewPane = (FrameworkElement)browser.Workspace.FindName("PreviewControl")!;
             var moreButton = (FrameworkElement)browser.Workspace.FindName("PreviewMoreButton")!;
             sharedMenu = previewPane.ContextMenu is not null && ReferenceEquals(previewPane.ContextMenu, moreButton.ContextMenu);
 
-            // Tarea 110: con ancho guardado, estrechar la ventana encoge también la vista previa.
+            // Con ancho guardado, estrechar la ventana encoge también la vista previa.
             viewModel.SavePreviewWidth(800);
             TogglePreview(viewModel);
             browser.UpdateLayout();

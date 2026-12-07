@@ -16,7 +16,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Argos.App.AudioNotes;
 
-/// <summary>Cómo se agrupa la lista de notas (docs/modulos/notas-pantalla.md §2).</summary>
+/// <summary>Cómo se agrupa la lista de notas.</summary>
 public enum AudioNotesGrouping
 {
     /// <summary>Por sesión de entrevista (de serie).</summary>
@@ -200,7 +200,7 @@ public sealed partial class AudioNotesGroup : ObservableObject
 }
 
 /// <summary>
-/// Pantalla Notas de audio (docs/modulos/notas-pantalla.md): agrupa, filtra, ordena y resume las
+/// Pantalla Notas de audio: agrupa, filtra, ordena y resume las
 /// notas de la colección; reproduce una nota o un relato y busca en lo transcrito.
 /// </summary>
 public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable, INavigationStateSource
@@ -488,7 +488,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
     /// <summary>Reproduce las filas indicadas (o la lista filtrada) seguidas, cambiando la foto.</summary>
     public void PlayStory(IReadOnlyList<AudioNoteListItem>? rows = null)
     {
-        // Las notas vacías no suenan ni terminan: el relato se quedaría parado en ellas (tarea 130).
+        // Las notas vacías no suenan ni terminan: el relato se quedaría parado en ellas.
         AudioNote[] story = (rows ?? Notes).Select(row => row.Note)
             .Where(note => note.Recording.DurationMs > 0).ToArray();
         if (story.Length == 0)
@@ -696,7 +696,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
 
     /// <summary>
     /// Clic derecho en una fila: si ya está en la selección, la selección se conserva para que el
-    /// menú actúe sobre todas; si no, pasa a ser la única seleccionada (tarea 162).
+    /// menú actúe sobre todas; si no, pasa a ser la única seleccionada.
     /// </summary>
     public void SelectForContextMenu(AudioNoteListItem row)
     {
@@ -811,7 +811,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
 
     /// <summary>
     /// Exporta un grupo con sus MP3, una foto por nota e «indice.csv», en segundo plano y sin tocar
-    /// la colección (docs/modulos/notas-pantalla.md §3).
+    /// la colección.
     /// </summary>
     public Task ExportGroupAsync(AudioNotesGroup group, string targetDir, CancellationToken cancellationToken = default)
     {
@@ -1164,8 +1164,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
     }
 
     /// <summary>
-    /// Al terminar una nota, la fila y el reproductor se refrescan solos
-    /// (docs/modulos/notas-pantalla.md §5).
+    /// Al terminar una nota, la fila y el reproductor se refrescan solos.
     /// </summary>
     private void OnRecordingTranscribed(object? sender, long recordingId)
     {

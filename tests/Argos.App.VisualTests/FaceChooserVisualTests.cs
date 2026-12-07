@@ -12,7 +12,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Selector «Cambiar retrato» (ventana modal, docs/diseno-grafico/tarea-57-ficha-persona.md): la rejilla de miniaturas de cara se compone y
+/// Selector «Cambiar retrato» (ventana modal): la rejilla de miniaturas de cara se compone y
 /// se abre sin lanzar, cargando los recortes de `faces.db`.
 /// </summary>
 [Collection(VisualTestCollection.Name)]
@@ -52,7 +52,7 @@ public class FaceChooserVisualTests
                     () => viewModel.FaceChoices.Count > 0, TimeSpan.FromSeconds(20));
                 Assert.True(loaded, "La ficha no cargó las caras con recorte");
 
-                // El selector es una ventana modal (tarea 57): se muestra sin modo modal para no
+                // El selector es una ventana modal: se muestra sin modo modal para no
                 // bloquear el hilo de la prueba.
                 var dialog = new PortraitDialog(viewModel) { ShowActivated = false, ShowInTaskbar = false };
                 dialog.Show();

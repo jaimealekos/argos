@@ -4,7 +4,7 @@ namespace Argos.App.Memory;
 
 /// <summary>
 /// Regla única del botón Entrevista: solo se puede empezar donde hay una foto a la que asociar
-/// la grabación (docs/modulos/notas-pantalla.md §6). Con el visor abierto siempre hay foto.
+/// la grabación. Con el visor abierto siempre hay foto.
 /// </summary>
 public static class InterviewAvailability
 {

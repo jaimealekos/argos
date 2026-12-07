@@ -4,7 +4,7 @@ using Xunit;
 namespace Argos.Core.Tests.Storage;
 
 /// <summary>
-/// Un grupo de deshacer abierto en un hilo de fondo (unir notas con ffmpeg, tarea 152) no captura
+/// Un grupo de deshacer abierto en un hilo de fondo (unir notas con ffmpeg) no captura
 /// las ediciones de otro hilo ni impide deshacerlas.
 /// </summary>
 public class UndoStackThreadTests

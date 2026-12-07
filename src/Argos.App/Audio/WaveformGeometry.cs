@@ -6,7 +6,7 @@ namespace Argos.App.Audio;
 /// </summary>
 public static class WaveformGeometry
 {
-    /// <summary>Ancho de una barra y separación entre barras (docs/DISENO.md, notas de audio).</summary>
+    /// <summary>Ancho de una barra y separación entre barras (notas de audio).</summary>
     public const double BarWidth = 2;
 
     /// <summary>Separación entre barras.</summary>

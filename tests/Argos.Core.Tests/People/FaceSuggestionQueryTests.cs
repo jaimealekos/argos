@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.People;
 
-/// <summary>Filtro de caras por persona sugerida (selector de retrato, docs/DISENO.md §8.4).</summary>
+/// <summary>Filtro de caras por persona sugerida (selector de retrato).</summary>
 public class FaceSuggestionQueryTests
 {
     [Fact]

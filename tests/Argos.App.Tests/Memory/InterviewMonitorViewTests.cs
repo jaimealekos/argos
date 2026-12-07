@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Memory;
 
-/// <summary>Tarea 163, módulo 4: escala de las barras y pasos del eje de tiempo del monitor.</summary>
+/// <summary>Escala de las barras y pasos del eje de tiempo del monitor.</summary>
 public class InterviewMonitorViewTests
 {
     [Theory]

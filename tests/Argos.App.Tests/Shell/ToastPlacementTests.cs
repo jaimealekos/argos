@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Shell;
 
-/// <summary>Colocación del aviso abajo a la derecha dentro de la ventana de Argos (tarea 122).</summary>
+/// <summary>Colocación del aviso abajo a la derecha dentro de la ventana de Argos.</summary>
 public sealed class ToastPlacementTests
 {
     [Fact]

@@ -19,7 +19,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 93: el diálogo de la tuerca debe verse en los dos temas y en alto contraste. ComboBox,
+/// El diálogo de la tuerca debe verse en los dos temas y en alto contraste. ComboBox,
 /// ComboBoxItem y CheckBox llevan estilos implícitos de Argos; el Expander de Ajustes usa la clave
 /// Argos.Expander para no tocar las secciones de «Datos de la foto».
 /// </summary>

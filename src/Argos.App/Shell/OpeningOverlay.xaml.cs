@@ -7,7 +7,7 @@ using System.Windows.Threading;
 namespace Argos.App.Shell;
 
 /// <summary>
-/// Vista de <see cref="OpeningProgress"/> (tarea 145). Aparece solo si la apertura dura más de
+/// Vista de <see cref="OpeningProgress"/>. Aparece solo si la apertura dura más de
 /// <see cref="ShowDelay"/>, para que abrir una colección ya precargada no dé un parpadeo, y
 /// mientras está a la vista mueve la barra con un temporizador.
 /// </summary>

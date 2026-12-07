@@ -12,7 +12,7 @@ using Xunit;
 namespace Argos.App.Tests.Timeline;
 
 /// <summary>
-/// Construcción de filas (docs/diseno-grafico/tarea-38-linea-temporal.md §4), teclado (§7),
+/// Construcción de filas, teclado (§7),
 /// selección de la primera foto al elegir periodo (§1.5) e historial (§10) de la Línea temporal.
 /// </summary>
 public class TimelineViewModelTests

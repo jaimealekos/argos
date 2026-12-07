@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.App.VisualTests;
 
-/// <summary>Captura de la pantalla de carga al abrir una colección (tarea 145), en tema claro y oscuro.</summary>
+/// <summary>Captura de la pantalla de carga al abrir una colección, en tema claro y oscuro.</summary>
 [Collection(VisualTestCollection.Name)]
 public class OpeningOverlayCaptureTests
 {

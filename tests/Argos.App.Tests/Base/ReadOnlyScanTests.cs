@@ -11,7 +11,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Base;
 
-/// <summary>Tarea 115: una colección en solo lectura por ajuste se escanea y pregunta antes de añadir.</summary>
+/// <summary>Una colección en solo lectura por ajuste se escanea y pregunta antes de añadir.</summary>
 public class ReadOnlyScanTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);

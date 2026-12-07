@@ -13,7 +13,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Geo;
 
-/// <summary>Precarga de teselas del mapa (tarea 98), sin red: descargador falso sobre disco temporal.</summary>
+/// <summary>Precarga de teselas del mapa, sin red: descargador falso sobre disco temporal.</summary>
 public class TilePrefetcherTests
 {
     private static readonly TileSource Source = new("prueba", "https://tiles/{z}/{x}/{y}.png", [], 19, "© prueba");

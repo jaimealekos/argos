@@ -12,7 +12,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Abrir el visor en una foto concreta (tareas 23 y 37): el visor debe quedarse en la foto pedida
+/// Abrir el visor en una foto concreta: el visor debe quedarse en la foto pedida
 /// en cuanto la tira de miniaturas se hace visible, un clic real en otra miniatura (o las flechas)
 /// debe moverlo, y un doble clic en la línea temporal debe encadenar hasta el visor con esa foto.
 /// </summary>

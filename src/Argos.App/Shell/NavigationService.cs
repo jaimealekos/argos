@@ -11,7 +11,7 @@ public sealed record BrowserNavigation
     /// <summary>Foto que debe quedar seleccionada y con el foco, o null.</summary>
     public long? SelectPhotoId { get; init; }
 
-    /// <summary>Abre la vista previa de la foto seleccionada al entrar (entrevista, tarea 35).</summary>
+    /// <summary>Abre la vista previa de la foto seleccionada al entrar (entrevista).</summary>
     public bool OpenPreview { get; init; }
 }
 

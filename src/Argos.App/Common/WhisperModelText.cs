@@ -5,7 +5,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Textos de la descarga del modelo de voz, compartidos por los Ajustes, la barra de estado y el
-/// aviso de Notas de audio (tarea 167).
+/// aviso de Notas de audio.
 /// </summary>
 internal static class WhisperModelText
 {

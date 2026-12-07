@@ -28,7 +28,7 @@ public partial class AudioStrip : UserControl
 
     /// <summary>
     /// Alto mínimo útil: cabecera, onda, controles y, con varias notas, solo la primera; el resto
-    /// queda tras la barra de la lista (tarea 141).
+    /// queda tras la barra de la lista.
     /// </summary>
     public double CompactHeight
     {
@@ -44,7 +44,7 @@ public partial class AudioStrip : UserControl
     /// <summary>
     /// Alto del reproductor sin la lista más una fila de nota. Recién mostrado, el reproductor aún
     /// mide 0 mientras la lista conserva su alto anterior: la resta daba negativo y WPF rechazaba el
-    /// mínimo de la fila (tarea 146). Nunca baja de 0.
+    /// mínimo de la fila. Nunca baja de 0.
     /// </summary>
     internal static double Compact(double stripHeight, double listHeight, double listTop, double rowHeight) =>
         stripHeight <= 0 ? 0 : Math.Max(0, stripHeight - listHeight + listTop + rowHeight);

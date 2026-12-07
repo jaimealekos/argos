@@ -1380,7 +1380,7 @@ public sealed class AudioNotes
 
     /// <summary>
     /// Avisa de notas creadas fuera de esta clase (el troceado de la entrevista escribe directamente
-    /// en el catálogo): reproductores y listas de esas fotos se refrescan (tarea 158).
+    /// en el catálogo): reproductores y listas de esas fotos se refrescan.
     /// </summary>
     public void NotifyAdded(IReadOnlyCollection<long> photoIds)
     {

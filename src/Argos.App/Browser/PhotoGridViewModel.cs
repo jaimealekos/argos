@@ -78,7 +78,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         Dispatcher = System.Windows.Application.Current?.Dispatcher;
         _services.PhotosChanged += OnPhotosChanged;
         // Crear o borrar notas cambia el micrófono de la miniatura: se refresca al momento, sin
-        // esperar a recargar la carpeta (tarea 165). Es la instancia de la colección de esta rejilla.
+        // esperar a recargar la carpeta. Es la instancia de la colección de esta rejilla.
         _audioNotes = services.AudioNotes;
         if (_audioNotes is not null)
             _audioNotes.Changed += OnAudioNotesChanged;
@@ -89,7 +89,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Secuencia que pinta la rejilla: las celdas con un lomo de año antes de la primera foto de
-    /// cada año y, con la casilla «Meses», un lomo de mes en cada cambio de mes (docs/DISENO.md
+    /// cada año y, con la casilla «Meses», un lomo de mes en cada cambio de mes
     /// §14.3.2 y §15.7). La selección, el teclado y el contador usan solo <see cref="Cells"/>.
     /// </summary>
     public IReadOnlyList<GridItem> Items => _items;
@@ -124,7 +124,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
     /// <summary>No hay celdas que mostrar con el filtro actual.</summary>
     public bool IsEmpty => _cells.Count == 0;
 
-    /// <summary>Título del estado vacío (docs/DISENO.md §8.2.3).</summary>
+    /// <summary>Título del estado vacío.</summary>
     [ObservableProperty]
     private string emptyTitle = string.Empty;
 
@@ -314,7 +314,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         UpdateEmptyState(filter);
 
         // Marbetes (primera foto de cada carpeta) y lomos de año y mes, antes de notificar para no
-        // pintar la secuencia vieja con la selección nueva (docs/DISENO.md §14.3.2 y §15.7). El
+        // pintar la secuencia vieja con la selección nueva. El
         // marbete sale en todos los órdenes menos «Parecido»; los lomos, solo con orden por fecha.
         if (_cells.Count > 0 && ShowsFolderLabels(order))
             await BuildGroupsAsync(token).ConfigureAwait(true);
@@ -378,7 +378,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
             return;
 
         // En la misma tanda: los atributos de las insignias y la fecha de toma de la que sale la
-        // fecha efectiva del globo (tarea 29). Nada de esto toca el catálogo en el hilo de interfaz.
+        // fecha efectiva del globo. Nada de esto toca el catálogo en el hilo de interfaz.
         (IReadOnlyDictionary<long, PhotoSummary> Summaries, IReadOnlyDictionary<long, string?> Taken)? data =
             await BackgroundTask.OffUiAsync(Dispatcher, () => _services.TryWithDatabase(session => (
                 Summaries: session.Db.Catalog.GetPhotoSummaries(ids),
@@ -439,7 +439,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
     /// <summary>
     /// Secuencia del visor y posición de <paramref name="photoId"/> en ella: con varias fotos
     /// seleccionadas, la selección; con una o ninguna, todas las celdas, para que las flechas
-    /// pasen foto (docs/DISENO.md §8.2.5, tarea 151). Foto ausente: posición 0.
+    /// pasen foto. Foto ausente: posición 0.
     /// </summary>
     public (IReadOnlyList<long> Ids, int Index) ViewerSequence(long photoId)
     {
@@ -890,7 +890,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
     /// <summary>
     /// La colección abierta es aquella con la que se creó la rejilla. Su consulta va atada a esa
     /// sesión: una rejilla de una pantalla de la colección anterior que siga viva no debe consultar
-    /// con la conexión ya cerrada (tarea 157).
+    /// con la conexión ya cerrada.
     /// </summary>
     private bool IsOwnSession() => ReferenceEquals(_services.Session, _session);
 

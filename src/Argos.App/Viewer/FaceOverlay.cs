@@ -29,7 +29,7 @@ public sealed class FaceMoveEventArgs : EventArgs
 
 /// <summary>
 /// Dibuja los rectángulos de las caras sobre la imagen. Traduce el rectángulo normalizado de cada
-/// cara a la caja que ocupa la imagen en pantalla y respeta los colores y estilos de DISENO.
+/// cara a la caja que ocupa la imagen en pantalla y respeta los colores y estilos.
 /// </summary>
 public sealed class FaceOverlay : Canvas
 {

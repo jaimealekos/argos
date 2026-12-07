@@ -16,7 +16,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: cola de transcripción con un proceso falso que habla el protocolo.</summary>
+/// <summary>Cola de transcripción con un proceso falso que habla el protocolo.</summary>
 public class TranscriptionQueueTests
 {
     [Fact]

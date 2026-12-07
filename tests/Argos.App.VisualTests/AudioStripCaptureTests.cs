@@ -14,7 +14,7 @@ using Xunit;
 
 namespace Argos.App.VisualTests;
 
-/// <summary>Capturas del reproductor de notas (tareas 123 y 124): una y varias, con texto.</summary>
+/// <summary>Capturas del reproductor de notas: una y varias, con texto.</summary>
 [Collection(VisualTestCollection.Name)]
 public class AudioStripCaptureTests
 {

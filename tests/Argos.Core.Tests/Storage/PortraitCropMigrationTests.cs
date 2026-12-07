@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Storage;
 
-/// <summary>Migración 3 (tarea 101): columnas del encuadre del retrato en `people`.</summary>
+/// <summary>Migración 3: columnas del encuadre del retrato en `people`.</summary>
 public class PortraitCropMigrationTests
 {
     [Fact]

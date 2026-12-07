@@ -32,7 +32,7 @@ public class ContentSearchTests
         Assert.Equal(new[] { playa1, playa2 }, hits.Select(hit => hit.PhotoId).ToArray());
     }
 
-    // --- Tarea 153: la carga lee el catálogo con su cerrojo, el mismo con el que se cierra ---
+    // --- La carga lee el catálogo con su cerrojo, el mismo con el que se cierra ---
     [Fact]
     public async Task LoadWaitsForTheCatalogGateBeforeReadingTheDatabase()
     {

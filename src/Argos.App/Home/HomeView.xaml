@@ -127,7 +127,7 @@
                                Visibility="{Binding HasCovers, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
                 </Grid>
 
-                <!-- Casilla al pie de la tarjeta, fuera de la foto (tarea 106), con aire arriba y abajo (tarea 107). El fondo transparente
+                <!-- Casilla al pie de la tarjeta, fuera de la foto, con aire arriba y abajo. El fondo transparente
                      recoge los clics para que no abran la colección. -->
                 <Border Grid.Row="2" Background="Transparent" Margin="16,10,16,14"
                         HorizontalAlignment="Left"

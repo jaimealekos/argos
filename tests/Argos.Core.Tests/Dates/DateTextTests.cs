@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Dates;
 
-/// <summary>Texto de fecha según su precisión, en castellano (docs/DISENO.md §3, tarea 28).</summary>
+/// <summary>Texto de fecha según su precisión, en castellano.</summary>
 public class DateTextTests
 {
     private static readonly CultureInfo Spanish = new("es-ES");

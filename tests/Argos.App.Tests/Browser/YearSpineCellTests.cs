@@ -7,8 +7,8 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Medidas y texto del lomo de año (docs/DISENO.md §15.3) y reconocimiento del lomo en el clic de la
-/// rejilla (tarea 51): un clic que empieza sobre un lomo no limpia la selección.
+/// Medidas y texto del lomo de año y reconocimiento del lomo en el clic de la
+/// rejilla: un clic que empieza sobre un lomo no limpia la selección.
 /// </summary>
 public class YearSpineCellTests
 {

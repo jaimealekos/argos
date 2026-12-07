@@ -31,7 +31,7 @@ public sealed record PreviewItem(long PhotoId, string FileName)
 }
 
 /// <summary>
-/// Vista previa grande de la pantalla Principal (docs/DISENO.md §8.2.5): una foto entera, o un
+/// Vista previa grande de la pantalla Principal: una foto entera, o un
 /// mosaico de 2 a <see cref="MosaicMax"/> con el reparto que deja cada foto lo mayor posible.
 /// Las imágenes se sirven de la caché de miniaturas mientras la celda quepa en ella y, si no, se
 /// decodifican en segundo plano a la resolución de la celda, entregadas una a una.
@@ -158,7 +158,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool isBusy;
 
-    /// <summary>Mostrar u ocultar los rectángulos de cara (tarea 30); preferencia compartida con el visor.</summary>
+    /// <summary>Mostrar u ocultar los rectángulos de cara; preferencia compartida con el visor.</summary>
     [ObservableProperty]
     private bool showFaces;
 
@@ -393,7 +393,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     /// <summary>
     /// La caja de nombre pierde el foco por un clic fuera o un cambio de foto o de pantalla. Vacía
     /// o solo espacios se descarta como Esc; con texto se guarda tal cual, sin aceptar la
-    /// sugerencia pendiente (tarea 96).
+    /// sugerencia pendiente.
     /// </summary>
     public async Task<bool> CommitOrCancelOnFocusLostAsync()
     {
@@ -763,7 +763,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
         Layout();
     }
 
-    /// <summary>Coloca las celdas y decide si hay que volver a decodificar (docs/DISENO.md §8.2.5).</summary>
+    /// <summary>Coloca las celdas y decide si hay que volver a decodificar.</summary>
     private void Layout()
     {
         if (Tiles.Count == 0)

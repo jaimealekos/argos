@@ -6,7 +6,7 @@ using System.Windows.Input;
 namespace Argos.App.Common;
 
 /// <summary>
-/// Abre un menú anclado a un botón (docs/DISENO.md §7.11): se coloca debajo del botón, alineado con
+/// Abre un menú anclado a un botón: se coloca debajo del botón, alineado con
 /// su borde izquierdo gracias a la compensación de sombra del estilo, y al cerrarse devuelve el foco
 /// al botón para no dejarlo perdido (Esc incluido).
 /// </summary>

@@ -14,7 +14,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Audio;
 
-/// <summary>Tarea 152: acciones en lote del menú del reproductor y su único paso de deshacer.</summary>
+/// <summary>Acciones en lote del menú del reproductor y su único paso de deshacer.</summary>
 public class AudioStripBatchTests
 {
     [Fact]

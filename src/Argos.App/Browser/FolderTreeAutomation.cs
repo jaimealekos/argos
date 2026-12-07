@@ -8,7 +8,7 @@ namespace Argos.App.Browser;
 
 /// <summary>
 /// Árbol de carpetas con selección múltiple: expone al lector de pantalla que se pueden elegir
-/// varias filas a la vez (docs/DISENO.md §14.2.4).
+/// varias filas a la vez.
 /// </summary>
 public sealed class FolderTreeView : TreeView
 {

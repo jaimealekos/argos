@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Capas sobre fotos y visor, independientes del tema. docs/DISENO.md §2.3. -->
+    <!-- Capas sobre fotos y visor, independientes del tema. -->
 
     <SolidColorBrush x:Key="Argos.Brush.Overlay.Scrim" Color="#CC141414" />
     <SolidColorBrush x:Key="Argos.Brush.Overlay.Text" Color="#FFFFFF" />
@@ -32,13 +32,13 @@
     <SolidColorBrush x:Key="Argos.Brush.RecordPressed" Color="#A82720" />
 
     <!-- Notas de audio: el mismo ámbar cálido en claro y oscuro (contraste ≥ 4,5:1 sobre la
-         pastilla negra del 55 %). docs/DISENO.md §8 «Notas de audio». -->
+         pastilla negra del 55 %). -->
     <SolidColorBrush x:Key="Argos.Brush.Audio.Accent" Color="#E5A24A" />
     <SolidColorBrush x:Key="Argos.Brush.Audio.Played" Color="#E5A24A" />
     <SolidColorBrush x:Key="Argos.Brush.Audio.Pending" Color="#8A8175" />
     <SolidColorBrush x:Key="Argos.Brush.Audio.BadgeBack" Color="#8C000000" />
 
-    <!-- Mapa: los marcadores son copias de papel sobre el mapa (tarea-68 §5). -->
+    <!-- Mapa: los marcadores son copias de papel sobre el mapa. -->
     <SolidColorBrush x:Key="Argos.Brush.Map.Paper" Color="#F2EDE4" />
     <SolidColorBrush x:Key="Argos.Brush.Map.Halo" Color="#73000000" />
     <SolidColorBrush x:Key="Argos.Brush.Map.Slot" Color="#2E2820" />

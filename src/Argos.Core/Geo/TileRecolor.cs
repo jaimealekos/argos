@@ -14,7 +14,7 @@ public enum TileRecolor
 }
 
 /// <summary>
-/// Recolorea píxeles BGRA a gris con la curva de cada tema (tarea 73). El origen de detalle es
+/// Recolorea píxeles BGRA a gris con la curva de cada tema. El origen de detalle es
 /// World Street Map, de colores claros; estas curvas lo acercan a los Canvas oscuro y claro.
 /// </summary>
 public static class TileRecolorizer

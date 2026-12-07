@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.App.Tests.People;
 
-/// <summary>Personas y ficha releen años y fotos al cambiar la fecha de una foto (tarea 81).</summary>
+/// <summary>Personas y ficha releen años y fotos al cambiar la fecha de una foto.</summary>
 public class PeoplePhotosChangedTests
 {
     [Fact]

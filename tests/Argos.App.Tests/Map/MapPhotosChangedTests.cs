@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Map;
 
-/// <summary>El mapa rehace su índice cuando cambian las coordenadas de una foto (tarea 81).</summary>
+/// <summary>El mapa rehace su índice cuando cambian las coordenadas de una foto.</summary>
 public class MapPhotosChangedTests
 {
     [Fact]

@@ -12,7 +12,7 @@ namespace Argos.App.VisualTests;
 
 /// <summary>
 /// El lienzo de la vista previa debe medir y colocar sus celdas con 1, 2 y 4 fotos, sin
-/// solaparse (docs/DISENO.md §8.2.5).
+/// solaparse.
 /// </summary>
 [Collection(VisualTestCollection.Name)]
 public class PreviewPaneVisualTests

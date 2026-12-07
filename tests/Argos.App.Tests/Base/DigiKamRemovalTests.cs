@@ -8,7 +8,7 @@ using Xunit;
 namespace Argos.App.Tests.Base;
 
 /// <summary>
-/// Tarea 102: Argos ya no ofrece ni ejecuta la importación de digiKam. Los tres puntos de entrada,
+/// Argos ya no ofrece ni ejecuta la importación de digiKam. Los tres puntos de entrada,
 /// el asistente y el importador de Core desaparecen de las interfaces públicas.
 /// </summary>
 public class DigiKamRemovalTests

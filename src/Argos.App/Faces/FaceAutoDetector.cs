@@ -10,7 +10,7 @@ namespace Argos.App.Faces;
 
 /// <summary>
 /// Busca en segundo plano las caras de las fotos que un escaneo acaba de añadir o cambiar y,
-/// si aparecen caras nuevas, las agrupa y sugiere (tarea 111).
+/// si aparecen caras nuevas, las agrupa y sugiere.
 /// </summary>
 public sealed class FaceAutoDetector
 {

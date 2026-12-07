@@ -11,7 +11,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Accesibilidad del árbol de carpetas (docs/DISENO.md §14.2.4): el lector de pantalla debe saber
+/// Accesibilidad del árbol de carpetas: el lector de pantalla debe saber
 /// que se pueden elegir varias filas y qué filas están seleccionadas.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

@@ -5,7 +5,7 @@
                     xmlns:core="clr-namespace:System.Windows;assembly=PresentationCore"
                     xmlns:media="clr-namespace:System.Windows.Media.Animation;assembly=PresentationCore">
 
-    <!-- Espaciado, alturas, radios, movimiento. docs/DISENO.md §4. -->
+    <!-- Espaciado, alturas, radios, movimiento. -->
 
     <sys:Double x:Key="Argos.Space.2">2</sys:Double>
     <sys:Double x:Key="Argos.Space.4">4</sys:Double>
@@ -18,11 +18,11 @@
     <sys:Double x:Key="Argos.Space.48">48</sys:Double>
     <sys:Double x:Key="Argos.Space.64">64</sys:Double>
 
-    <!-- Zona de portada de la tarjeta de colección de Inicio (docs/DISENO.md §8.1).
+    <!-- Zona de portada de la tarjeta de colección de Inicio.
          Estos son los únicos valores: HomeCover los lee de aquí también en las pruebas. -->
     <sys:Double x:Key="Argos.Home.CoverWidth">320</sys:Double>
     <sys:Double x:Key="Argos.Home.CoverHeight">200</sys:Double>
-    <!-- Tarjeta de la portada: foto, datos y, al pie, la casilla «Solo lectura» (tarea 106). -->
+    <!-- Tarjeta de la portada: foto, datos y, al pie, la casilla «Solo lectura». -->
     <sys:Double x:Key="Argos.Home.CardHeight">352</sys:Double>
 
     <sys:Double x:Key="Argos.Height.Control">40</sys:Double>
@@ -38,12 +38,12 @@
     <sys:Double x:Key="Argos.Height.TreeMin">160</sys:Double>
     <sys:Double x:Key="Argos.Height.DataPanelMin">160</sys:Double>
 
-    <!-- Monitor de la entrevista en la vista previa (tarea 163): cabecera 28 + dibujo 96. -->
+    <!-- Monitor de la entrevista en la vista previa: cabecera 28 + dibujo 96. -->
     <sys:Double x:Key="Argos.Height.InterviewMonitor">124</sys:Double>
     <win:GridLength x:Key="Argos.Height.InterviewMonitor.HeaderRow">28</win:GridLength>
     <win:GridLength x:Key="Argos.Height.InterviewMonitor.AreaRow">96</win:GridLength>
 
-    <!-- Reproductor de notas de audio (docs/DISENO.md §8, tareas 123 y 124). -->
+    <!-- Reproductor de notas de audio. -->
     <sys:Double x:Key="Argos.Audio.Header">24</sys:Double>
     <sys:Double x:Key="Argos.Audio.WaveHeight">64</sys:Double>
     <sys:Double x:Key="Argos.Audio.MiniWaveHeight">24</sys:Double>
@@ -53,7 +53,7 @@
     <sys:Double x:Key="Argos.Audio.StripMany">220</sys:Double>
     <sys:Double x:Key="Argos.Audio.PlayButton">32</sys:Double>
 
-    <!-- Árbol de carpetas compacto (docs/DISENO.md §14.2.1). -->
+    <!-- Árbol de carpetas compacto. -->
     <sys:Double x:Key="Argos.Tree.Indent">16</sys:Double>
     <sys:Double x:Key="Argos.Tree.Chevron">20</sys:Double>
     <win:GridLength x:Key="Argos.Tree.ChevronColumn">20</win:GridLength>
@@ -69,7 +69,7 @@
     <sys:Double x:Key="Argos.Height.Portrait">192</sys:Double>
     <sys:Double x:Key="Argos.Width.PortraitSmall">72</sys:Double>
     <sys:Double x:Key="Argos.Height.PortraitSmall">96</sys:Double>
-    <!-- Retrato de la ficha de persona dentro de la columna izquierda (docs/diseno-grafico/tarea-57-ficha-persona.md §3.1). -->
+    <!-- Retrato de la ficha de persona dentro de la columna izquierda. -->
     <sys:Double x:Key="Argos.Width.PortraitMedium">96</sys:Double>
     <sys:Double x:Key="Argos.Height.PortraitMedium">128</sys:Double>
     <sys:Double x:Key="Argos.Height.PersonRow">44</sys:Double>
@@ -81,7 +81,7 @@
     <sys:Double x:Key="Argos.Width.PreviewMin">320</sys:Double>
     <sys:Double x:Key="Argos.Width.Splitter">8</sys:Double>
 
-    <!-- Columna de años de la línea temporal (docs/diseno-grafico/tarea-38-linea-temporal.md §3, §14.3);
+    <!-- Columna de años de la línea temporal;
          los anchos (320/220/480) viven en TimelineViewModel como constantes. -->
     <sys:Double x:Key="Argos.Height.YearRow">24</sys:Double>
     <sys:Double x:Key="Argos.Height.DecadeRow">28</sys:Double>
@@ -89,12 +89,12 @@
     <sys:Double x:Key="Argos.Years.BarHeight">12</sys:Double>
     <sys:Double x:Key="Argos.Years.BarMin">2</sys:Double>
     <win:CornerRadius x:Key="Argos.Years.BarRadius">0,2,2,0</win:CornerRadius>
-    <!-- Degradado de recorte del nombre de carpeta del árbol (tarea 36). -->
+    <!-- Degradado de recorte del nombre de carpeta del árbol. -->
     <sys:Double x:Key="Argos.Width.FadeTrim">24</sys:Double>
     <sys:Double x:Key="Argos.Width.MenuMin">200</sys:Double>
     <sys:Double x:Key="Argos.Width.MenuMax">400</sys:Double>
 
-    <!-- Vista previa grande (docs/DISENO.md §4.3.1, §8.2.5). -->
+    <!-- Vista previa grande. -->
     <sys:Double x:Key="Argos.Preview.Gap">4</sys:Double>
     <win:Thickness x:Key="Argos.Preview.Padding">4</win:Thickness>
     <sys:Int32 x:Key="Argos.Preview.MosaicMax">16</sys:Int32>
@@ -105,10 +105,10 @@
     <core:Duration x:Key="Argos.Duration.PreviewSettle">0:0:0.150</core:Duration>
     <core:Duration x:Key="Argos.Duration.PreviewBusy">0:0:0.500</core:Duration>
 
-    <!-- Globo con la fecha al dejar el cursor quieto sobre una miniatura (tarea 29). -->
+    <!-- Globo con la fecha al dejar el cursor quieto sobre una miniatura. -->
     <sys:Int32 x:Key="Argos.Delay.ToolTip">1000</sys:Int32>
 
-    <!-- Fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §4, §5). -->
+    <!-- Fila de filtros a un clic. -->
     <sys:Double x:Key="Argos.Filter.Cell">28</sys:Double>
     <sys:Double x:Key="Argos.Filter.CellSeries">24</sys:Double>
     <sys:Double x:Key="Argos.Filter.CellHeight">30</sys:Double>
@@ -118,7 +118,7 @@
     <sys:Double x:Key="Argos.Filter.HeaderCompactMin">400</sys:Double>
     <sys:Double x:Key="Argos.Filter.SliderCompact">96</sys:Double>
 
-    <!-- Lomo de mes (docs/DISENO.md §15.7): mitad de ancho que el de año, letra más pequeña y tenue.
+    <!-- Lomo de mes: mitad de ancho que el de año, letra más pequeña y tenue.
          Un juego por paso del deslizador, en el mismo orden que GridSizes.Steps. -->
     <sys:Double x:Key="Argos.MonthSpine.W96">14</sys:Double>
     <sys:Double x:Key="Argos.MonthSpine.W128">16</sys:Double>
@@ -148,8 +148,7 @@
     <win:Thickness x:Key="Argos.MonthSpine.CantoLeftMargin">1,3,0,3</win:Thickness>
     <win:Thickness x:Key="Argos.MonthSpine.CantoRightMargin">0,3,1,3</win:Thickness>
 
-    <!-- Mesa de caras: barra de acciones, columna izquierda y fila de parecido
-         (docs/diseno-grafico/tarea-64-caras.md §3, §4, §5 y §6). -->
+    <!-- Mesa de caras: barra de acciones, columna izquierda y fila de parecido. -->
     <sys:Double x:Key="Argos.Faces.ColumnWide">320</sys:Double>
     <sys:Double x:Key="Argos.Faces.ColumnNarrow">264</sys:Double>
     <sys:Double x:Key="Argos.Faces.ColumnBreak">1180</sys:Double>
@@ -162,7 +161,7 @@
     <sys:Double x:Key="Argos.Faces.ScoreNumberWidth">36</sys:Double>
     <sys:Double x:Key="Argos.Faces.LegendMin">720</sys:Double>
 
-    <!-- Recortes redondeados de los retratos 3:4 (docs/DISENO.md §8.4). -->
+    <!-- Recortes redondeados de los retratos 3:4. -->
     <RectangleGeometry x:Key="Argos.Clip.Portrait" Rect="0,0,144,192" RadiusX="8" RadiusY="8" />
     <RectangleGeometry x:Key="Argos.Clip.PortraitCard" Rect="0,0,144,192" RadiusX="12" RadiusY="12" />
     <RectangleGeometry x:Key="Argos.Clip.PortraitSmall" Rect="0,0,72,96" RadiusX="8" RadiusY="8" />
@@ -174,7 +173,7 @@
     <win:CornerRadius x:Key="Argos.Radius.Control">4</win:CornerRadius>
     <win:CornerRadius x:Key="Argos.Radius.Overlay">8</win:CornerRadius>
     <win:CornerRadius x:Key="Argos.Radius.Card">12</win:CornerRadius>
-    <!-- Anillo del cursor de teclado de Caras: radio 8 del recorte + 3 de margen (exterior) y + 2 (interior); tarea-64 §3.9. -->
+    <!-- Anillo del cursor de teclado de Caras: radio 8 del recorte + 3 de margen (exterior) y + 2 (interior). -->
     <win:CornerRadius x:Key="Argos.Radius.FaceCursorOuter">11</win:CornerRadius>
     <win:CornerRadius x:Key="Argos.Radius.FaceCursorInner">10</win:CornerRadius>
 
@@ -189,7 +188,7 @@
     <media:KeySpline x:Key="Argos.Spline.Decelerate">0,0 0,1</media:KeySpline>
     <media:KeySpline x:Key="Argos.Spline.Accelerate">1,0 1,1</media:KeySpline>
     <media:KeySpline x:Key="Argos.Spline.Standard">0.8,0 0.2,1</media:KeySpline>
-    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.3). -->
+    <!-- Mapa. -->
     <sys:Double x:Key="Argos.Width.MapMin">360</sys:Double>
     <sys:Double x:Key="Argos.Height.MapMin">320</sys:Double>
     <sys:Double x:Key="Argos.Map.AutoRatio">0.6</sys:Double>

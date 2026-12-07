@@ -15,7 +15,7 @@ using Xunit;
 
 namespace Argos.App.Tests.AudioNotes;
 
-/// <summary>Tarea 129 D: la lista, los filtros, el resumen, el relato y la búsqueda de la pantalla.</summary>
+/// <summary>La lista, los filtros, el resumen, el relato y la búsqueda de la pantalla.</summary>
 public class AudioNotesViewModelTests
 {
     [Fact]

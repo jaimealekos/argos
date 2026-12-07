@@ -2,7 +2,7 @@ using System.Windows;
 
 namespace Argos.App.People;
 
-/// <summary>Ventana modal «Editar persona» (tarea-57-ficha-persona.md §4.2).</summary>
+/// <summary>Ventana modal «Editar persona».</summary>
 public partial class EditPersonDialog : Window
 {
     private readonly PersonDetailViewModel _viewModel;

@@ -181,7 +181,7 @@
             </Grid>
         </Border>
 
-        <!-- Pantalla de carga al abrir una colección (tarea 145): tapa toda la ventana. -->
+        <!-- Pantalla de carga al abrir una colección: tapa toda la ventana. -->
         <shell:OpeningOverlay x:Name="OpeningOverlay" Grid.RowSpan="4" />
     </Grid>
 </Window>

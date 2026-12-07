@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Argos.App.Tests.AudioNotes;
 
-/// <summary>Tarea 167: aviso de la pantalla Notas de audio cuando falta el modelo de voz.</summary>
+/// <summary>Aviso de la pantalla Notas de audio cuando falta el modelo de voz.</summary>
 public class AudioNotesWhisperNoticeTests
 {
     [Fact]

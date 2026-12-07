@@ -20,7 +20,7 @@ public static class ViewerModule
     /// <summary>
     /// Tiempo tras mostrarse en el que, si la ventana principal de Argos le quita la activación,
     /// el visor la recupera: el final del doble clic de la vista previa podía devolverla a la
-    /// ventana principal y dejar el visor sin teclado (tarea 142).
+    /// ventana principal y dejar el visor sin teclado.
     /// </summary>
     internal static readonly TimeSpan FocusGuard = TimeSpan.FromSeconds(1.5);
 

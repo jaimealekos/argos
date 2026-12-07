@@ -7,7 +7,7 @@ using System.Windows.Threading;
 
 namespace Argos.App.People;
 
-/// <summary>Ventana modal «Cambiar retrato» (tarea-57-ficha-persona.md §4.1).</summary>
+/// <summary>Ventana modal «Cambiar retrato».</summary>
 public partial class PortraitDialog : Window
 {
     private readonly PersonDetailViewModel _viewModel;

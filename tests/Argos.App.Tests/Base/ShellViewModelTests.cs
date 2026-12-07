@@ -259,7 +259,7 @@ public class ShellViewModelTests
     {
         using var tmp = new TempCollection();
         tmp.WriteJpeg("A/1.jpg");
-        // ExifTool falso: el estado no debe depender de que el equipo tenga ExifTool (tarea 149).
+        // ExifTool falso: el estado no debe depender de que el equipo tenga ExifTool.
         AppServices services = MetadataTestSupport.Create(tmp, new FakeMetadataExifTool());
         var shell = new ShellViewModel(services);
         await services.OpenCollectionAsync(tmp.Root);

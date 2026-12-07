@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 163: picos en vivo y pirámide de la onda de la entrevista.</summary>
+/// <summary>Picos en vivo y pirámide de la onda de la entrevista.</summary>
 public class LiveWaveformTests
 {
     [Fact]

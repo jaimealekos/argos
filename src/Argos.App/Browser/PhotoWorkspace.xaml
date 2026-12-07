@@ -7,7 +7,7 @@
              xmlns:memory="clr-namespace:Argos.App.Memory"
              PreviewKeyDown="OnWorkspaceKeyDown">
     <UserControl.Resources>
-        <!-- Celda de miniatura (docs/DISENO.md §8.2.3). -->
+        <!-- Celda de miniatura. -->
         <DataTemplate x:Key="Argos.Browser.Cell" DataType="{x:Type browser:PhotoCell}">
             <Grid Margin="0" ToolTip="{Binding DateText}"
                   ToolTipService.InitialShowDelay="{StaticResource Argos.Delay.ToolTip}">
@@ -113,7 +113,7 @@
                                                    Loader="{Binding DataContext.Thumbs, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                    Stretch="Uniform" />
 
-                                <!-- Miniatura que no se puede generar (docs/DISENO.md §8.2.3). -->
+                                <!-- Miniatura que no se puede generar. -->
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                             Visibility="{Binding HasError, ElementName=Thumb, Converter={StaticResource Argos.BoolToVisibility}}">
                                     <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="24"
@@ -124,8 +124,7 @@
                             </Grid>
                         </Grid>
 
-                        <!-- Marbete de carpeta, solo la primera foto de cada carpeta
-                             (docs/DISENO.md §14.3.5). -->
+                        <!-- Marbete de carpeta, solo la primera foto de cada carpeta. -->
                         <Border x:Name="FolderLabel" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                                 Margin="6,6,6,0"
                                 Height="{Binding DataContext.Grid.LabelHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -164,7 +163,7 @@
                             </Grid>
                         </Border>
 
-                        <!-- Escoger y color, arriba a la derecha (docs/DISENO.md §8.2.3, §14.1.6). -->
+                        <!-- Escoger y color, arriba a la derecha. -->
                         <Border x:Name="PickBadge" Style="{StaticResource Argos.Badge}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -285,12 +284,12 @@
             </DataTemplate.Triggers>
         </DataTemplate>
 
-        <!-- Lomo de año (docs/DISENO.md §14.3.4). -->
+        <!-- Lomo de año. -->
         <DataTemplate x:Key="Argos.Browser.Spine" DataType="{x:Type browser:YearSpineCell}">
             <browser:YearSpine />
         </DataTemplate>
 
-        <!-- Lomo de mes (docs/DISENO.md §15.7). -->
+        <!-- Lomo de mes. -->
         <DataTemplate x:Key="Argos.Browser.MonthSpine" DataType="{x:Type browser:MonthSpineCell}">
             <browser:MonthSpine />
         </DataTemplate>
@@ -328,7 +327,7 @@
                           ShowsPreview="False" Cursor="SizeNS" ResizeBehavior="PreviousAndNext"
                           DragCompleted="OnDataSplitterDragCompleted" Visibility="Collapsed" />
 
-            <!-- Datos de la foto: las secciones que tenía la ficha (docs/DISENO.md §8.2.6). -->
+            <!-- Datos de la foto: las secciones que tenía la ficha. -->
             <ScrollViewer Grid.Row="2" x:Name="DataScroller" VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed"
                           Padding="16,0,8,16">
@@ -566,7 +565,7 @@
             </ToggleButton>
         </Grid>
 
-        <!-- Velo de la columna izquierda superpuesta en ventana estrecha (docs/DISENO.md §11). -->
+        <!-- Velo de la columna izquierda superpuesta en ventana estrecha. -->
         <Border x:Name="LeftScrim" Grid.Column="2" Grid.ColumnSpan="3" Background="#66000000"
                 Panel.ZIndex="20" Visibility="Collapsed" MouseLeftButtonDown="OnLeftScrimClick" />
 
@@ -578,7 +577,7 @@
                       MouseDoubleClick="OnLeftSplitterDoubleClick"
                       ToolTip="Arrastra para cambiar el ancho. Doble clic: ancho normal" />
 
-        <!-- Centro: cabecera, filtros, chips y rejilla (docs/diseno-grafico/tarea-39-filtros.md §3) -->
+        <!-- Centro: cabecera, filtros, chips y rejilla -->
         <Grid Grid.Column="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -662,7 +661,7 @@
                             </ContextMenu>
                         </Button.ContextMenu>
                     </Button>
-                    <!-- Casilla «Meses» (docs/DISENO.md §15.7): lomo de mes solo con orden por fecha. -->
+                    <!-- Casilla «Meses»: lomo de mes solo con orden por fecha. -->
                     <CheckBox x:Name="MonthSpinesCheck" Content="Meses" MinHeight="32"
                               IsChecked="{Binding Grid.ShowMonthSpines, Mode=TwoWay}"
                               VerticalAlignment="Center" Margin="0,0,12,0"
@@ -681,7 +680,7 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Fila de filtros a un clic: el embudo y su menú ya no existen (tarea 39). -->
+            <!-- Fila de filtros a un clic: el embudo y su menú ya no existen. -->
             <browser:FilterBar x:Name="FilterControl" Grid.Row="1" DataContext="{Binding Filter}"
                                Margin="24,0,24,8" />
 
@@ -788,7 +787,7 @@
                       DragCompleted="OnPreviewSplitterDragCompleted" MouseDoubleClick="OnPreviewSplitterDoubleClick"
                       ToolTip="Arrastra para cambiar el reparto. Doble clic: mitad y mitad" />
 
-        <!-- Vista previa grande (docs/DISENO.md §8.2.5). -->
+        <!-- Vista previa grande. -->
         <Border x:Name="PreviewHost" Grid.Column="4" Background="{DynamicResource Argos.Brush.Sunken}"
                 BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1,0,0,0">
             <Grid SizeChanged="OnPreviewGridSizeChanged">
@@ -863,7 +862,7 @@
                 </Border>
 
                 <!-- La foto y, debajo dentro de la misma fila, el monitor de la entrevista. El
-                     divisor del reproductor sigue redimensionando la fila de la foto (tarea 163). -->
+                     divisor del reproductor sigue redimensionando la fila de la foto. -->
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -874,7 +873,7 @@
                         <browser:PreviewPane x:Name="PreviewControl" DataContext="{Binding Preview}"
                                              TileActivated="OnPreviewTileActivated" />
                         <!-- Botón de notas: pastilla arriba a la izquierda de la foto; crece con el número
-                             de notas (con ancho fijo «12» se cortaba, tarea 141). Doble de tamaño (tarea 144). -->
+                             de notas (con ancho fijo «12» se cortaba). Doble de tamaño. -->
                         <Button x:Name="AudioBadge"
                                 MinWidth="56" Height="56" Padding="14,0" Margin="12"
                                 HorizontalAlignment="Left" VerticalAlignment="Top"
@@ -905,7 +904,7 @@
                         </Button>
                     </Grid>
 
-                    <!-- Monitor de la entrevista (tarea 163): visible mientras se graba. Recibe su
+                    <!-- Monitor de la entrevista: visible mientras se graba. Recibe su
                          DataContext del espacio de trabajo en el código, como el reproductor. -->
                     <memory:InterviewMonitor x:Name="PreviewMonitor" Grid.Row="1" Margin="0,6,0,0"
                                              Visibility="{Binding IsRecording, Converter={StaticResource Argos.BoolToVisibility}, FallbackValue=Collapsed}" />
@@ -914,7 +913,7 @@
                 <!-- Reproductor acoplado bajo la foto: la foto se reduce, no se tapa. Botón, divisor y
                      reproductor reciben su DataContext del espacio de trabajo en el código (no de la
                      pestaña: en Personas, Línea temporal y Mapa no existía y el reproductor salía siempre
-                     vacío; tarea 154). El reproductor se ve cuando se ve el divisor. -->
+                     vacío). El reproductor se ve cuando se ve el divisor. -->
                 <GridSplitter x:Name="AudioSplitter" Grid.Row="2" Height="{StaticResource Argos.Width.Splitter}"
                               HorizontalAlignment="Stretch" Background="Transparent" ShowsPreview="False"
                               Cursor="SizeNS" ResizeBehavior="PreviousAndNext"

@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Marbete de carpeta en la rejilla (docs/DISENO.md §14.3.5): marca la primera foto de cada carpeta
+/// Marbete de carpeta en la rejilla: marca la primera foto de cada carpeta
 /// y calcula las medidas del marbete según el paso del deslizador. Parte de
 /// <see cref="PhotoGridViewModel"/>.
 /// </summary>
@@ -18,7 +18,7 @@ public partial class PhotoGridViewModel
     private const double LabelGap = 4;
 
     /// <summary>
-    /// Medidas del marbete por paso (docs/DISENO.md §14.3.3), en el mismo orden que
+    /// Medidas del marbete por paso, en el mismo orden que
     /// <see cref="GridSizes.Steps"/>: alto, tamaño del glifo, y si lleva glifo, texto grande y contador.
     /// </summary>
     private static readonly LabelMetrics[] LabelTable =
@@ -72,7 +72,7 @@ public partial class PhotoGridViewModel
         OnPropertyChanged(nameof(LabelCounterIsLarge));
     }
 
-    /// <summary>Reajusta las medidas del marbete al tamaño de miniatura actual (zoom, tarea 3).</summary>
+    /// <summary>Reajusta las medidas del marbete al tamaño de miniatura actual (zoom).</summary>
     private void RefreshLabelMetrics()
     {
         LabelMetrics metrics = LabelTable[GridSizes.StepIndex(CellSize)];
@@ -85,13 +85,13 @@ public partial class PhotoGridViewModel
 
     /// <summary>
     /// El marbete de carpeta sale en todos los órdenes que recorren carpetas; solo «Parecido»
-    /// (búsqueda por contenido) prescinde de él (docs/DISENO.md §14.3.2).
+    /// (búsqueda por contenido) prescinde de él.
     /// </summary>
     private static bool ShowsFolderLabels(PhotoSort sort) => sort != PhotoSort.Relevance;
 
     /// <summary>
     /// Marca la primera celda de cada carpeta con el marbete (nombre, fecha, nota y número de fotos).
-    /// En el orden del flujo (docs/DISENO.md §14.3.2), sin duplicar carpetas y con el recuento de la
+    /// En el orden del flujo, sin duplicar carpetas y con el recuento de la
     /// vista. La consulta se hace fuera del hilo de interfaz; si mientras tanto otro filtro se aplica,
     /// el marcado se descarta.
     /// </summary>
@@ -162,6 +162,6 @@ public partial class PhotoGridViewModel
     /// <summary>Fila marcada: índice de la primera foto de la carpeta y lo que muestra su marbete.</summary>
     private readonly record struct FolderMark(int Index, string Title, string? Subtitle, int Count);
 
-    /// <summary>Medidas del marbete de un paso del deslizador (docs/DISENO.md §14.3.3).</summary>
+    /// <summary>Medidas del marbete de un paso del deslizador.</summary>
     private readonly record struct LabelMetrics(double Height, double GlyphSize, bool HasGlyph, bool Large, bool Counter);
 }

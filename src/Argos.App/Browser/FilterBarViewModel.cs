@@ -23,10 +23,10 @@ public partial class FilterBarViewModel : ObservableObject
 {
     private const int MaxSuggestionsPerGroup = 5;
 
-    /// <summary>Personas frecuentes que ofrece la búsqueda vacía (tarea 39 §2.4).</summary>
+    /// <summary>Personas frecuentes que ofrece la búsqueda vacía.</summary>
     private const int FrequentPeopleCount = 8;
 
-    /// <summary>Lugares frecuentes que ofrece la búsqueda vacía (tarea 39 §2.4).</summary>
+    /// <summary>Lugares frecuentes que ofrece la búsqueda vacía.</summary>
     private const int FrequentPlacesCount = 5;
 
     private static readonly CultureInfo Spanish = new("es-ES");
@@ -74,7 +74,7 @@ public partial class FilterBarViewModel : ObservableObject
 
     /// <summary>
     /// El grupo de marcas enseña «caras sin nombre» solo en modo organizar; en modo visor queda
-    /// solo la nota (tarea 39 §2.8). Lo fija la pantalla al abrir el espacio de trabajo.
+    /// solo la nota. Lo fija la pantalla al abrir el espacio de trabajo.
     /// </summary>
     [ObservableProperty]
     private bool showUnnamedFacesFilter = true;
@@ -489,7 +489,7 @@ public partial class FilterBarViewModel : ObservableObject
     /// Quita todos los filtros de la barra (estrellas, escoger, color, marcas, personas, lugares,
     /// años, sin fecha, texto y parecidas) sin tocar el ámbito: la carpeta elegida en el árbol de
     /// Carpetas. En la Línea temporal el ámbito (el año o la década del histograma) vive en su
-    /// propio ViewModel, no aquí (tarea 39 §2.6).
+    /// propio ViewModel, no aquí.
     /// </summary>
     public void ClearAll()
     {
@@ -538,7 +538,7 @@ public partial class FilterBarViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Fija varias carpetas a la vez como ámbito (selección múltiple del árbol, tarea 31). La lista
+    /// Fija varias carpetas a la vez como ámbito (selección múltiple del árbol). La lista
     /// vacía equivale a toda la colección.
     /// </summary>
     public void SetFolders(IReadOnlyList<string> relPaths, bool includeSubfolders)
@@ -805,7 +805,7 @@ public partial class FilterBarViewModel : ObservableObject
             _services.Negatives.SendSearch(value ?? string.Empty);
 
         // Sin aplicación WPF (pruebas) se calcula al instante; en la ventana se espera 150 ms
-        // para no consultar la base en cada pulsación (docs/DISENO.md §8.2.4).
+        // para no consultar la base en cada pulsación.
         if (System.Windows.Application.Current is null)
         {
             RebuildSuggestions();
@@ -861,7 +861,7 @@ public partial class FilterBarViewModel : ObservableObject
         }
 
         // Sin bucle de mensajes (pruebas) se calcula aquí mismo; en la ventana la consulta va
-        // fuera del hilo de interfaz para no bloquear la escritura (docs/DISENO.md §8.2.4).
+        // fuera del hilo de interfaz para no bloquear la escritura.
         if (System.Windows.Application.Current is null)
         {
             ApplySuggestions(text, BuildSuggestions(text));
@@ -934,8 +934,8 @@ public partial class FilterBarViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Hasta cinco segmentos dichos en las notas, con el fragmento y la foto de la nota
-    /// (docs/modulos/notas-pantalla.md §4). El último elemento lleva a la pantalla con el filtro.
+    /// Hasta cinco segmentos dichos en las notas, con el fragmento y la foto de la nota.
+    /// El último elemento lleva a la pantalla con el filtro.
     /// </summary>
     private IReadOnlyList<SearchSuggestion> BuildTranscriptSuggestions(string text)
     {
@@ -1060,7 +1060,7 @@ public partial class FilterBarViewModel : ObservableObject
 
     /// <summary>
     /// Con la caja de búsqueda vacía ofrece las personas (8) y los lugares (5) con más fotos, para
-    /// aplicar un filtro a un clic sin teclear (tarea 39 §2.4).
+    /// aplicar un filtro a un clic sin teclear.
     /// </summary>
     private IReadOnlyList<SearchSuggestion> BuildFrequentSuggestions()
     {
@@ -1197,7 +1197,7 @@ public partial class FilterBarViewModel : ObservableObject
         }
 
         // Estrellas, escoger, color, caras sin nombre y nota ya no generan chip: su estado se ve en
-        // la fila de filtros (tarea 39 §2.2).
+        // la fila de filtros.
         if (_yearFrom is not null || _yearTo is not null)
             Chips.Add(new FilterChip("years", YearText(), "\uE787"));
         if (_undated)

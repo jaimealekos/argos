@@ -6,7 +6,7 @@ using Argos.App.Shell;
 namespace Argos.App.People;
 
 /// <summary>
-/// Ficha de persona sobre el espacio de trabajo de Carpetas (tarea-57-ficha-persona.md): la
+/// Ficha de persona sobre el espacio de trabajo de Carpetas: la
 /// columna izquierda es la ficha y la rejilla y la vista previa son las comunes.
 /// </summary>
 public partial class PersonDetailView : UserControl

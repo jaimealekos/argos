@@ -18,7 +18,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 118: la barra superior deja la búsqueda a la derecha, con Registro e Imprimir pegados a
+/// La barra superior deja la búsqueda a la derecha, con Registro e Imprimir pegados a
 /// su izquierda, y las ventanas nuevas se construyen con los pinceles de Argos en los dos temas.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

@@ -4,7 +4,7 @@ using Xunit;
 namespace Argos.App.Tests.Audio;
 
 /// <summary>
-/// Alto mínimo del reproductor de la vista previa (tarea 146): recién abierto, desde el micrófono de
+/// Alto mínimo del reproductor de la vista previa: recién abierto, desde el micrófono de
 /// la vista previa o de la miniatura, el reproductor mide 0 con la lista aún a su alto anterior y la
 /// resta daba -131 o -89, que WPF rechaza como MinHeight.
 /// </summary>

@@ -49,13 +49,13 @@
                                 </Grid>
                             </Border>
 
-                            <!-- Rectángulos de cara (tarea 30): los mismos trazos del visor, en solo
+                            <!-- Rectángulos de cara: los mismos trazos del visor, en solo
                                  lectura, sobre el rectángulo real de la imagen de esta celda. -->
                             <viewer:FaceOverlay Faces="{Binding Faces}" ImageRect="{Binding ImageRect}"
                                                 ShowFaces="{Binding DataContext.ShowFaces, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CanEdit="False" IsHitTestVisible="False" />
 
-                            <!-- Error: ausencia o lectura imposible, textos §13 (docs/DISENO.md §8.2.5). -->
+                            <!-- Error: ausencia o lectura imposible, textos §13. -->
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                         Visibility="{Binding HasError, Converter={StaticResource Argos.BoolToVisibility}}">
                                 <TextBlock x:Name="ErrorGlyph" Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}"
@@ -111,7 +111,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- Cara manual sobre la foto única (tarea 91): rectángulo de arrastre y caja de
+            <!-- Cara manual sobre la foto única: rectángulo de arrastre y caja de
                  nombre junto a él. La capa no intercepta el ratón salvo la propia caja. -->
             <Canvas x:Name="FaceLayer">
                 <Rectangle x:Name="FaceDraft" Visibility="Collapsed" IsHitTestVisible="False"
@@ -141,7 +141,7 @@
           </Grid>
         </Border>
 
-        <!-- Indicador si la carga pasa de 500 ms (docs/DISENO.md §8.2.5). -->
+        <!-- Indicador si la carga pasa de 500 ms. -->
         <Grid Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"
               Visibility="{Binding IsBusy, Converter={StaticResource Argos.BoolToVisibility}}">
             <Ellipse x:Name="BusyRing" Width="32" Height="32" Stroke="{DynamicResource Argos.Brush.Accent}" StrokeThickness="3"

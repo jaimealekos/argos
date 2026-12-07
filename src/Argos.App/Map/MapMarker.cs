@@ -6,8 +6,7 @@ using Argos.Core.Geo;
 namespace Argos.App.Map;
 
 /// <summary>
-/// Marcador del mapa: un grupo de fotos o una foto suelta (docs/diseno-grafico/tarea-68-mapa.md
-/// §5). El control lo pinta con <see cref="System.Windows.Media.DrawingContext"/>; esta clase
+/// Marcador del mapa: un grupo de fotos o una foto suelta. El control lo pinta con <see cref="System.Windows.Media.DrawingContext"/>; esta clase
 /// guarda su posición en pantalla, su estado y la miniatura ya decodificada.
 /// </summary>
 public sealed class MapMarker
@@ -78,7 +77,7 @@ public sealed class MapMarker
         }
     }
 
-    /// <summary>«1.204», «12.345» o «123 mil», con punto de millares (tarea-68 §5.1).</summary>
+    /// <summary>«1.204», «12.345» o «123 mil», con punto de millares.</summary>
     public string CountText => FormatCount(Count);
 
     /// <summary>Formato del recuento de la insignia.</summary>

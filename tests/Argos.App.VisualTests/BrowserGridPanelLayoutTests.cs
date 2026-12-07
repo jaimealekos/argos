@@ -8,7 +8,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Reparto por filas del panel de la rejilla con lomos y fotos (docs/DISENO.md §14.3.2): un lomo
+/// Reparto por filas del panel de la rejilla con lomos y fotos: un lomo
 /// nunca se queda solo al final de una fila, las flechas ↑↓ eligen a la foto vecina más cercana y
 /// el reparto se rehace al cambiar el tamaño de miniatura o la lista de elementos.
 /// </summary>

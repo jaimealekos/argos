@@ -15,7 +15,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 16: la ficha de persona usaba `Argos.Button.Subtle` (alto 40) y quedaba recortada a una
+/// La ficha de persona usaba `Argos.Button.Subtle` (alto 40) y quedaba recortada a una
 /// franja; el retrato y el nombre solo se veían al pasar el puntero. Esta prueba compone la
 /// plantilla real de `PeopleView` y mide la ficha, el retrato 3:4 y el nombre.
 /// </summary>

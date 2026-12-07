@@ -1,7 +1,7 @@
 namespace Argos.Core.Metadata;
 
 /// <summary>
-/// Reparación del bloque EXIF dañado que ExifTool se niega a reescribir (tarea 133). Hay JPEG de
+/// Reparación del bloque EXIF dañado que ExifTool se niega a reescribir. Hay JPEG de
 /// iPhone con un SubIFD que apunta fuera del fichero («Bad SubIFD offset for
 /// ProfileGainTableMap»): cualquier escritura falla. Reconstruir el bloque EXIF copiando sus
 /// propias etiquetas lo deja sano sin tocar los píxeles; lo que apuntaba fuera se pierde porque

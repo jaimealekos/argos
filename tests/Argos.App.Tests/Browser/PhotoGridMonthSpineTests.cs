@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Lomo de mes y casilla «Meses» en la rejilla (docs/tareas.md, tarea 84; docs/DISENO.md §15.7):
+/// Lomo de mes y casilla «Meses» en la rejilla:
 /// solo con orden por fecha, sin mes cuando la fecha no lo conoce, y activable sin perder la
 /// selección.
 /// </summary>

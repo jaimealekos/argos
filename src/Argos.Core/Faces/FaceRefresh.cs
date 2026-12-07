@@ -4,7 +4,7 @@ namespace Argos.Core.Faces;
 
 /// <summary>
 /// Recalcula la ayuda para etiquetar: primero sugiere persona con las caras confirmadas como
-/// galería y después agrupa solo las que quedan sin sugerencia (tarea 46).
+/// galería y después agrupa solo las que quedan sin sugerencia.
 /// </summary>
 public static class FaceRefresh
 {

@@ -6,7 +6,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Globo con la fecha de la foto al dejar el cursor sobre una miniatura (tarea 29): la fecha
+/// Globo con la fecha de la foto al dejar el cursor sobre una miniatura: la fecha
 /// efectiva se carga por lotes con los atributos y respeta la precisión de la carpeta.
 /// </summary>
 public class PhotoCellDateToolTipTests

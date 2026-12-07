@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Browser;
 
-/// <summary>Ancho y visibilidad de la vista previa y del panel de datos (docs/DISENO.md §8.2.5, §8.2.6).</summary>
+/// <summary>Ancho y visibilidad de la vista previa y del panel de datos.</summary>
 public class BrowserDetailTests
 {
     [Fact]

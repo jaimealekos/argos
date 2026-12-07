@@ -115,7 +115,7 @@ public partial class ViewerWindow : Window
 
     /// <summary>
     /// Si el foco se pierde dentro del visor activo (un control con foco que se oculta o se
-    /// deshabilita), vuelve al lienzo para que las flechas sigan pasando foto (tarea 150).
+    /// deshabilita), vuelve al lienzo para que las flechas sigan pasando foto.
     /// </summary>
     private void OnKeyboardFocusWithinChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
@@ -321,12 +321,12 @@ public partial class ViewerWindow : Window
     {
         bool control = Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
         bool inTextBox = Keyboard.FocusedElement is TextBoxBase;
-        // Teclas propias de la lista de notas (Supr, Ctrl+A, Esc con varias): las atiende la lista (tarea 152).
+        // Teclas propias de la lista de notas (Supr, Ctrl+A, Esc con varias): las atiende la lista.
         if (ViewerKeys.BelongsToNotesList(e.Key, control, AudioStripControl.IsNotesListFocused,
                 AudioStripControl.SelectedNotesCount))
             return;
 
-        // Tarea 120: Ctrl+R empieza o para la entrevista también desde el visor.
+        // Ctrl+R empieza o para la entrevista también desde el visor.
         if (control && e.Key == Key.R && !inTextBox)
         {
             _ = _services.Interview.ToggleAsync();
@@ -422,7 +422,7 @@ public partial class ViewerWindow : Window
         if (_services.Session is not { ReadOnly: false })
             return false;
 
-        // Mismos atajos que la rejilla (docs/modulos/app-navegador.md): Ctrl+0…5, Alt+0…3, Ctrl+Alt+0…9.
+        // Mismos atajos que la rejilla: Ctrl+0…5, Alt+0…3, Ctrl+Alt+0…9.
         if (!TaggingShortcuts.TryResolve(key, Keyboard.Modifiers, out TagShortcut shortcut))
             return false;
 

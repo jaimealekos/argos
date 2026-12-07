@@ -76,7 +76,7 @@ public partial class InterviewButton : UserControl
         RecordingContent.Visibility = recording ? Visibility.Visible : Visibility.Collapsed;
         ToolTip = _controller?.ToolTipText;
         AutomationProperties.SetName(this, _controller?.AutomationName ?? "Entrevista");
-        // Apagado en las pantallas sin foto (docs/modulos/notas-pantalla.md §6): se ve más tenue.
+        // Apagado en las pantallas sin foto: se ve más tenue.
         Opacity = recording || _controller is null || _controller.CanStart ? 1 : DisabledOpacity;
 
         if (!recording)

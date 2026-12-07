@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Negatives;
 
-/// <summary>Tarea 116: órdenes del puente de Almendros sobre una carpeta de datos temporal.</summary>
+/// <summary>Órdenes del puente de Almendros sobre una carpeta de datos temporal.</summary>
 public class AlmendrosBridgeTests
 {
     [Fact]

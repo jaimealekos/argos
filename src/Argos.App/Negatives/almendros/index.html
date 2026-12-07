@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Almendros · film photography logbook / cuaderno de carretes</title>
 <meta name="description" content="Free open-source film photography logbook in a single HTML file. Track your 35mm and 120 rolls: camera, film stock, push/pull, lab or home development, dates and notes. No account, no server, no subscription — your data stays in your own folder.">
-<meta name="author" content="Jaime Alekos">
+<meta name="author" content="Almendros">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#090a0b">
 <link rel="canonical" href="https://jaimealekos.github.io/almendros/">
@@ -939,8 +939,8 @@ const CAMPOS = ['codigo','camara','pelicula','iso','formato','exposiciones','est
 
 let est = vacio();
 let filtro = {q:'', estado:'', camara:'', pelicula:'', enlace:''};
-let resaltadoId = null;              // carrete marcado al llegar desde una carpeta (tarea 128)
-let carretePedido = null;            // pedido desde Argos antes de que llegaran los datos (tarea 136)
+let resaltadoId = null;              // carrete marcado al llegar desde una carpeta
+let carretePedido = null;            // pedido desde Argos antes de que llegaran los datos
 let vista = localStorage.getItem('almendros-vista') || 'camara';
 let conectado = false, carpeta = null, modoLegado = false, demo = false;
 let editId = null, temporizador = null, escrituraPendiente = false;
@@ -1853,7 +1853,7 @@ function resaltaCarrete(id){
   if(el) requestAnimationFrame(()=>el.scrollIntoView({block:'center'}));
 }
 /* La página puede recibir el carrete antes de leer sus datos (al cargar o recargar): se guarda y
-   lo atiende el primer pinta() que ya lo tenga (tarea 136). */
+   lo atiende el primer pinta() que ya lo tenga. */
 function pideCarrete(id){
   if(!est.carretes.some(r=>r.id===id)){ carretePedido = id; return; }
   carretePedido = null;

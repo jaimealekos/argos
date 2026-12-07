@@ -16,7 +16,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Modo ordenar de Inicio (tarea 94): conmutador, clic desactivado y salida con Esc, además de una
+/// Modo ordenar de Inicio: conmutador, clic desactivado y salida con Esc, además de una
 /// captura en oscuro con el modo activo. Deja el PNG en <c>tests/Argos.App.VisualTests/out</c>.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

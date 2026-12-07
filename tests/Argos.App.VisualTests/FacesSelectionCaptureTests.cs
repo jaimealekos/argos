@@ -12,7 +12,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 88: captura fuera de pantalla de la mesa de caras con dos caras seleccionadas, en tema
+/// Captura fuera de pantalla de la mesa de caras con dos caras seleccionadas, en tema
 /// oscuro y claro (tests/Argos.App.VisualTests/out/faces-selection-*.png), para revisar a ojo que
 /// la selección (aro de 4 px, insignia y atenuado del resto) se distingue de un vistazo.
 /// </summary>

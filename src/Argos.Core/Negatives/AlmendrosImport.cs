@@ -15,7 +15,7 @@ public sealed record AlmendrosImportResult(
     IReadOnlyList<string> AddedFolders);
 
 /// <summary>
-/// Importa una base de Almendros (por ejemplo <c>D:\NEGATIVOS\almendros.json</c>) en una colección.
+/// Importa una base de Almendros (por ejemplo <c>almendros.json</c>) en una colección.
 /// El fichero de origen solo se lee. Después ajusta los códigos a las subcarpetas y sincroniza.
 /// </summary>
 public static partial class AlmendrosImport

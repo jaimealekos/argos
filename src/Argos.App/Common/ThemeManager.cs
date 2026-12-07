@@ -6,7 +6,7 @@ using Microsoft.Win32;
 namespace Argos.App.Common;
 
 /// <summary>
-/// Aplica el tema de DISENO: sustituye el diccionario de colores en caliente y fija
+/// Aplica el tema: sustituye el diccionario de colores en caliente y fija
 /// <see cref="Application.ThemeMode"/> para los controles Fluent de serie.
 /// </summary>
 public static class ThemeManager
@@ -107,7 +107,7 @@ public static class ThemeManager
 
     /// <summary>
     /// Solo los diccionarios de tema (claro, oscuro, alto contraste). Colors.Shared.xaml lleva
-    /// los pinceles comunes a todos los temas y no se quita nunca (tarea 108).
+    /// los pinceles comunes a todos los temas y no se quita nunca.
     /// </summary>
     private static bool IsColorsDictionary(ResourceDictionary dictionary)
     {

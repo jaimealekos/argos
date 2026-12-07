@@ -5,7 +5,7 @@ using Xunit;
 namespace Argos.App.Tests.Shell;
 
 /// <summary>
-/// Revisión estática de las plantillas (tarea 79): el ancho o alto de una columna o fila de rejilla es
+/// Revisión estática de las plantillas: el ancho o alto de una columna o fila de rejilla es
 /// un `GridLength` (MinWidth y MaxWidth sí son Double); si toma un recurso declarado como `sys:Double`, WPF falla al dibujar con
 /// «"32" no es un valor válido para la propiedad Width» y la vista deja de funcionar.
 /// </summary>

@@ -9,7 +9,7 @@ using Argos.Core.Imaging;
 namespace Argos.App.Home;
 
 /// <summary>
-/// Diálogo de encuadre de la foto de portada (docs/DISENO.md §8.1): marco fijo con la proporción de la
+/// Diálogo de encuadre de la foto de portada: marco fijo con la proporción de la
 /// zona de portada, zoom con rueda o barra y arrastre para mover. Devuelve el recorte normalizado.
 /// </summary>
 public partial class CoverCropWindow : Window

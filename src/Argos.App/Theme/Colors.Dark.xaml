@@ -3,7 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
     <!-- Tema oscuro «cuarto oscuro» (por defecto). Mismas claves que Colors.Light.xaml con
-         valores de docs/DISENO.md §2.1, §2.2 y §4.5 (columna oscuro). -->
+         valores. -->
 
     <Color x:Key="Argos.Color.Window">#16130F</Color>
     <Color x:Key="Argos.Color.Surface">#1C1814</Color>
@@ -142,7 +142,7 @@
                       Color="#000000" Opacity="0.55" />
     <DropShadowEffect x:Key="Argos.Shadow.Dialog" BlurRadius="48" ShadowDepth="16" Direction="270"
                       Color="#000000" Opacity="0.65" />
-    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.1). -->
+    <!-- Mapa. -->
     <SolidColorBrush x:Key="Argos.Brush.Map.Veil" Color="#14E5A24A" />
     <sys:Double x:Key="Argos.Map.ShadowOpacity">0.55</sys:Double>
     <sys:Double x:Key="Argos.Map.ShadowOpacityHover">0.80</sys:Double>

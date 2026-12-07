@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Settings;
 
-/// <summary>Tarea 111: el ajuste «Detectar caras automáticamente» viene encendido y se persiste.</summary>
+/// <summary>El ajuste «Detectar caras automáticamente» viene encendido y se persiste.</summary>
 public class AutoDetectFacesSettingTests
 {
     [Fact]

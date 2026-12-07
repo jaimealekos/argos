@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Storage;
 
-/// <summary>Migración 5 (tarea 129): datos de las notas de audio y búsqueda FTS.</summary>
+/// <summary>Migración 5: datos de las notas de audio y búsqueda FTS.</summary>
 public class AudioNotesMigrationTests
 {
     [Fact]

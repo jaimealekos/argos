@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.Core.Tests.People;
 
 /// <summary>
-/// Geometría del encuadre del retrato de persona (tarea 101): proporción 3:4 de la tarjeta de
+/// Geometría del encuadre del retrato de persona: proporción 3:4 de la tarjeta de
 /// Personas, límites del zoom y del desplazamiento y encuadre inicial derivado de la cara.
 /// </summary>
 public class PortraitCropTests

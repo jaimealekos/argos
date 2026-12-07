@@ -811,7 +811,7 @@ public sealed partial class InterviewController : ObservableObject
                 cancellationToken).ConfigureAwait(false);
             _services.Transcription?.Nudge();
             // Las notas nuevas se ven ya: micrófono en la miniatura (resumen de la rejilla) y en la
-            // vista previa (reproductor de la foto); tarea 158.
+            // vista previa (reproductor de la foto).
             if (result.PhotoIds.Count > 0)
             {
                 _services.AudioNotes?.NotifyAdded(result.PhotoIds);

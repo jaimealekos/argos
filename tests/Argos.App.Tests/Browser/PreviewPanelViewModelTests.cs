@@ -194,7 +194,7 @@ public class PreviewPanelViewModelTests
 
         tile.Image = Synthetic(100, 100);
 
-        // La imagen nítida no cambia el tamaño visible (tarea 77).
+        // La imagen nítida no cambia el tamaño visible.
         Assert.Equal(300, tile.ImageWidth);
         Assert.Equal(300, tile.ImageHeight);
     }
@@ -205,7 +205,7 @@ public class PreviewPanelViewModelTests
         var tile = new PreviewTile(1, "escaneo.jpg") { Width = 300, Height = 300 };
         tile.Thumbnail = Synthetic(100, 100);
 
-        // Un original más pequeño que la celda no encoge al llegar la imagen nítida (tarea 121).
+        // Un original más pequeño que la celda no encoge al llegar la imagen nítida.
         tile.Image = Synthetic(100, 100);
 
         Assert.Equal(300, tile.ImageWidth);

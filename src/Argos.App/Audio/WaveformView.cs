@@ -10,7 +10,7 @@ namespace Argos.App.Audio;
 /// <summary>
 /// Forma de onda dibujada barra a barra con <see cref="OnRender"/>: lo escuchado en ámbar y lo
 /// pendiente en gris, con cursor, clic para buscar, arrastre, rueda y flechas. Sin un elemento por
-/// barra (docs/modulos/notas-reproductor.md §2).
+/// barra.
 /// </summary>
 public sealed class WaveformView : FrameworkElement
 {

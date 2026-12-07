@@ -4,7 +4,7 @@
              xmlns:people="clr-namespace:Argos.App.People"
              Background="{DynamicResource Argos.Brush.Surface}">
     <UserControl.Resources>
-        <!-- Ficha de persona (docs/DISENO.md §8.4): 160 × 296, retrato 3:4 de 144 × 192 en Uniform
+        <!-- Ficha de persona: 160 × 296, retrato 3:4 de 144 × 192 en Uniform
              sobre Sunken y nombre BodyStrong siempre visible debajo. El estilo Tile no hereda el
              alto 40 de Argos.Button.Subtle, que recortaba la ficha a una franja. -->
         <DataTemplate DataType="{x:Type people:PersonCard}">
@@ -76,7 +76,7 @@
             </DataTemplate.Triggers>
         </DataTemplate>
 
-        <!-- Primera ficha de la rejilla: «Caras sin nombre» (docs/DISENO.md §8.4). -->
+        <!-- Primera ficha de la rejilla: «Caras sin nombre». -->
         <DataTemplate DataType="{x:Type people:UnnamedFacesTile}">
             <Button Style="{StaticResource Argos.Button.Tile}"
                     Width="{StaticResource Argos.Width.PersonTile}"

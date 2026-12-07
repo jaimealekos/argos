@@ -16,7 +16,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 68: la pantalla Mapa con 500 puntos sintéticos y teselas falsas. Deja la captura en
+/// La pantalla Mapa con 500 puntos sintéticos y teselas falsas. Deja la captura en
 /// <c>tests/Argos.App.VisualTests/out/tarea68-mapa.png</c>.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

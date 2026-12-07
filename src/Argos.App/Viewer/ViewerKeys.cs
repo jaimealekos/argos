@@ -27,7 +27,7 @@ internal enum ViewerKeyAction
 
 /// <summary>
 /// Traduce una tecla a la acción del visor sin depender de la ventana, para poder probar los
-/// atajos (docs/modulos/app-visor.md). En un cuadro de texto solo Escape sale del visor: flechas,
+/// atajos. En un cuadro de texto solo Escape sale del visor: flechas,
 /// Intro y el resto de teclas pertenecen al cuadro.
 /// </summary>
 internal static class ViewerKeys
@@ -65,7 +65,7 @@ internal static class ViewerKeys
     }
 
     /// <summary>
-    /// Decide si el visor debe devolver el foco del teclado al lienzo (tarea 150). Las placas de
+    /// Decide si el visor debe devolver el foco del teclado al lienzo. Las placas de
     /// anterior y siguiente y la tira de miniaturas se ocultan solas; si el clic les había dado el
     /// foco, WPF lo deja en ningún elemento y la ventana deja de recibir las flechas.
     /// </summary>
@@ -75,10 +75,10 @@ internal static class ViewerKeys
         windowActive && focused is null;
 
     /// <summary>
-    /// Dice si la tecla es de la lista de notas de audio y no del visor (tarea 152): con el foco en
+    /// Dice si la tecla es de la lista de notas de audio y no del visor: con el foco en
     /// la lista, Supr borra notas y Ctrl+A las selecciona todas; Esc reduce a una la selección
     /// múltiple y, con una sola nota, cierra el visor como siempre. Flechas y demás atajos siguen
-    /// siendo del visor (tarea 150).
+    /// siendo del visor.
     /// </summary>
     /// <param name="key">Tecla pulsada.</param>
     /// <param name="control">Ctrl está pulsado.</param>

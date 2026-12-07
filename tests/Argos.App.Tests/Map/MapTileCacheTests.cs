@@ -17,7 +17,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Map;
 
-/// <summary>Caché por colección y progreso de la precarga de teselas (tarea 98).</summary>
+/// <summary>Caché por colección y progreso de la precarga de teselas.</summary>
 public class MapTileCacheTests
 {
     [Fact]

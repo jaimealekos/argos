@@ -53,7 +53,7 @@ public class TimelineTests
     {
         using var tmp = new TempDir();
         using var db = CatalogDb.Open(tmp.Root, JournalMode.Delete, readOnly: false);
-        // EXIF 1 de enero a las 00:00:00 = solo se sabe el año (tarea 35): mes 0, sin recurrir a la carpeta.
+        // EXIF 1 de enero a las 00:00:00 = solo se sabe el año: mes 0, sin recurrir a la carpeta.
         Queries.AddPhoto(db, "1985.08.11 Playa/a.jpg", taken: "1978-01-01T00:00:00");
 
         var timeline = new Timeline(db);

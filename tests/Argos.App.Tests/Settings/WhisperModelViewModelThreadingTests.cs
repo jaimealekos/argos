@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Settings;
 
-/// <summary>Tarea 167: despachador y suscripción del ViewModel de la sección.</summary>
+/// <summary>Despachador y suscripción del ViewModel de la sección.</summary>
 public class WhisperModelViewModelThreadingTests
 {
     [Fact]

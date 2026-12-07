@@ -5,8 +5,7 @@ using Argos.App.Shell;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Pantalla Principal (pestaña Carpetas): árbol de carpetas sobre el espacio de trabajo común
-/// (docs/diseno-grafico/tarea-38-linea-temporal.md §9).
+/// Pantalla Principal (pestaña Carpetas): árbol de carpetas sobre el espacio de trabajo común.
 /// </summary>
 public partial class BrowserView : UserControl, IScreenActivation, IDisposable
 {
@@ -45,7 +44,7 @@ public partial class BrowserView : UserControl, IScreenActivation, IDisposable
     /// <summary>Columna izquierda del navegador; la usan las pruebas visuales.</summary>
     internal BrowserLeftPane LeftPane => (BrowserLeftPane)WorkspaceControl.LeftPane!;
 
-    /// <summary>Suelta la rejilla al cambiar de colección, sin esperar a <c>Unloaded</c> (tarea 157).</summary>
+    /// <summary>Suelta la rejilla al cambiar de colección, sin esperar a <c>Unloaded</c>.</summary>
     public void Dispose() => _viewModel.Dispose();
 
     private void OnUnloaded(object sender, RoutedEventArgs e) => Dispose();

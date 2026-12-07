@@ -59,7 +59,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>
     /// Fila de las caras sueltas para la lista de la izquierda: 0 o 1 elemento, el mismo que
-    /// <see cref="Loose"/> (docs/DISENO.md §15.5.1).
+    /// <see cref="Loose"/>.
     /// </summary>
     public ObservableCollection<BoardGroupItem> LooseItems { get; } = new();
 
@@ -223,7 +223,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>
     /// Asigna las caras a una persona por su nombre: si ya existe se unen a ella; si no, se crea
-    /// con ese nombre (tarea 112).
+    /// con ese nombre.
     /// </summary>
     [RelayCommand(CanExecute = nameof(CanCloseGroup))]
     private async Task AssignPersonAsync()
@@ -287,7 +287,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>
     /// Ignora las caras seleccionadas (o la cara del cursor). En un grupo sin asignar y sin nada
-    /// seleccionado ignora el grupo entero (tarea 113).
+    /// seleccionado ignora el grupo entero.
     /// </summary>
     [RelayCommand(CanExecute = nameof(CanIgnore))]
     private async Task IgnoreAsync(BoardFaceItem? cursor)
@@ -345,7 +345,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>
     /// Abre un grupo de la lista con sus caras cargadas y sin selección, para que las acciones
-    /// de grupo actúen sobre él entero (menú contextual de la lista de grupos, tarea 90).
+    /// de grupo actúen sobre él entero (menú contextual de la lista de grupos).
     /// </summary>
     public async Task FocusWholeGroupAsync(BoardGroupItem group)
     {
@@ -869,7 +869,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>
     /// Caras a las que se aplica una acción: la selección; si no hay, la cara del cursor cuando se
-    /// pide desde el teclado; y solo al cerrar, todo el grupo (docs/diseno-grafico/tarea-64-caras.md §3.3).
+    /// pide desde el teclado; y solo al cerrar, todo el grupo.
     /// </summary>
     private long[] TargetFaceIds(BoardFaceItem? cursor = null, bool wholeGroupFallback = false)
     {
@@ -1041,7 +1041,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     private bool CanRemove() => CanEdit && HasFaces && HasSelection && !IsLoose;
 
-    /// <summary>Ignorar: con selección, o sin ella en un grupo sin asignar (tarea 113).</summary>
+    /// <summary>Ignorar: con selección, o sin ella en un grupo sin asignar.</summary>
     private bool CanIgnore() => CanEdit && HasFaces && (HasSelection || IsCluster);
 
     private bool CanIgnoreGroup() => CanEdit && HasFaces && !IsLoose;

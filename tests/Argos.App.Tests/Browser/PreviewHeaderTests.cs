@@ -8,7 +8,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Cabecera de la vista previa (tareas 26 y 28): fecha de la foto, enlace a su carpeta y el salto
+/// Cabecera de la vista previa: fecha de la foto, enlace a su carpeta y el salto
 /// por el historial de navegación.
 /// </summary>
 public class PreviewHeaderTests

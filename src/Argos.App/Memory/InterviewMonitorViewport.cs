@@ -2,7 +2,7 @@ using System;
 
 namespace Argos.App.Memory;
 
-/// <summary>Forma de seguir la sesión en el monitor de la entrevista (tarea 163, módulo 3).</summary>
+/// <summary>Forma de seguir la sesión en el monitor de la entrevista.</summary>
 public enum MonitorFollowMode
 {
     /// <summary>Toda la sesión visible; el zoom se aleja solo por escalones.</summary>

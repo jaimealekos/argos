@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Lomo de año y marbete de carpeta en la rejilla (docs/tareas.md, tarea 34; docs/DISENO.md §14.3):
+/// Lomo de año y marbete de carpeta en la rejilla:
 /// la secuencia con lomos, el teclado que los salta y una selección que nunca los incluye.
 /// </summary>
 public class PhotoGridSpineTests

@@ -8,7 +8,7 @@ internal static class RawPreview
     /// <summary>
     /// Previa embebida: bytes JPEG, tamaño y orientación EXIF. <c>ContainerTaken</c> es el
     /// DateTimeOriginal del propio RAW (texto EXIF «AAAA:MM:DD hh:mm:ss») o null; manda sobre el de
-    /// la previa, que las herramientas como exiftool no reescriben (tarea 45).
+    /// la previa, que las herramientas como exiftool no reescriben.
     /// </summary>
     internal readonly record struct Preview(byte[] Jpeg, int Width, int Height, int Orientation, string? ContainerTaken);
 

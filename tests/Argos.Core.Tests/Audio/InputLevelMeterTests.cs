@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 120: medidor logarítmico, suavizado y aviso de silencio.</summary>
+/// <summary>Medidor logarítmico, suavizado y aviso de silencio.</summary>
 public class InputLevelMeterTests
 {
     [Fact]

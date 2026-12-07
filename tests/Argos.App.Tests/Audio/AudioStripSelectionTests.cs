@@ -13,7 +13,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Audio;
 
-/// <summary>Tarea 152: selección de filas de la lista de notas del reproductor.</summary>
+/// <summary>Selección de filas de la lista de notas del reproductor.</summary>
 public class AudioStripSelectionTests
 {
     [Fact]

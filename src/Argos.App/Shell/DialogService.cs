@@ -278,7 +278,7 @@ public sealed class DialogService : IDialogService
 
     private static Window? Owner => Application.Current?.MainWindow is { IsLoaded: true } window ? window : null;
 
-    /// <summary>Diálogo de confirmación con el estilo de DISENO, con texto y color propios.</summary>
+    /// <summary>Diálogo de confirmación con el estilo, con texto y color propios.</summary>
     private sealed class ConfirmWindow : Window
     {
         public ConfirmWindow(string title, string message, string confirmText, string cancelText, bool danger)

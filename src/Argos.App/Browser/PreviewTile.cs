@@ -19,7 +19,7 @@ public enum PreviewErrorKind
 }
 
 /// <summary>
-/// Una foto del mosaico de la vista previa (docs/DISENO.md §8.2.5): su rectángulo en el lienzo, la
+/// Una foto del mosaico de la vista previa: su rectángulo en el lienzo, la
 /// miniatura instantánea de la caché, la imagen nítida cuando llega y el error si no se puede leer.
 /// </summary>
 public sealed partial class PreviewTile : ObservableObject
@@ -71,7 +71,7 @@ public sealed partial class PreviewTile : ObservableObject
 
     /// <summary>
     /// Rectángulos de cara de esta foto, ya en coordenadas de pantalla. Vacío hasta que la vista
-    /// previa los lee en segundo plano (tarea 30); el conmutador los muestra u oculta.
+    /// previa los lee en segundo plano; el conmutador los muestra u oculta.
     /// </summary>
     [ObservableProperty]
     private IReadOnlyList<FaceBoxViewModel> faces = Array.Empty<FaceBoxViewModel>();
@@ -150,8 +150,8 @@ public sealed partial class PreviewTile : ObservableObject
         {
             // La foto se estira con la celda aunque la imagen cargada tenga menos píxeles: así el
             // arrastre del divisor la escala de forma continua y la decodificación nueva no la hace
-            // saltar (tarea 77). Un original pequeño también se amplía: con tope al 100 % la
-            // miniatura llenaba la celda y la nítida la encogía al llegar (tarea 121).
+            // saltar. Un original pequeño también se amplía: con tope al 100 % la
+            // miniatura llenaba la celda y la nítida la encogía al llegar.
             double scale = Math.Min(cellWidth / source.PixelWidth, cellHeight / source.PixelHeight);
             ImageWidth = Math.Round(source.PixelWidth * scale);
             ImageHeight = Math.Round(source.PixelHeight * scale);

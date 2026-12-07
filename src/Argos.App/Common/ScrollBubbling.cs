@@ -7,7 +7,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Comportamiento adjunto para que la rueda del ratón desplace una columna entera aunque el puntero
-/// esté sobre una lista anidada que no tiene desplazamiento propio (tarea 69). Se aplica al
+/// esté sobre una lista anidada que no tiene desplazamiento propio. Se aplica al
 /// <see cref="ScrollViewer"/> exterior: si el elemento bajo el puntero no puede moverse en ese
 /// sentido, la rueda mueve la columna; si puede, la deja para él.
 /// </summary>

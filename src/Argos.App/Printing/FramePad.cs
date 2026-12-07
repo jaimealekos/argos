@@ -27,7 +27,7 @@ internal sealed class FramePad
 
     /// <summary>
     /// Borde negro alrededor de la foto en el editor, para que la zona de giro de las esquinas se
-    /// pueda agarrar aunque el marco llegue al borde de la foto (tarea 147).
+    /// pueda agarrar aunque el marco llegue al borde de la foto.
     /// </summary>
     public const double EditorMargin = RotateGrab;
 

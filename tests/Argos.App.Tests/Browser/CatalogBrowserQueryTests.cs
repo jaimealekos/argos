@@ -44,7 +44,7 @@ public class CatalogBrowserQueryTests
         Assert.Equal(Pick.Accepted, other.Pick);
         Assert.True(other.HasAudio);
         Assert.Equal(1, other.AudioCount);
-        Assert.False(other.HasNote);         // una grabación ya no cuenta como nota de texto (tarea 123)
+        Assert.False(other.HasNote);         // una grabación ya no cuenta como nota de texto
         Assert.Equal(0, other.FaceCount);
         services.CloseCollection();
     }

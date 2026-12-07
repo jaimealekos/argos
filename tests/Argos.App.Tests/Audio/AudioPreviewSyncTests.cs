@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.Tests.Audio;
 
 /// <summary>
-/// Notas de la vista previa al cambiar de foto (tarea 138): se cargan aunque el reproductor esté
+/// Notas de la vista previa al cambiar de foto: se cargan aunque el reproductor esté
 /// cerrado. La carrera de cargas no se puede probar aquí: en pruebas la carga es síncrona.
 /// </summary>
 public class AudioPreviewSyncTests
@@ -43,7 +43,7 @@ public class AudioPreviewSyncTests
     }
 
     /// <summary>
-    /// Tareas 158 y 159: el troceado de la entrevista avisa de las notas nuevas; si la foto de la
+    /// El troceado de la entrevista avisa de las notas nuevas; si la foto de la
     /// vista previa no tenía ninguna, el reproductor se despliega solo. Con notas previas no.
     /// </summary>
     [Fact]
@@ -75,7 +75,7 @@ public class AudioPreviewSyncTests
         services.CloseCollection();
     }
 
-    /// <summary>Tarea 165: borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
+    /// <summary>Borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
     [Fact]
     public async Task DeletingTheLastNote_ClearsTheThumbnailMicrophone()
     {
@@ -101,7 +101,7 @@ public class AudioPreviewSyncTests
     }
 
     /// <summary>
-    /// Tarea 166: el modo de notas sigue activado al cambiar de foto; el reproductor sale en las
+    /// El modo de notas sigue activado al cambiar de foto; el reproductor sale en las
     /// fotos con notas y no en las que no tienen. No se activa en una foto sin notas; el
     /// micrófono lo apaga para todas.
     /// </summary>

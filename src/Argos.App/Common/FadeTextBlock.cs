@@ -8,7 +8,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Texto que, cuando no cabe en su hueco, en lugar de puntos suspensivos funde sus últimos
-/// <see cref="FadeWidth"/> píxeles a transparente con una máscara de opacidad (tarea 36). Así vale
+/// <see cref="FadeWidth"/> píxeles a transparente con una máscara de opacidad. Así vale
 /// sobre cualquier fondo (reposo, puntero, seleccionado, foco, ambos temas) sin pintar colores. Si el
 /// texto cabe, no pone máscara. El ancho natural y el del hueco se comparan en cada pasada de
 /// composición, con caché, de modo que sigue al divisor de la columna en tiempo real sin medir de más.

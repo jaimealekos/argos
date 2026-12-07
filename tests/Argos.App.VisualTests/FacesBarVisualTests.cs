@@ -13,7 +13,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 64: la barra de Caras se compacta sin solapes y la fila de parecido no pisa la cifra.
+/// La barra de Caras se compacta sin solapes y la fila de parecido no pisa la cifra.
 /// Deja capturas en <c>tests/Argos.App.VisualTests/out</c> a 1920, 1180 y 760 de ancho para una
 /// sugerencia, un grupo sin nombre y Caras sueltas.
 /// </summary>

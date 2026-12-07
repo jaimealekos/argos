@@ -25,7 +25,7 @@ public sealed record NegativeInfo(
     string RollId);
 
 /// <summary>
-/// Panel «Datos de la foto» (docs/DISENO.md §8.2.6): metadatos, personas, valoración,
+/// Panel «Datos de la foto»: metadatos, personas, valoración,
 /// escoger, color, lugar, nota y grabaciones de la foto o de la selección.
 /// </summary>
 public partial class InfoPanelViewModel : ObservableObject, IDisposable

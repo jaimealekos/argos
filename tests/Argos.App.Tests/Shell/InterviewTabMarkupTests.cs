@@ -5,7 +5,7 @@ using Xunit;
 namespace Argos.App.Tests.Shell;
 
 /// <summary>
-/// Tarea 120: el botón «Entrevista» de la barra superior es el conmutador de grabación, no una
+/// El botón «Entrevista» de la barra superior es el conmutador de grabación, no una
 /// ventana; los accesos de la foto y del visor llaman al mismo controlador.
 /// </summary>
 public class InterviewTabMarkupTests
@@ -21,7 +21,7 @@ public class InterviewTabMarkupTests
 
         XElement map = Assert.Single(view.Descendants(),
             e => (string?)e.Attribute(Xaml + "Name") == "TabMap");
-        // La pestaña Negativos (tarea 116) se intercala solo en colecciones de negativos; el
+        // La pestaña Negativos se intercala solo en colecciones de negativos; el
         // divisor y el botón de Entrevista siguen siendo los siguientes elementos fijos.
         List<XElement> after = map.ElementsAfterSelf()
             .Where(e => (string?)e.Attribute(Xaml + "Name") != "TabNegatives")

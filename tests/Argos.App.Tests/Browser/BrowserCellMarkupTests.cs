@@ -5,8 +5,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Revisión estática de la plantilla de miniatura de la rejilla (docs/DISENO.md §8.2.3 y §14.6,
-/// tarea 32): la celda seleccionada se reconoce solo por el fondo `SelectionFill` y el aro interior
+/// Revisión estática de la plantilla de miniatura de la rejilla: la celda seleccionada se reconoce solo por el fondo `SelectionFill` y el aro interior
 /// de 2 px `Accent`; la casilla circular de la esquina superior izquierda ya no existe.
 /// </summary>
 public class BrowserCellMarkupTests

@@ -136,7 +136,7 @@ public sealed class MetadataSync
         }
         catch (ExifToolException ex)
         {
-            // La orden completa va al log; a la persona, solo lo que dijo ExifTool (tarea 133).
+            // La orden completa va al log; a la persona, solo lo que dijo ExifTool.
             System.Diagnostics.Trace.TraceWarning(ex.Message);
             return ex.Reason;
         }
@@ -206,7 +206,7 @@ public sealed class MetadataSync
 
     /// <summary>
     /// Ejecuta la escritura; si ExifTool la rechaza por un EXIF dañado, reconstruye ese bloque
-    /// (el respaldo ya está hecho) y la repite una vez (tarea 133).
+    /// (el respaldo ya está hecho) y la repite una vez.
     /// </summary>
     private async Task ExecuteWithRepairAsync(Photo photo, string absolute, IReadOnlyList<string> args,
         CancellationToken ct)

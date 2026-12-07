@@ -8,7 +8,7 @@ using Argos.Core.Model;
 namespace Argos.App.Common;
 
 /// <summary>
-/// Rejilla de etiqueta de color (docs/DISENO.md §7.10): 5×2 celdas de 44×40 con círculo 24. La
+/// Rejilla de etiqueta de color: 5×2 celdas de 44×40 con círculo 24. La
 /// seleccionada lleva aro de 2 px del color de texto y una marca ✓; con el puntero encima, aro de
 /// 1 px. Pulsar la que ya está deja la foto sin color.
 /// </summary>

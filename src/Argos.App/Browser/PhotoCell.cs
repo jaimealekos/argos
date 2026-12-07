@@ -71,7 +71,7 @@ public sealed partial class PhotoCell : GridItem
     [ObservableProperty]
     private bool isSelected;
 
-    /// <summary>Indica si se está pulsando la celda (estado de interfaz, docs/DISENO.md §8.2.3).</summary>
+    /// <summary>Indica si se está pulsando la celda (estado de interfaz).</summary>
     [ObservableProperty]
     private bool isPressed;
 

@@ -12,7 +12,7 @@ using Argos.Core.Audio;
 namespace Argos.App.Memory;
 
 /// <summary>
-/// Dibujo del monitor de la entrevista (tarea 163, módulo 4): onda de toda la sesión, tramos de
+/// Dibujo del monitor de la entrevista: onda de toda la sesión, tramos de
 /// foto, cortes, eje de tiempo y marca del directo. Sin un elemento por barra ni por marca: todo se
 /// pinta en <see cref="OnRender"/> y las miniaturas las coloca el control que lo contiene.
 /// </summary>

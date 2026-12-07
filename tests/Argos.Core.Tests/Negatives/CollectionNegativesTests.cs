@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Negatives;
 
-/// <summary>Tarea 116: la marca de colección de negativos vive en collection.json junto al nombre.</summary>
+/// <summary>La marca de colección de negativos vive en collection.json junto al nombre.</summary>
 public class CollectionNegativesTests
 {
     [Fact]

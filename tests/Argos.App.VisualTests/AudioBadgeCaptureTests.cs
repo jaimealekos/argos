@@ -13,7 +13,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Insignias reales de la plantilla de miniatura (tareas 123 y 124): una foto con nota y tres
+/// Insignias reales de la plantilla de miniatura: una foto con nota y tres
 /// audios y otra solo con audio, en claro y oscuro.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

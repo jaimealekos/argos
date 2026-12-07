@@ -77,7 +77,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Al abrir o cerrar una colección se guarda la colocación de la anterior y se aplica la de la
-    /// nueva (tarea 117). Inicio y el arranque siguen usando la colocación global.
+    /// nueva. Inicio y el arranque siguen usando la colocación global.
     /// </summary>
     private void OnSessionChanged()
     {
@@ -164,8 +164,8 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// La pestaña «Personas» ya marcada vuelve a la lista cuando se está dentro de una ficha
-    /// (tarea 56). El comando de navegación se ejecuta igualmente y no cambia de pantalla.
+    /// La pestaña «Personas» ya marcada vuelve a la lista cuando se está dentro de una ficha.
+    /// El comando de navegación se ejecuta igualmente y no cambia de pantalla.
     /// </summary>
     private void OnPeopleTabClick(object sender, RoutedEventArgs e)
     {
@@ -176,7 +176,7 @@ public partial class MainWindow : Window
     private void UpdateScreen()
     {
         // Sin colección abierta no se monta ninguna pantalla de colección, aunque «Current» aún no
-        // haya pasado a Inicio (al cerrar desde Negativos se pedía Carpetas sin sesión; tarea 135).
+        // haya pasado a Inicio (al cerrar desde Negativos se pedía Carpetas sin sesión).
         bool home = _shell.Current == Screen.Home || _services.Session is null;
         HomeRegion.Visibility = home ? Visibility.Visible : Visibility.Collapsed;
         ScreenRegion.Visibility = home ? Visibility.Collapsed : Visibility.Visible;
@@ -227,7 +227,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// La foto con el foco o la primera seleccionada de la pantalla activa, que se guarda al cerrar
-    /// la colección (tarea 117). No todas las pantallas tienen rejilla.
+    /// la colección. No todas las pantallas tienen rejilla.
     /// </summary>
     private void UpdateCurrentPhotoProvider()
     {
@@ -342,7 +342,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Tarea 120: Ctrl+R empieza o para la grabación de la entrevista.
+        // Ctrl+R empieza o para la grabación de la entrevista.
         if (control && !alt && !shift && key == Key.R)
         {
             _ = _services.Interview.ToggleAsync();
@@ -350,7 +350,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Tarea 118: Ctrl+P prepara e imprime y Ctrl+Mayús+P abre el registro.
+        // Ctrl+P prepara e imprime y Ctrl+Mayús+P abre el registro.
         if (control && !alt && key == Key.P)
         {
             if (shift)
@@ -679,7 +679,7 @@ public partial class MainWindow : Window
         });
     }
 
-    /// <summary>Guarda la colocación en la colección indicada, si el ajuste de la tarea 117 está activo.</summary>
+    /// <summary>Guarda la colocación en la colección indicada, si el ajuste correspondiente está activo.</summary>
     private void SavePlacementFor(string? path)
     {
         if (path is null || !_services.Settings.RememberLayoutPerCollection)
@@ -699,7 +699,7 @@ public partial class MainWindow : Window
         return _services.SettingsStore.SetCollectionView(settings, path, view);
     }
 
-    /// <summary>Hoja de atajos con el estilo de DISENO, en lugar de un MessageBox del sistema.</summary>
+    /// <summary>Hoja de atajos con el estilo, en lugar de un MessageBox del sistema.</summary>
     private sealed class ShortcutsWindow : Window
     {
         public ShortcutsWindow(string text)

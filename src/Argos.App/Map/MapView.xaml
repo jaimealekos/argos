@@ -8,7 +8,7 @@
             <Grid Background="{DynamicResource Argos.Brush.Surface}">
                 <map:MapControl AutomationProperties.Name="Mapa" />
 
-                <!-- Aviso sin conexión (tarea-68 §11.1). -->
+                <!-- Aviso sin conexión. -->
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12"
                         MaxWidth="480" MinHeight="32" Padding="12,6" CornerRadius="4"
                         Background="{DynamicResource Argos.Brush.Card}"
@@ -27,7 +27,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Placa «buscando dónde se hizo cada foto» (tarea-68 §11.2). -->
+                <!-- Placa «buscando dónde se hizo cada foto». -->
                 <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="12"
                         Width="400" MinWidth="320" Padding="16,12" CornerRadius="8"
                         Background="{DynamicResource Argos.Brush.Card}"
@@ -88,7 +88,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Precarga discreta del mapa sin conexión (tarea 98). -->
+                <!-- Precarga discreta del mapa sin conexión. -->
                 <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12"
                         MaxWidth="360" Padding="10,6" CornerRadius="4"
                         Background="{DynamicResource Argos.Brush.Card}"
@@ -105,7 +105,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Controles del mapa, abajo a la derecha (tarea-68 §6). -->
+                <!-- Controles del mapa, abajo a la derecha. -->
                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12">
                     <!-- Dos placas de 44 de ancho alineadas a la derecha: «Ver todas» y, 8 px debajo, el zoom. -->
                     <Border HorizontalAlignment="Right" Background="{DynamicResource Argos.Brush.Card}"
@@ -134,7 +134,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Atribución obligatoria (tarea-68 §6.3). -->
+                    <!-- Atribución obligatoria. -->
                     <Border HorizontalAlignment="Right" Background="{DynamicResource Argos.Brush.Card}" Padding="8,0" Height="24"
                             CornerRadius="4,0,0,0" Margin="0,12,0,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -156,7 +156,7 @@
                     </Border>
                 </StackPanel>
 
-                <!-- Colección sin ninguna foto con ubicación (tarea-68 §11.3). -->
+                <!-- Colección sin ninguna foto con ubicación. -->
                 <Border HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
                         Padding="24" CornerRadius="12" Background="{DynamicResource Argos.Brush.Card}"
                         BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"

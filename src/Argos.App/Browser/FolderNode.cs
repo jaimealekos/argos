@@ -82,14 +82,14 @@ public partial class FolderNode : ObservableObject
     /// <summary>Es la fila «Toda la colección» (folderId 0).</summary>
     public bool IsRoot => FolderId == 0;
 
-    /// <summary>Profundidad en el árbol: 0 para «Toda la colección» (docs/DISENO.md §14.2.1).</summary>
+    /// <summary>Profundidad en el árbol: 0 para «Toda la colección».</summary>
     public int Level { get; internal set; }
 
     /// <summary>Indica si el nodo está desplegado en el árbol.</summary>
     [ObservableProperty]
     private bool isExpanded;
 
-    /// <summary>La fila está seleccionada en el árbol; lo marca el ViewModel (docs/DISENO.md §14.2.5).</summary>
+    /// <summary>La fila está seleccionada en el árbol; lo marca el ViewModel.</summary>
     [ObservableProperty]
     private bool isSelected;
 

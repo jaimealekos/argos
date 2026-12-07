@@ -9,7 +9,7 @@ namespace Argos.App.Tests.Browser;
 
 /// <summary>
 /// Búsqueda por contenido en la pantalla Principal: estado vacío sin vectores y botón
-/// «Analizar contenido» (docs/modulos/app-navegador.md, comportamiento 3).
+/// «Analizar contenido».
 /// </summary>
 public class BrowserContentTests
 {

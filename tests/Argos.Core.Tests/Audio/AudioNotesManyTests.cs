@@ -11,7 +11,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 152: acciones de varias notas y unión de notas no contiguas.</summary>
+/// <summary>Acciones de varias notas y unión de notas no contiguas.</summary>
 public class AudioNotesManyTests
 {
     [Fact]

@@ -14,8 +14,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Máquina compartida de la rejilla y la vista previa (docs/diseno-grafico/tarea-38-linea-temporal.md
-/// §9): rejilla, barra de filtros, panel de datos y vista previa, con el cableado de selección,
+/// Máquina compartida de la rejilla y la vista previa: rejilla, barra de filtros, panel de datos y vista previa, con el cableado de selección,
 /// cabecera de la vista previa, barra de estado y búsqueda por contenido. Carpetas y Línea temporal
 /// la componen cada una con su instancia; la columna izquierda y el árbol/lista de años son de cada
 /// pantalla.
@@ -88,12 +87,12 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
                 BackgroundTask.Run(ApplyAsync(), _services,
                     "No puedo aplicar el filtro", "No se ha podido aplicar el filtro");
         };
-        // Cada cambio de filtro o búsqueda es un paso de navegación propio (§14.4/tarea 27).
+        // Cada cambio de filtro o búsqueda es un paso de navegación propio.
         Filter.FilterChanged += (_, _) => StateChanged?.Invoke(this, EventArgs.Empty);
         // El enlace a la carpeta depende del filtro: cambia el filtro, cambia lo que muestra la rejilla.
         Filter.FilterChanged += (_, _) => RefreshFolderCommand();
         Grid.SelectionChanged += (_, _) => OnSelectionChanged();
-        // Las notas llegan después del cambio de foto: el panel se muestra u oculta al llegar (tarea 138).
+        // Las notas llegan después del cambio de foto: el panel se muestra u oculta al llegar.
         Audio.FirstNoteArrived += (_, _) => IsAudioOpen = true;
         Audio.PropertyChanged += (_, e) =>
         {
@@ -351,13 +350,13 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
     /// <summary>
     /// Al cambiar de foto carga sus notas y para la anterior con fundido. Se cargan también con el
     /// reproductor cerrado: el botón de notas de la vista previa depende de ellas, y sin cargarlas
-    /// la foto salía «Sin notas» hasta pulsar el micrófono de la miniatura (tarea 138). Solo suena
+    /// la foto salía «Sin notas» hasta pulsar el micrófono de la miniatura. Solo suena
     /// sola con el reproductor abierto y el ajuste activo.
     /// </summary>
     private void SyncAudio(IReadOnlyList<long> ids)
     {
         long? photoId = ids.Count == 1 ? ids[0] : null;
-        // Modo de notas (tarea 166, sustituye a la 141): activado, sigue activado al cambiar de foto
+        // Modo de notas: activado, sigue activado al cambiar de foto
         // y el reproductor sale en cada foto con notas y se oculta en las que no tienen; solo el
         // micrófono lo apaga.
         if (photoId is not long id)
@@ -379,7 +378,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
         if (Grid.EffectiveIds() is not { Count: 1 } ids)
             return;
 
-        // Se activa solo en una foto con notas; apagar se puede siempre (tarea 166).
+        // Se activa solo en una foto con notas; apagar se puede siempre.
         if (!IsAudioOpen && !PhotoHasAudio(ids[0]))
             return;
 

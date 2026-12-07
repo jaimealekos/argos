@@ -14,8 +14,8 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 38: la Línea temporal es la vista de Carpetas con la columna de años en vertical
-/// (docs/diseno-grafico/tarea-38-linea-temporal.md §15). Deja capturas en
+/// La Línea temporal es la vista de Carpetas con la columna de años en vertical.
+/// Deja capturas en
 /// <c>tests/Argos.App.VisualTests/out</c>, en tema oscuro y claro, a 220, 320 y 480 px.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Argos.App.Timeline;
 
-/// <summary>Tipo de cada fila de la columna de años (docs/diseno-grafico/tarea-38-linea-temporal.md §4).</summary>
+/// <summary>Tipo de cada fila de la columna de años.</summary>
 public enum TimelineRowKind
 {
     /// <summary>Año con fotos: barra y recuento.</summary>
@@ -27,7 +27,7 @@ public enum TimelineRowKind
 
 /// <summary>
 /// Una fila de la columna de años: año, cabecera de década, hueco plegado, década vacía o «Sin
-/// fecha» (docs/diseno-grafico/tarea-38-linea-temporal.md §4 y §5).
+/// fecha».
 /// </summary>
 public sealed partial class TimelineRow : ObservableObject
 {

@@ -8,7 +8,7 @@
     <UserControl.Resources>
         <faces:ScoreBrushConverter x:Key="Argos.Faces.ScoreBrush" />
 
-        <!-- Fila de grupo (docs/DISENO.md §7.5): capas de opacidad para los estados, sin animar color. -->
+        <!-- Fila de grupo: capas de opacidad para los estados, sin animar color. -->
         <Style x:Key="Argos.Faces.GroupRow" TargetType="ListBoxItem">
             <Setter Property="Height" Value="72" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -67,7 +67,7 @@
                     <RowDefinition Height="28" />
                 </Grid.RowDefinitions>
 
-                <!-- Recorte: se atenúa en cuanto hay otra cara seleccionada (tarea 88 §3). -->
+                <!-- Recorte: se atenúa en cuanto hay otra cara seleccionada. -->
                 <Grid x:Name="CropHost" Grid.Row="0" Opacity="1">
                     <Grid.Style>
                         <Style TargetType="Grid">
@@ -103,7 +103,7 @@
                     </Border>
                 </Grid>
 
-                <!-- Seleccionada: solo aro, la cara a la vista (docs/DISENO.md §15.4). -->
+                <!-- Seleccionada: solo aro, la cara a la vista. -->
                 <Border x:Name="SelectedRing" Grid.Row="0" CornerRadius="8" BorderThickness="4"
                         BorderBrush="{DynamicResource Argos.Brush.Accent}" Opacity="0" IsHitTestVisible="False">
                     <Border.Style>
@@ -131,7 +131,7 @@
                     <Border CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.Face.Halo}" />
                 </Border>
 
-                <!-- Cursor de teclado: va por fuera del recorte (tarea 64 §3.9). -->
+                <!-- Cursor de teclado: va por fuera del recorte. -->
                 <Border Grid.Row="0" Margin="-3" CornerRadius="{StaticResource Argos.Radius.FaceCursorOuter}" BorderThickness="2"
                         BorderBrush="{DynamicResource Argos.Brush.FocusOuter}" IsHitTestVisible="False" Opacity="0">
                     <Border.Style>
@@ -146,7 +146,7 @@
                     <Border CornerRadius="{StaticResource Argos.Radius.FaceCursorInner}" BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}" />
                 </Border>
 
-                <!-- Insignia de verificación de la cara seleccionada (tarea 88 §2). -->
+                <!-- Insignia de verificación de la cara seleccionada. -->
                 <Border x:Name="SelectedBadge" Grid.Row="0" Width="22" Height="22" CornerRadius="{StaticResource Argos.Radius.Small}"
                         HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0"
                         Background="{DynamicResource Argos.Brush.Accent}"
@@ -179,7 +179,7 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
 
-                <!-- Parecido: cifra en su columna, barra aparte, sin pisarse (tarea 66 §6.2). -->
+                <!-- Parecido: cifra en su columna, barra aparte, sin pisarse. -->
                 <Grid Grid.Row="1" Margin="0,6" ToolTip="{Binding ScoreTooltip}"
                       AutomationProperties.Name="{Binding ScoreTooltip}">
                     <Grid.Style>
@@ -305,7 +305,7 @@
                              ItemContainerStyle="{StaticResource Argos.Faces.GroupRow}"
                              BorderThickness="0" Background="Transparent" />
 
-                    <!-- Caras sueltas: última fila de «Grupos sin nombre» (docs/DISENO.md §15.5.1). -->
+                    <!-- Caras sueltas: última fila de «Grupos sin nombre». -->
                     <ListBox ItemsSource="{Binding LooseItems}" SelectedItem="{Binding SelectedGroup, Mode=TwoWay}"
                              ItemTemplate="{StaticResource Argos.Faces.Group}"
                              ItemContainerStyle="{StaticResource Argos.Faces.GroupRow}"

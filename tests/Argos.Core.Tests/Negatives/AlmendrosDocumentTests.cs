@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Negatives;
 
-/// <summary>Tarea 116: el JSON de Almendros se reescribe byte a byte como JSON.stringify(x, null, 1).</summary>
+/// <summary>El JSON de Almendros se reescribe byte a byte como JSON.stringify(x, null, 1).</summary>
 public class AlmendrosDocumentTests
 {
     [Fact]

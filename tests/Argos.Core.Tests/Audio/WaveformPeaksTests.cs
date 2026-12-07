@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: picos de la forma de onda y su caché.</summary>
+/// <summary>Picos de la forma de onda y su caché.</summary>
 public class WaveformPeaksTests
 {
     [Fact]

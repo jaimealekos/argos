@@ -5,7 +5,7 @@ using Argos.Core.Settings;
 namespace Argos.App.Shell;
 
 /// <summary>
-/// Tamaño de los divisores recordado por colección (tarea 117). Con el ajuste activo lee y
+/// Tamaño de los divisores recordado por colección. Con el ajuste activo lee y
 /// escribe en <c>settings.json</c>; si una clave solo existe en el catálogo de versiones
 /// anteriores, se usa ese valor hasta que el usuario vuelva a soltar el divisor.
 /// </summary>

@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Refresco inmediato tras editar metadatos (tarea 81): la rejilla reordena y refiltra con un solo
+/// Refresco inmediato tras editar metadatos: la rejilla reordena y refiltra con un solo
 /// aviso agrupado, y la ficha y la vista previa releen los datos de las fotos mostradas.
 /// </summary>
 public class PhotosChangedRefreshTests
@@ -101,7 +101,7 @@ public class PhotosChangedRefreshTests
     }
 
     /// <summary>
-    /// Tarea 157: una rejilla de la colección anterior que siga viva no reordena con la conexión
+    /// Una rejilla de la colección anterior que siga viva no reordena con la conexión
     /// cerrada al llegar un aviso de la colección nueva («ExecuteReader can only be called when
     /// the connection is open»).
     /// </summary>

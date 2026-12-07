@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Visibility="Collapsed" Focusable="False"
              AutomationProperties.Name="Abriendo la colección">
-    <!-- Pantalla de carga al abrir una colección (tarea 145). La tira de película se llena de luz
+    <!-- Pantalla de carga al abrir una colección. La tira de película se llena de luz
          ámbar con el avance; sus perforaciones y fotogramas son un dibujo en mosaico encima del
          relleno. Colores de la tira literales: es un objeto físico, igual en tema claro y oscuro. -->
     <UserControl.Resources>

@@ -16,7 +16,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 167: descarga del modelo de Whisper con un servidor HTTP falso, sin red.</summary>
+/// <summary>Descarga del modelo de Whisper con un servidor HTTP falso, sin red.</summary>
 public class WhisperModelStoreTests
 {
     private static readonly byte[] ModelBytes = Encoding.UTF8.GetBytes("modelo whisper de prueba");

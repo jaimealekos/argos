@@ -4,7 +4,7 @@ using System.Windows.Controls;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Elige la plantilla de cada elemento de la rejilla (docs/DISENO.md §14.3.2 y §15.7): la celda de
+/// Elige la plantilla de cada elemento de la rejilla: la celda de
 /// miniatura para las fotos, el lomo para los años y el lomo fino para los meses.
 /// </summary>
 public sealed class BrowserGridTemplateSelector : DataTemplateSelector

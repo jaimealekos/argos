@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 120: el botón «Entrevista» en reposo y grabando (placa animada y barras), en tema claro
+/// El botón «Entrevista» en reposo y grabando (placa animada y barras), en tema claro
 /// y oscuro, para revisarlo a ojo.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

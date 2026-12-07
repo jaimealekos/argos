@@ -39,8 +39,7 @@ public sealed class Timeline
 
     /// <summary>
     /// Fotos ordenadas por su mes efectivo (EXIF y, si falta, fecha de la carpeta), para agrupar la
-    /// rejilla de la línea temporal por mes. Las fotos sin fecha van al final con (0, 0)
-    /// (docs/DISENO.md §8.5).
+    /// rejilla de la línea temporal por mes. Las fotos sin fecha van al final con (0, 0).
     /// </summary>
     public IReadOnlyList<PhotoMonth> PhotosByMonth(PhotoFilter? within = null, bool ascending = true)
     {

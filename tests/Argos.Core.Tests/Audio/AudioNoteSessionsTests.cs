@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: sesiones de entrevista deducidas por huecos entre notas.</summary>
+/// <summary>Sesiones de entrevista deducidas por huecos entre notas.</summary>
 public class AudioNoteSessionsTests
 {
     [Fact]

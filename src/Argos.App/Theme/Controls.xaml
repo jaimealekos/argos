@@ -7,9 +7,9 @@
     <common:SubtractConverter x:Key="Argos.Subtract" />
     <common:HexToBrushConverter x:Key="Argos.HexToBrush" />
 
-    <!-- Controles comunes. docs/DISENO.md §7. Los colores Fluent de serie se redefinen al acento propio.
+    <!-- Controles comunes. Los colores Fluent de serie se redefinen al acento propio.
 
-         Movimiento (docs/DISENO.md §4.6): los estados hover/pulsado/seleccionado se pintan con una
+         Movimiento: los estados hover/pulsado/seleccionado se pintan con una
          capa (Border/Ellipse) de fondo con su DynamicResource y Opacity 0, y se anima SOLO su Opacity
          con DoubleAnimation de valores literales y Duration de StaticResource. Los Storyboards no
          llevan DynamicResource ni Binding dentro, así que son congelables (requisito de WPF). El
@@ -35,7 +35,7 @@
         </Setter>
     </Style>
 
-    <!-- Foco del mapa (docs/diseno-grafico/tarea-68-mapa.md §15.4): por dentro del borde, sin radio. -->
+    <!-- Foco del mapa: por dentro del borde, sin radio. -->
     <Style x:Key="Argos.FocusVisual.Map">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -49,7 +49,7 @@
         </Setter>
     </Style>
 
-    <!-- Foco de ficha (radio 12): el anillo queda a radio 15, docs/DISENO.md §8.4. -->
+    <!-- Foco de ficha (radio 12): el anillo queda a radio 15, -->
     <Style x:Key="Argos.FocusVisual.Card">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -64,7 +64,7 @@
         </Setter>
     </Style>
 
-    <!-- Foco de fila del árbol (docs/DISENO.md §4.7 y §14.2.2): invade 1 px arriba/abajo y 3 a los lados. -->
+    <!-- Foco de fila del árbol: invade 1 px arriba/abajo y 3 a los lados. -->
     <Style x:Key="Argos.FocusVisual.Row">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -79,7 +79,7 @@
         </Setter>
     </Style>
 
-    <!-- Foco de celda de rejilla, tarjeta de cara y miniatura de «Cambiar retrato» (radio 8, docs/DISENO.md §4.7, §14.1.3). -->
+    <!-- Foco de celda de rejilla, tarjeta de cara y miniatura de «Cambiar retrato» (radio 8,. -->
     <Style x:Key="Argos.FocusVisual.Cell">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -94,7 +94,7 @@
         </Setter>
     </Style>
 
-    <!-- Foco hacia dentro, para piezas metidas en un campo o un chip (docs/DISENO.md §4.7, §14.1.3). -->
+    <!-- Foco hacia dentro, para piezas metidas en un campo o un chip. -->
     <Style x:Key="Argos.FocusVisual.Inset">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -109,7 +109,7 @@
         </Setter>
     </Style>
 
-    <!-- Insignia sobre foto (docs/DISENO.md §14.1.2): sustituye a las píldoras sobre imagen. Nunca roba el clic. -->
+    <!-- Insignia sobre foto: sustituye a las píldoras sobre imagen. Nunca roba el clic. -->
     <Style x:Key="Argos.Badge" TargetType="Border">
         <Setter Property="Height" Value="20" />
         <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
@@ -124,7 +124,7 @@
         <Setter Property="Padding" Value="12,0" />
     </Style>
 
-    <!-- Insignia que sí recibe clic (micrófono de las miniaturas, tareas 123 y 124). -->
+    <!-- Insignia que sí recibe clic (micrófono de las miniaturas). -->
     <Style x:Key="Argos.BadgeButton" TargetType="Button">
         <Setter Property="Height" Value="20" />
         <Setter Property="MinWidth" Value="0" />
@@ -439,7 +439,7 @@
         </Setter>
     </Style>
 
-    <!-- Botones de solo icono de la barra de Caras (tarea 64 §3.1): 44×40, sin ancho mínimo. -->
+    <!-- Botones de solo icono de la barra de Caras: 44×40, sin ancho mínimo. -->
     <Style x:Key="Argos.Button.Secondary.IconOnly" TargetType="Button"
            BasedOn="{StaticResource Argos.Button.Secondary}">
         <Setter Property="Width" Value="{StaticResource Argos.Faces.IconOnlyWidth}" />
@@ -460,7 +460,7 @@
         <Setter Property="FontSize" Value="16" />
     </Style>
 
-    <!-- Ficha de persona y celda de «Aparece con» (docs/DISENO.md §8.4): sin alto fijo; el tamaño
+    <!-- Ficha de persona y celda de «Aparece con»: sin alto fijo; el tamaño
          lo pone cada uso para que el retrato y el texto no se recorten. -->
     <Style x:Key="Argos.Button.Tile" TargetType="Button">
         <Setter Property="Padding" Value="8" />
@@ -564,7 +564,7 @@
             </Setter>
     </Style>
 
-    <!-- Enlace de sección de Caras (tarea 64 §5): 12 SemiBold, 32 de alto. -->
+    <!-- Enlace de sección de Caras: 12 SemiBold, 32 de alto. -->
     <Style x:Key="Argos.Button.Link.Small" TargetType="Button" BasedOn="{StaticResource Argos.Button.Link}">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
         <Setter Property="FontSize" Value="12" />
@@ -574,7 +574,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
-    <!-- Tecla pintada de la barra de Caras (tarea 64 §3.1): el trazo va en un Border hermano. -->
+    <!-- Tecla pintada de la barra de Caras: el trazo va en un Border hermano. -->
     <Style x:Key="Argos.Faces.Keycap" TargetType="Border">
         <Setter Property="Height" Value="20" />
         <Setter Property="MinWidth" Value="20" />
@@ -659,7 +659,7 @@
         </Setter>
     </Style>
 
-    <!-- Botón de icono conmutable (docs/DISENO.md §7.1 y §14.1.5): encendido, placa SelectionFill,
+    <!-- Botón de icono conmutable: encendido, placa SelectionFill,
          glifo AccentText y barra de acento 16×3 a 2 px del borde inferior. -->
     <Style x:Key="Argos.Button.IconToggle" TargetType="ToggleButton">
         <Setter Property="Width" Value="{StaticResource Argos.Height.IconButton}" />
@@ -737,7 +737,7 @@
         </Setter>
     </Style>
 
-    <!-- Botón de borrar dentro de un campo (docs/DISENO.md §7.1, §14.1.6): placa 24×24 radio 4, foco Inset. -->
+    <!-- Botón de borrar dentro de un campo: placa 24×24 radio 4, foco Inset. -->
     <Style x:Key="Argos.Button.FieldClear" TargetType="Button">
         <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="32" />
@@ -797,7 +797,7 @@
         </Setter>
     </Style>
 
-    <!-- Chip de filtro (docs/DISENO.md §7.4). Activo: SelectionFill + borde Accent, alto 32 y radio 4;
+    <!-- Chip de filtro. Activo: SelectionFill + borde Accent, alto 32 y radio 4;
          con puntero encima pasa a SelectionFillHover. -->
     <Style x:Key="Argos.Chip" TargetType="ContentControl">
         <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
@@ -839,7 +839,7 @@
         </Setter>
     </Style>
 
-    <!-- Chip clicable (docs/DISENO.md §7.4): alto 32, radio 4, como el chip inactivo. -->
+    <!-- Chip clicable: alto 32, radio 4, como el chip inactivo. -->
     <Style x:Key="Argos.Chip.Button" TargetType="Button">
         <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
         <Setter Property="Padding" Value="12,0" />
@@ -877,7 +877,7 @@
         </Setter>
     </Style>
 
-    <!-- Segmento ✕ del chip activo (docs/DISENO.md §7.4, §14.1.5): 28×32 con placa 20×20 radio 2 y foco Inset. -->
+    <!-- Segmento ✕ del chip activo: 28×32 con placa 20×20 radio 2 y foco Inset. -->
     <Style x:Key="Argos.Chip.Remove" TargetType="Button">
         <Setter Property="Width" Value="28" />
         <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
@@ -972,8 +972,8 @@
         </Setter>
     </Style>
 
-    <!-- Campo de la búsqueda: solo PART_ContentHost, sin Border ni Background propios
-         (docs/DISENO.md §8.2.4.1). Los estados los pinta el contenedor. -->
+    <!-- Campo de la búsqueda: solo PART_ContentHost, sin Border ni Background propios.
+Los estados los pinta el contenedor. -->
     <Style x:Key="Argos.SearchField" TargetType="TextBox">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -1006,7 +1006,7 @@
         </Setter>
     </Style>
 
-    <!-- Contenedor de la búsqueda: pone fondo, borde y todos los estados (docs/DISENO.md §8.2.4.1).
+    <!-- Contenedor de la búsqueda: pone fondo, borde y todos los estados.
          El foco y el deshabilitado del campo se leen por Tag (la vista fija Tag = SearchInput), porque
          un ElementName no cruza el diccionario. Alto 40, radio 4; relleno 1 en reposo / 0 con foco,
          para que al engordar el borde a 2 px el contenido no se desplace. -->
@@ -1033,10 +1033,10 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Desplegable, sus opciones y casilla (docs/DISENO.md §7.3 y §7.9). Estilos IMPLÍCITOS:
+    <!-- Desplegable, sus opciones y casilla. Estilos IMPLÍCITOS:
          cualquier ComboBox/CheckBox de la app toma los colores del tema activo sin depender del
          tema Fluent del sistema, que en algunos equipos deja los controles de serie con el texto
-         del tema claro sobre el fondo oscuro de Argos (tarea 93). El Expander de Ajustes usa el
+         del tema claro sobre el fondo oscuro de Argos. El Expander de Ajustes usa el
          estilo con clave Argos.Expander para no tocar las secciones de «Datos de la foto». -->
     <Style TargetType="ComboBox">
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
@@ -1409,7 +1409,7 @@
         <Setter Property="Effect" Value="{DynamicResource Argos.Shadow.Card}" />
     </Style>
 
-    <!-- Slider de Argos (docs/DISENO.md §7): pista de 4 px, tramo recorrido y pulgar en acento. -->
+    <!-- Slider de Argos: pista de 4 px, tramo recorrido y pulgar en acento. -->
     <Style TargetType="Slider">
         <Setter Property="Height" Value="24" />
         <Setter Property="Template">
@@ -1476,7 +1476,7 @@
         </Setter>
     </Style>
 
-    <!-- Menús (docs/DISENO.md §7.11). Estilos IMPLÍCITOS: valen para todo menú, declarado en XAML o
+    <!-- Menús. Estilos IMPLÍCITOS: valen para todo menú, declarado en XAML o
          creado en código, y para los submenús. El Popup de un menú hereda la tipografía de su
          PlacementTarget; si este es un `Argos.Button.Icon` (familia Segoe Fluent Icons) el texto sale
          en cuadrados. Por eso la familia, el tamaño y el color se fijan con Setter en `ContextMenu`,
@@ -1671,7 +1671,7 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-    <!-- ===== Fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §4) ===== -->
+    <!-- ===== Fila de filtros a un clic ===== -->
 
     <!-- Caja común de un grupo de filtros: alto 32, radio 4, borde 1. El estado activo lo pone
          cada grupo con un DataTrigger sobre su propiedad Is*Active. -->

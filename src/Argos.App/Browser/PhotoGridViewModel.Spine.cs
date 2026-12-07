@@ -7,7 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Lomos de año y mes dentro del flujo de la rejilla (docs/DISENO.md §14.3.2 y §15.7). Parte de
+/// Lomos de año y mes dentro del flujo de la rejilla. Parte de
 /// <see cref="PhotoGridViewModel"/>.
 /// </summary>
 public partial class PhotoGridViewModel
@@ -22,8 +22,8 @@ public partial class PhotoGridViewModel
 
     /// <summary>
     /// Los lomos solo tienen sentido cuando el orden es por fecha: con «Nombre» y «Valoración» las
-    /// fotos de distintos años se intercalan y el mismo año aparecería repetido (docs/DISENO.md
-    /// §14.3.2, tarea 82). En «Parecido» tampoco hay lomos.
+    /// fotos de distintos años se intercalan y el mismo año aparecería repetido.
+    /// En «Parecido» tampoco hay lomos.
     /// </summary>
     private static bool ShowsSpines(PhotoSort sort) => sort is PhotoSort.DateAsc or PhotoSort.DateDesc;
 
@@ -142,7 +142,7 @@ public partial class PhotoGridViewModel
         return counts;
     }
 
-    /// <summary>Reajusta las medidas de los lomos al cambiar el tamaño de miniatura (zoom, tarea 3).</summary>
+    /// <summary>Reajusta las medidas de los lomos al cambiar el tamaño de miniatura (zoom).</summary>
     private void RefreshSpineMetrics()
     {
         foreach (GridItem item in _items)

@@ -4,8 +4,7 @@ using System.Windows.Controls;
 namespace Argos.App.Timeline;
 
 /// <summary>
-/// Elige la plantilla de cada fila de la columna de años según su tipo
-/// (docs/diseno-grafico/tarea-38-linea-temporal.md §5.6).
+/// Elige la plantilla de cada fila de la columna de años según su tipo.
 /// </summary>
 public sealed class TimelineRowTemplateSelector : DataTemplateSelector
 {

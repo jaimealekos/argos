@@ -5,7 +5,7 @@ using Xunit;
 namespace Argos.App.Tests.Shell;
 
 /// <summary>
-/// Historial de navegación con Atrás y Adelante (tarea 27): apilar, volver, avanzar, cortar la rama
+/// Historial de navegación con Atrás y Adelante: apilar, volver, avanzar, cortar la rama
 /// de Adelante, no apilar pasos idénticos seguidos y tope alto de pasos.
 /// </summary>
 public class NavigationHistoryTests

@@ -16,7 +16,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 163: capturas del monitor de la entrevista con una sesión sintética de 3 min (voz, silencio
+/// Capturas del monitor de la entrevista con una sesión sintética de 3 min (voz, silencio
 /// y un tramo saturado) y del control completo con sus miniaturas, en tema claro y oscuro.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

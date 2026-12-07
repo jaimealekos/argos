@@ -14,7 +14,7 @@ namespace Argos.Core.Dates;
 /// <c>AAAA-01-01T00:00:00</c> (1 de enero a las 00:00:00) significa «solo se sabe el año» y se
 /// trata con precisión de año (mes 0, día 0), igual que un nombre de carpeta «AAAA.00.00». Cualquier
 /// otra fecha conserva la precisión de día. La decisión es no inventar detección de EXIF «falso»
-/// (p. ej. el año de escaneo): esos EXIF se corrigen en los originales (tarea 35), Argos no los
+/// (p. ej. el año de escaneo): esos EXIF se corrigen en los originales, Argos no los
 /// detecta; una fecha de carpeta solo sustituye a un EXIF ausente o ilegible.
 /// </remarks>
 public readonly record struct EffectiveDate(int Year, int Month, int Day, DatePrecision Precision)

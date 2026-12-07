@@ -5,7 +5,7 @@ using Xunit;
 namespace Argos.App.Tests.Shell;
 
 /// <summary>
-/// Pantalla de carga de la apertura (tarea 145): el porcentaje reparte la barra según lo que tardó
+/// Pantalla de carga de la apertura: el porcentaje reparte la barra según lo que tardó
 /// cada paso la vez anterior, avanza dentro del paso sin llegar a su final antes de tiempo, nunca
 /// retrocede y guarda los tiempos medidos al terminar. El reloj y el registro se inyectan.
 /// </summary>

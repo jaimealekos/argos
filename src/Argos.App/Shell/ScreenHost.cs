@@ -5,7 +5,7 @@ namespace Argos.App.Shell;
 
 /// <summary>
 /// Pantalla que quiere enterarse de que vuelve a estar visible para recargar solo si el catálogo
-/// cambió mientras estaba oculta (docs/modulos/app-base.md).
+/// cambió mientras estaba oculta.
 /// </summary>
 public interface IScreenActivation
 {

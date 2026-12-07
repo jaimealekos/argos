@@ -21,7 +21,7 @@ internal static class StorageUtil
     /// <summary>
     /// Abre una conexión a la base indicada y fija los pragmas comunes. <paramref name="tuneForBlobs"/>
     /// amplía la caché de páginas y activa mmap (solo en disco local): las miniaturas de una
-    /// colección son muchos blobs leídos en ráfaga (docs/modulos/almacen.md).
+    /// colección son muchos blobs leídos en ráfaga.
     /// </summary>
     public static SqliteConnection OpenDatabase(string filePath, JournalMode mode, bool readOnly = false,
         bool tuneForBlobs = false)

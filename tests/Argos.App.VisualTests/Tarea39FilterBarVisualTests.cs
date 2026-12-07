@@ -15,7 +15,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 39: la fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §9). Deja
+/// La fila de filtros a un clic. Deja
 /// capturas en <c>tests/Argos.App.VisualTests/out</c> con la rejilla a 900, 592, 560, 400 y 360 px
 /// de ancho, en tema oscuro y claro, en Carpetas y en Línea temporal; y comprueba que a 360 ningún
 /// grupo se sale de la barra.

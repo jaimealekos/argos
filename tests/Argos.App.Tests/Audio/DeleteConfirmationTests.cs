@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Audio;
 
-/// <summary>Tarea 152: la palabra escrita antes de borrar notas.</summary>
+/// <summary>La palabra escrita antes de borrar notas.</summary>
 public class DeleteConfirmationTests
 {
     [Theory]

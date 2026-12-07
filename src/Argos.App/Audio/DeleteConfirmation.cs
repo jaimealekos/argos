@@ -3,7 +3,7 @@ using Argos.App.Shell;
 namespace Argos.App.Audio;
 
 /// <summary>
-/// Confirmación escrita antes de borrar notas (tarea 152): primero un diálogo con el botón en rojo
+/// Confirmación escrita antes de borrar notas: primero un diálogo con el botón en rojo
 /// y después la palabra <see cref="Word"/>. Sin la palabra no se borra nada.
 /// </summary>
 public static class DeleteConfirmation

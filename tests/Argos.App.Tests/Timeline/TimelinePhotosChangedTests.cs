@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Timeline;
 
-/// <summary>La línea temporal relee sus años y el periodo al cambiar la fecha de una foto (tarea 81).</summary>
+/// <summary>La línea temporal relee sus años y el periodo al cambiar la fecha de una foto.</summary>
 public class TimelinePhotosChangedTests
 {
     [Fact]

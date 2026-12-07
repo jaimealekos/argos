@@ -5,7 +5,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Lleva al registro del día todo lo que la aplicación traza con <see cref="Trace"/> (avisos de
-/// escaneo, miniaturas, metadatos, caras…), que sin él se perdía (tarea 148).
+/// escaneo, miniaturas, metadatos, caras…), que sin él se perdía.
 /// </summary>
 public sealed class TraceLogListener : TraceListener
 {

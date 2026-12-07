@@ -16,7 +16,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Memory;
 
-/// <summary>Tarea 120: grabación de entrevista sin ventana.</summary>
+/// <summary>Grabación de entrevista sin ventana.</summary>
 public class InterviewControllerTests
 {
     [Fact]

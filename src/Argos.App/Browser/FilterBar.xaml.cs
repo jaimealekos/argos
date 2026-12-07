@@ -8,7 +8,7 @@ using Argos.App.Common;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Fila de filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §4, §5): estrellas, escoger,
+/// Fila de filtros a un clic: estrellas, escoger,
 /// color, marcas y las dos acciones (filtros guardados y quitar todos). Su <c>DataContext</c> es el
 /// <see cref="FilterBarViewModel"/> de la pantalla; Carpetas y Línea temporal usan una instancia
 /// cada una. Sustituye al embudo y su menú.

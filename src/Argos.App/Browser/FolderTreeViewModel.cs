@@ -67,7 +67,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Filas de primer nivel del árbol: solo la raíz, de la que cuelgan las carpetas. La raíz es una
-    /// fila más del mismo control (docs/DISENO.md §14.2.3).
+    /// fila más del mismo control.
     /// </summary>
     public IReadOnlyList<FolderNode> Nodes { get; }
 
@@ -84,13 +84,12 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Filas seleccionadas (una o varias). El estado vive aquí, no en el `TreeViewItem`, porque el
-    /// árbol de WPF no trae multiselección (docs/DISENO.md §14.2.4).
+    /// árbol de WPF no trae multiselección.
     /// </summary>
     public IReadOnlyList<FolderNode> Selection => _selection;
 
     /// <summary>
-    /// Título de la cabecera del contenido: la carpeta elegida o, con varias, «N carpetas · M fotos»
-    /// (docs/DISENO.md §14.2.3).
+    /// Título de la cabecera del contenido: la carpeta elegida o, con varias, «N carpetas · M fotos».
     /// </summary>
     [ObservableProperty]
     private string headerTitle = "Toda la colección";
@@ -226,7 +225,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Intervalo visible desde el ancla, sin la raíz cuando abarca más filas: «Toda la colección» es
-    /// exclusiva y no convive con carpetas (docs/DISENO.md §14.2.3).
+    /// exclusiva y no convive con carpetas.
     /// </summary>
     private IReadOnlyList<FolderNode> RangeWithoutRoot(FolderNode from, FolderNode to)
     {
@@ -587,7 +586,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         IReadOnlyList<Folder> folders = catalog.GetFolders();
         IReadOnlyDictionary<long, int> directCounts = catalog.CountPhotosPerFolder();
         // Una carpeta ignorada sigue en la base (sus fotos quedan ausentes, por si se deja de
-        // ignorar), pero no se muestra, ni ella ni lo que cuelga de ella (tarea 109).
+        // ignorar), pero no se muestra, ni ella ni lo que cuelga de ella.
         ScanRules rules = ScanRules.FromCatalog(catalog);
 
         var nodes = new Dictionary<long, FolderNode>();

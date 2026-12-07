@@ -7,7 +7,7 @@ namespace Argos.App.Faces;
 
 /// <summary>
 /// Color de la barra de parecido de una tarjeta de cara: verde a partir del 90 %, acento entre el
-/// 70 % y el 89 % y gris por debajo (docs/diseno-grafico/tarea-64-caras.md §6.2).
+/// 70 % y el 89 % y gris por debajo.
 /// </summary>
 public sealed class ScoreBrushConverter : IValueConverter
 {

@@ -6,7 +6,7 @@ namespace Argos.App.Tests.Browser;
 
 /// <summary>
 /// Revisión estática del conmutador de caras y de la capa de caras de la vista previa
-/// (docs/DISENO.md §14.5, tarea 30): botón a la izquierda de «Más acciones» y `FaceOverlay`
+///: botón a la izquierda de «Más acciones» y `FaceOverlay`
 /// en solo lectura sobre cada celda del mosaico.
 /// </summary>
 public class PreviewFacesMarkupTests

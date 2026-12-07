@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 147: en el encuadre para imprimir el marco se gira arrastrando junto a sus esquinas. El
+/// En el encuadre para imprimir el marco se gira arrastrando junto a sus esquinas. El
 /// lienzo deja un borde alrededor de la foto para que las asas de giro se puedan agarrar aunque
 /// el marco llegue al borde de la foto, que es como se abre por defecto.
 /// </summary>

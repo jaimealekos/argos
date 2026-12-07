@@ -3,7 +3,7 @@ using System.Windows.Input;
 
 namespace Argos.App.People;
 
-/// <summary>Ventana modal «Fundir personas» (tarea-57-ficha-persona.md §4.3).</summary>
+/// <summary>Ventana modal «Fundir personas».</summary>
 public partial class MergePersonDialog : Window
 {
     private readonly PersonDetailViewModel _viewModel;

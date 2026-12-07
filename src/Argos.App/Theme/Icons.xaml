@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-    <!-- Glifos de Segoe Fluent. docs/DISENO.md §5. Clave Argos.Glyph.<Acción>. -->
+    <!-- Glifos de Segoe Fluent. Clave Argos.Glyph.<Acción>. -->
 
     <sys:String x:Key="Argos.Glyph.Search">&#xE721;</sys:String>
     <sys:String x:Key="Argos.Glyph.Settings">&#xE713;</sys:String>
@@ -20,7 +20,7 @@
     <sys:String x:Key="Argos.Glyph.Flag">&#xE7C1;</sys:String>
     <sys:String x:Key="Argos.Glyph.StarFilled">&#xE735;</sys:String>
     <sys:String x:Key="Argos.Glyph.StarEmpty">&#xE734;</sys:String>
-    <!-- Filtros guardados (tarea 39): marcadores, para no confundirlo con el antiguo menú del embudo. -->
+    <!-- Filtros guardados: marcadores, para no confundirlo con el antiguo menú del embudo. -->
     <sys:String x:Key="Argos.Glyph.SavedFilters">&#xE8A4;</sys:String>
     <sys:String x:Key="Argos.Glyph.ClearFilters">&#xE894;</sys:String>
     <sys:String x:Key="Argos.Glyph.Sort">&#xE8CB;</sys:String>
@@ -67,7 +67,7 @@
     <sys:String x:Key="Argos.Glyph.Warning">&#xE7BA;</sys:String>
     <sys:String x:Key="Argos.Glyph.Error">&#xE783;</sys:String>
     <sys:String x:Key="Argos.Glyph.Success">&#xE930;</sys:String>
-    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.5). -->
+    <!-- Mapa. -->
     <sys:String x:Key="Argos.Glyph.Map">&#xE800;</sys:String>
     <sys:String x:Key="Argos.Glyph.FitAll">&#xE9A6;</sys:String>
     <sys:String x:Key="Argos.Glyph.Remove">&#xE738;</sys:String>

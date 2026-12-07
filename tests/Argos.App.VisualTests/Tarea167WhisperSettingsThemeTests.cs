@@ -16,7 +16,7 @@ using Xunit;
 
 namespace Argos.App.VisualTests;
 
-/// <summary>Tarea 167: la sección «Transcripción de voz» descargando, en claro y en oscuro.</summary>
+/// <summary>La sección «Transcripción de voz» descargando, en claro y en oscuro.</summary>
 [Collection(VisualTestCollection.Name)]
 public class Tarea167WhisperSettingsThemeTests
 {

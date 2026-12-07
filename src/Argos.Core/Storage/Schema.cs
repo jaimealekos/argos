@@ -91,7 +91,7 @@ internal static class Schema
         """;
 
     /// <summary>
-    /// Migración 3 (tarea 101): encuadre del retrato de una persona en coordenadas relativas a la
+    /// Migración 3: encuadre del retrato de una persona en coordenadas relativas a la
     /// foto (0..1). Nulo significa el comportamiento anterior, recortando la cara.
     /// </summary>
     public const string MigratePortraitCropSql = """
@@ -102,7 +102,7 @@ internal static class Schema
         """;
 
     /// <summary>
-    /// Migración 4 (tarea 118): registro de impresión. Una fila por trabajo; solo se añade, nunca
+    /// Migración 4: registro de impresión. Una fila por trabajo; solo se añade, nunca
     /// se borra ni se reescribe.
     /// </summary>
     public const string MigratePrintLogSql = """
@@ -128,7 +128,7 @@ internal static class Schema
         """;
 
     /// <summary>
-    /// Migración 5 (tarea 129): datos de las notas de audio. La transcripción se guarda en
+    /// Migración 5: datos de las notas de audio. La transcripción se guarda en
     /// `transcript_segments` y su índice FTS5 de contenido externo. `transcript_fts` se mantiene
     /// con los disparadores de la documentación de FTS5.
     /// </summary>
@@ -158,7 +158,7 @@ internal static class Schema
         """;
 
     /// <summary>
-    /// Migración 6 (tarea 157): el lugar de la foto también se escribe en el fichero. Recrea el
+    /// Migración 6: el lugar de la foto también se escribe en el fichero. Recrea el
     /// disparador para que un cambio de `place_id` marque la foto como pendiente.
     /// </summary>
     public const string MigratePlaceMetadataSql = """

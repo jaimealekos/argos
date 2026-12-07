@@ -10,7 +10,7 @@ public readonly record struct MosaicArrangement(int Columns, int Rows)
 }
 
 /// <summary>
-/// Geometría del mosaico de la vista previa (docs/DISENO.md §8.2.5): se prueban todas las
+/// Geometría del mosaico de la vista previa: se prueban todas las
 /// combinaciones de columnas y se puntúa cada una por el tamaño al que quedaría una foto de
 /// proporción de referencia (3:2), no por la raíz cuadrada del número.
 /// </summary>

@@ -5,7 +5,7 @@ using Argos.Core.Model;
 namespace Argos.Core.Dates;
 
 /// <summary>
-/// Texto legible de una fecha según su precisión (docs/DISENO.md §3): «1 de enero de 1990»,
+/// Texto legible de una fecha según su precisión: «1 de enero de 1990»,
 /// «enero de 1990» o «1990». El mes va en minúscula y el día sin cero delante.
 /// </summary>
 public static class DateText

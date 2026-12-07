@@ -13,8 +13,7 @@ namespace Argos.App.Browser;
 
 /// <summary>
 /// ViewModel de la pantalla Principal (pestaña Carpetas): el árbol y el enlace de carpeta, sobre la
-/// máquina compartida de rejilla, filtros, datos y vista previa (<see cref="PhotoWorkspaceViewModel"/>,
-/// tarea 38 §9).
+/// máquina compartida de rejilla, filtros, datos y vista previa (<see cref="PhotoWorkspaceViewModel"/>).
 /// </summary>
 public partial class BrowserViewModel : ObservableObject, IDisposable, INavigationStateSource
 {
@@ -247,7 +246,7 @@ public partial class BrowserViewModel : ObservableObject, IDisposable, INavigati
         set => Workspace.IndexedCountHook = value;
     }
 
-    /// <summary>Se puede saltar a la carpeta de la selección (docs/DISENO.md §14.5, tarea 40).</summary>
+    /// <summary>Se puede saltar a la carpeta de la selección.</summary>
     public bool CanOpenSelectedFolder => Workspace.CanOpenSelectedFolder;
 
     /// <summary>La carpeta se pinta como texto, sin enlace, porque ya estamos dentro de ella (§14.5).</summary>

@@ -8,9 +8,9 @@ using Argos.Core.Model;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Lienzo de la vista previa grande (docs/DISENO.md §8.2.5): pinta el mosaico, avisa al
+/// Lienzo de la vista previa grande: pinta el mosaico, avisa al
 /// ViewModel del tamaño disponible para recolocar las celdas y dibuja caras manuales sobre la
-/// foto única (tarea 91).
+/// foto única.
 /// </summary>
 public partial class PreviewPane : UserControl
 {
@@ -96,7 +96,7 @@ public partial class PreviewPane : UserControl
         if (viewModel?.IsFaceLabelOpen == true)
         {
             // Este clic es el que cierra la caja: quita el foco del campo (que guarda o descarta)
-            // y no empieza otro rectángulo (tarea 96). Si el foco ya la cerró, la segunda llamada
+            // y no empieza otro rectángulo. Si el foco ya la cerró, la segunda llamada
             // es inocua: no hay caja abierta o el guardado en curso la deja en false.
             Focus();
             _ = viewModel.CommitOrCancelOnFocusLostAsync();
@@ -202,7 +202,7 @@ public partial class PreviewPane : UserControl
 
     /// <summary>
     /// La caja de nombre pierde el foco por un clic fuera: vacía se descarta y con texto se
-    /// guarda, sin aceptar la sugerencia pendiente (tarea 96).
+    /// guarda, sin aceptar la sugerencia pendiente.
     /// </summary>
     private async void OnFaceNameLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
     {

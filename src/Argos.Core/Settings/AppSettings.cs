@@ -19,11 +19,11 @@ public sealed record CollectionEntry(string Path, string Name, DateTime LastOpen
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool ReadOnly { get; init; }
 
-    /// <summary>Ventana y divisores recordados para esta colección (tarea 117).</summary>
+    /// <summary>Ventana y divisores recordados para esta colección.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public CollectionView? View { get; init; }
 
-    /// <summary>Ruta relativa de la última foto vista en esta colección (tarea 117).</summary>
+    /// <summary>Ruta relativa de la última foto vista en esta colección.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? LastPhotoRelPath { get; init; }
 }
@@ -65,10 +65,10 @@ public sealed record AppSettings
     public string? LastCollectionPath { get; init; }
     public ThemeChoice Theme { get; init; } = ThemeChoice.Dark;
     public bool OrganizeMode { get; init; } = true;               // muestra herramientas de organización
-    public bool AutoDetectFaces { get; init; } = true;            // busca caras al añadir fotos (tarea 111)
-    public bool RememberLayoutPerCollection { get; init; } = true; // ventana y divisores por colección (tarea 117)
-    public bool ReopenLastPhotoPerCollection { get; init; } = true; // última foto vista al reabrir (tarea 117)
-    public bool PlayAudioWhenOpeningPhoto { get; init; }          // reproducir la primera nota al abrir una foto (tarea 129)
+    public bool AutoDetectFaces { get; init; } = true;            // busca caras al añadir fotos
+    public bool RememberLayoutPerCollection { get; init; } = true; // ventana y divisores por colección
+    public bool ReopenLastPhotoPerCollection { get; init; } = true; // última foto vista al reabrir
+    public bool PlayAudioWhenOpeningPhoto { get; init; }          // reproducir la primera nota al abrir una foto
     public string? ExternalEditorPath { get; init; }              // null = abrir con la aplicación predeterminada de Windows
     public string? EnginePath { get; init; }                      // null = argos-engine.exe junto a Argos.exe
     public string? ModelsPath { get; init; }                      // null = carpeta models junto a Argos.exe
@@ -79,7 +79,7 @@ public sealed record AppSettings
     public double ThumbnailSize { get; init; } = 180;             // lado de celda en px lógicos, 96..400
     public int ErrorDialogWindowSeconds { get; init; } = 30;      // ventana de silencio de errores repetidos
     public int NavigationHistoryCapacity { get; init; } = 500;    // pasos guardados por el historial de navegación
-    public TranscriberSettings Transcriber { get; init; } = new(); // tarea 129
+    public TranscriberSettings Transcriber { get; init; } = new();
     public WindowPlacement? Window { get; init; }
 }
 

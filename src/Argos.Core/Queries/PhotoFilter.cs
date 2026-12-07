@@ -14,7 +14,7 @@ public sealed record PhotoFilter
     public string? FolderRelPath { get; init; }
 
     /// <summary>
-    /// Varias carpetas seleccionadas a la vez (selección múltiple del árbol, tarea 31). Si no está
+    /// Varias carpetas seleccionadas a la vez (selección múltiple del árbol). Si no está
     /// vacía manda sobre <see cref="FolderRelPath"/>; una foto de cualquiera de ellas cumple el
     /// filtro, sin duplicados aunque una carpeta contenga a otra.
     /// </summary>
@@ -24,7 +24,7 @@ public sealed record PhotoFilter
     public bool IncludeSubfolders { get; init; } = true;
 
     /// <summary>
-    /// Carpetas de primer nivel de los carretes con la película o la cámara buscada (tarea 26). Se
+    /// Carpetas de primer nivel de los carretes con la película o la cámara buscada. Se
     /// combinan con OR entre ellas y con AND con el resto del filtro; sus subcarpetas van siempre.
     /// </summary>
     public IReadOnlyList<string> RollFolders { get; init; } = [];

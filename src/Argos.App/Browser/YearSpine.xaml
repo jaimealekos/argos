@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Focusable="False" VerticalAlignment="Bottom" Margin="0,0,0,8"
              Width="{Binding SpineWidth}" Height="{Binding SpineHeight}">
-    <!-- Lomo de año (docs/DISENO.md §15.3): cuero, cantos, nervios y un tejuelo con las cifras apiladas.
+    <!-- Lomo de año: cuero, cantos, nervios y un tejuelo con las cifras apiladas.
          Ocupa el hueco de imagen de la celda. No se enfoca ni responde al clic; al pasar el puntero el
          libro sube 3 px (solo Opacity y transformaciones con valores literales). -->
     <Grid x:Name="Root" Background="Transparent"
@@ -161,7 +161,7 @@
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
-                                    <!-- «s.» y «f.» apiladas en cursiva (docs/DISENO.md §15.3.3). -->
+                                    <!-- «s.» y «f.» apiladas en cursiva. -->
                                     <DataTrigger Binding="{Binding IsUndated}" Value="True">
                                         <Setter Property="FontStyle" Value="Italic" />
                                     </DataTrigger>

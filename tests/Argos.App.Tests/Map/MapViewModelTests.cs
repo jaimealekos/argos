@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Map;
 
-/// <summary>ViewModel del mapa (tarea 68): índice, zona visible, grupo elegido, filtros y vacíos.</summary>
+/// <summary>ViewModel del mapa: índice, zona visible, grupo elegido, filtros y vacíos.</summary>
 public class MapViewModelTests
 {
     [Fact]

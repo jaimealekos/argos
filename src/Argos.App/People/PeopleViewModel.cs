@@ -14,7 +14,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Argos.App.People;
 
-/// <summary>Orden de la rejilla de Personas (docs/DISENO.md §8.4).</summary>
+/// <summary>Orden de la rejilla de Personas.</summary>
 public enum PeopleOrder
 {
     /// <summary>Más fotos primero (por defecto).</summary>
@@ -122,7 +122,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
     /// <summary>Hay que mostrar el estado vacío (no hay personas o la búsqueda no casa).</summary>
     public bool ShowEmpty => IsEmpty || HasNoMatches;
 
-    /// <summary>Título del estado vacío (docs/DISENO.md §8.4).</summary>
+    /// <summary>Título del estado vacío.</summary>
     public string EmptyTitle => HasNoMatches ? "Nadie se llama así" : "Todavía no hay personas";
 
     /// <summary>Texto del estado vacío.</summary>
@@ -513,7 +513,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
     private sealed record Snapshot(List<PersonCard> Cards, int UnnamedFaces);
 }
 
-/// <summary>Primera ficha de la rejilla de Personas: «Caras sin nombre» (docs/DISENO.md §8.4).</summary>
+/// <summary>Primera ficha de la rejilla de Personas: «Caras sin nombre».</summary>
 public sealed record UnnamedFacesTile(string Name, string CountText)
 {
     /// <summary>Nombre accesible de la ficha.</summary>

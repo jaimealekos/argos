@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Shell;
 
-/// <summary>Tarea 117: divisores recordados por colección con el ajuste encendido o apagado.</summary>
+/// <summary>Divisores recordados por colección con el ajuste encendido o apagado.</summary>
 public class CollectionViewStateTests
 {
     [Fact]

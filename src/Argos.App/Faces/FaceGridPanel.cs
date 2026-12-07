@@ -9,7 +9,7 @@ namespace Argos.App.Faces;
 /// <summary>
 /// Panel virtualizante de la rejilla de caras: solo materializa las filas visibles más una de
 /// margen y recicla los contenedores al desplazarse. Cada tarjeta ocupa <see cref="CellSize"/>
-/// de ancho y 28 px más de alto para la barra de confianza (docs/DISENO.md §8.6).
+/// de ancho y 28 px más de alto para la barra de confianza.
 /// </summary>
 public class FaceGridPanel : VirtualizingPanel, IScrollInfo
 {

@@ -1,6 +1,6 @@
 <UserControl x:Class="Argos.App.Common.Stars"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Estrellas de etiquetado (docs/DISENO.md §7.10); la lógica vive en Stars.xaml.cs. -->
+    <!-- Estrellas de etiquetado; la lógica vive en Stars.xaml.cs. -->
     <StackPanel x:Name="Root" Orientation="Horizontal" />
 </UserControl>

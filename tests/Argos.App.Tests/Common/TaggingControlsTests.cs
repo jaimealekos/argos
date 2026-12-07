@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Common;
 
-/// <summary>Lógica de los controles de etiquetado (docs/DISENO.md §7.10).</summary>
+/// <summary>Lógica de los controles de etiquetado.</summary>
 public class TaggingControlsTests
 {
     [Theory]

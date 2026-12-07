@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Cerrar la caja de nombre de una cara manual al perder el foco (tarea 96): vacía se descarta
+/// Cerrar la caja de nombre de una cara manual al perder el foco: vacía se descarta
 /// como Esc, con texto se guarda tal cual sin aceptar la sugerencia, y el cambio de foto o de
 /// pantalla se comporta igual que el clic fuera.
 /// </summary>

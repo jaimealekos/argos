@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Argos.App.Shell;
 
-/// <summary>Pasos de la apertura de una colección, en orden (tarea 145).</summary>
+/// <summary>Pasos de la apertura de una colección, en orden.</summary>
 public enum OpeningStep
 {
     /// <summary>Cerrar la colección que estaba abierta.</summary>
@@ -44,7 +44,7 @@ public sealed partial class OpeningStepItem : ObservableObject
 }
 
 /// <summary>
-/// Estado de la pantalla de carga que tapa la ventana mientras se abre una colección (tarea 145).
+/// Estado de la pantalla de carga que tapa la ventana mientras se abre una colección.
 /// El porcentaje reparte la barra según lo que tardó cada paso la última vez que se abrió esa
 /// colección en este ordenador (<see cref="OpeningTimes"/>), o según <see cref="DefaultDurations"/>
 /// la primera vez. Dentro de un paso avanza con el tiempo transcurrido frente al esperado y nunca

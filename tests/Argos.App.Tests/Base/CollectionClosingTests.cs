@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Base;
 
-/// <summary>Cierre de colección sin esperar a los escritores (docs/tareas.md, tarea 13).</summary>
+/// <summary>Cierre de colección sin esperar a los escritores.</summary>
 public class CollectionClosingTests
 {
     [Fact]

@@ -11,7 +11,7 @@ namespace Argos.App.Browser;
 /// Panel virtualizante propio de la rejilla de miniaturas: solo materializa las filas visibles
 /// más una de margen y recicla los contenedores al desplazarse. Flujo justificado a la izquierda
 /// con celdas de lado <see cref="CellSize"/> y lomos de año de ancho propio
-/// (<see cref="GridItem.FlowWidth"/>); la separación la fija el tamaño, según docs/DISENO.md
+/// (<see cref="GridItem.FlowWidth"/>); la separación la fija el tamaño,
 /// §8.2.3 y §14.3.2. Un lomo nunca se queda solo al final de una fila: si él y la foto que le
 /// sigue no caben juntos, los dos bajan a la fila siguiente.
 /// </summary>
@@ -70,7 +70,7 @@ public class VirtualPhotoGrid : VirtualizingPanel, IScrollInfo
         set => SetValue(CellSizeProperty, value);
     }
 
-    /// <summary>Separación entre celdas según el tamaño (docs/DISENO.md §8.2.3).</summary>
+    /// <summary>Separación entre celdas según el tamaño.</summary>
     private double Gap => CellSize <= SmallCell ? SmallGap : CellSize <= MediumCell ? MediumGap : LargeGap;
 
     private double RowHeight => CellSize + Gap;
@@ -358,7 +358,7 @@ public class VirtualPhotoGrid : VirtualizingPanel, IScrollInfo
 
     /// <summary>
     /// Elemento de la fila vecina (arriba o abajo) cuyo centro queda más cerca en horizontal; los
-    /// lomos no se eligen (docs/DISENO.md §14.3.2). Si la fila no tiene fotos, devuelve el actual.
+    /// lomos no se eligen. Si la fila no tiene fotos, devuelve el actual.
     /// </summary>
     internal int RowNeighbor(int itemIndex, int direction)
     {

@@ -11,7 +11,7 @@ using Argos.Core.Queries;
 namespace Argos.App.AudioNotes;
 
 /// <summary>
-/// Pantalla Notas de audio (docs/modulos/notas-pantalla.md): lista agrupable a la izquierda y la
+/// Pantalla Notas de audio: lista agrupable a la izquierda y la
 /// foto de la nota con el reproductor compartido a la derecha.
 /// </summary>
 public partial class AudioNotesView : UserControl, IScreenActivation, IDisposable
@@ -68,7 +68,7 @@ public partial class AudioNotesView : UserControl, IScreenActivation, IDisposabl
             return;
 
         // La fila no toma el foco por sí sola: sin esto Supr, las flechas e Intro irían al buscador,
-        // a un filtro o al reproductor, donde estuviera el foco antes (tarea 161).
+        // a un filtro o al reproductor, donde estuviera el foco antes.
         Focus();
         if (e.ClickCount >= 2)
         {
@@ -102,7 +102,7 @@ public partial class AudioNotesView : UserControl, IScreenActivation, IDisposabl
             return;
 
         Focus();
-        // El clic derecho sobre una fila ya seleccionada conserva la selección múltiple (tarea 162).
+        // El clic derecho sobre una fila ya seleccionada conserva la selección múltiple.
         _viewModel.SelectForContextMenu(row);
         int count = _viewModel.RowsForAction().Count;
         var menu = new ContextMenu { PlacementTarget = target };
@@ -252,7 +252,7 @@ public partial class AudioNotesView : UserControl, IScreenActivation, IDisposabl
             return;
 
         // Supr dentro del reproductor borra las notas seleccionadas en él, no las de la lista
-        // de la pantalla (tarea 152).
+        // de la pantalla.
         if (e.Key == Key.Delete && AudioStripControl.IsNotesListFocused)
             return;
 

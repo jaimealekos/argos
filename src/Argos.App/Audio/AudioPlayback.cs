@@ -261,7 +261,7 @@ public sealed partial class AudioPlayback : ObservableObject, IDisposable
         _positionTimer?.Stop();
         Trace.TraceWarning($"No se pudo reproducir «{Current?.AbsolutePath}»: {error.Message} (0x{error.HResult:X8})");
         // En una unidad de red, Media Foundation puede dar «no se encuentra» con el fichero presente
-        // (visto en la unidad de red E:, 2026-12-03): se reintenta una vez antes de avisar.
+        //: se reintenta una vez antes de avisar.
         if (Current is { } existing && !_retriedCurrent && File.Exists(existing.AbsolutePath))
         {
             _retriedCurrent = true;
@@ -272,8 +272,8 @@ public sealed partial class AudioPlayback : ObservableObject, IDisposable
             return;
         }
 
-        // Una nota sin fichero no es un fallo que merezca un diálogo: un aviso dentro de la ventana
-        // (tareas 122 y 130). El diálogo queda para un formato que no se puede leer.
+        // Una nota sin fichero no es un fallo que merezca un diálogo: un aviso dentro de la ventana.
+        // El diálogo queda para un formato que no se puede leer.
         if (Current is { } note && !File.Exists(note.AbsolutePath))
         {
             _services.Dialogs.Toast("Esta nota no tiene audio: el fichero falta o se ha movido.");

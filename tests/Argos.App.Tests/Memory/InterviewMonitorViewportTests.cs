@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Memory;
 
-/// <summary>Tarea 163, módulo 3: ventana de tiempo del monitor de la entrevista.</summary>
+/// <summary>Ventana de tiempo del monitor de la entrevista.</summary>
 public class InterviewMonitorViewportTests
 {
     [Theory]

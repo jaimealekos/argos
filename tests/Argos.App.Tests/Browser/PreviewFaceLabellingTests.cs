@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Cara manual en la vista previa de Carpetas (tarea 91): rectángulo dibujado con el ratón,
+/// Cara manual en la vista previa de Carpetas: rectángulo dibujado con el ratón,
 /// autocompletado de nombres existentes, Esc, Intro con y sin sugerencia y guardado confirmado.
 /// </summary>
 public class PreviewFaceLabellingTests

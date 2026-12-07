@@ -29,7 +29,7 @@ public sealed class ModelManifest
     /// <summary>
     /// Lado de entrada del detector al buscar los puntos de una cara ya conocida, dentro de su
     /// recorte (ver <c>DetectRegion</c>). Por defecto 640: el recorte es pequeño y a 1280 la cara
-    /// queda tan grande que los puntos salen peor (tarea 42).
+    /// queda tan grande que los puntos salen peor.
     /// </summary>
     public int RegionInputSize { get; init; } = 640;
 

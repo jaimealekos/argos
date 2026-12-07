@@ -7,7 +7,7 @@ using Argos.App.Browser;
 namespace Argos.App.Timeline;
 
 /// <summary>
-/// Columna izquierda de la Línea temporal (docs/diseno-grafico/tarea-38-linea-temporal.md §3–§7):
+/// Columna izquierda de la Línea temporal:
 /// la gráfica de años en vertical. La hospeda el espacio de trabajo común.
 /// </summary>
 public partial class TimelineLeftPane : UserControl
@@ -59,7 +59,7 @@ public partial class TimelineLeftPane : UserControl
         e.Handled = true;
     }
 
-    /// <summary>Teclado de la lista (docs/diseno-grafico/tarea-38-linea-temporal.md §7).</summary>
+    /// <summary>Teclado de la lista.</summary>
     private void OnRowsKeyDown(object sender, KeyEventArgs e)
     {
         switch (e.Key)

@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Negatives;
 
-/// <summary>Tarea 116: alta y cambio de la marca de negativos, también con solo lectura forzada.</summary>
+/// <summary>Alta y cambio de la marca de negativos, también con solo lectura forzada.</summary>
 public class NegativesCollectionTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);

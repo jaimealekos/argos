@@ -7,9 +7,9 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 14: los menús abiertos desde botones de icono heredaban la familia `Argos.Font.Icons` del
+/// Los menús abiertos desde botones de icono heredaban la familia `Argos.Font.Icons` del
 /// botón (su `PlacementTarget`) y el texto salía en cuadrados. Los estilos implícitos de
-/// docs/DISENO.md §7.11 fijan la familia de texto en el propio estilo, que gana a la herencia. Estas
+/// fijan la familia de texto en el propio estilo, que gana a la herencia. Estas
 /// pruebas reproducen la herencia real con un botón `Argos.Button.Icon`, un submenú y un `ToolTip`.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

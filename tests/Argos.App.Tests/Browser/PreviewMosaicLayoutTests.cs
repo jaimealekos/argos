@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Browser;
 
-/// <summary>Reparto del mosaico de la vista previa (docs/DISENO.md §8.2.5).</summary>
+/// <summary>Reparto del mosaico de la vista previa.</summary>
 public class PreviewMosaicLayoutTests
 {
     [Fact]

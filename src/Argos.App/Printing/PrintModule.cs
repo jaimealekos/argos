@@ -13,7 +13,7 @@ using Argos.Core.Printing;
 
 namespace Argos.App.Printing;
 
-/// <summary>Punto de enganche de la tarea 118: Preparar e imprimir y el registro de impresión.</summary>
+/// <summary>Punto de enganche de Preparar e imprimir y el registro de impresión.</summary>
 public static class PrintModule
 {
     /// <summary>

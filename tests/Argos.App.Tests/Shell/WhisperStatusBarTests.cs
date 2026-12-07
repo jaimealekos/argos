@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Shell;
 
-/// <summary>Tarea 167: la barra de estado durante la descarga y cuando falta el modelo.</summary>
+/// <summary>La barra de estado durante la descarga y cuando falta el modelo.</summary>
 public class WhisperStatusBarTests
 {
     [Fact]

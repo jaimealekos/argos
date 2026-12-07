@@ -9,7 +9,7 @@ namespace Argos.App.Settings;
 
 /// <summary>
 /// Sección «Transcripción de voz» de los Ajustes y estado compartido de la descarga del modelo
-/// Whisper (tarea 167). Los avisos del almacén llegan de otro hilo y se reenvían al despachador.
+/// Whisper. Los avisos del almacén llegan de otro hilo y se reenvían al despachador.
 /// </summary>
 public sealed partial class WhisperModelViewModel : ObservableObject, IDisposable
 {

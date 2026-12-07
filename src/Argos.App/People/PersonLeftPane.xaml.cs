@@ -9,7 +9,7 @@ using Argos.App.Timeline;
 namespace Argos.App.People;
 
 /// <summary>
-/// Columna izquierda de la ficha de persona (docs/diseno-grafico/tarea-57-ficha-persona.md §3):
+/// Columna izquierda de la ficha de persona:
 /// identidad, acciones, nota, «aparece con» y años. La hospeda el espacio de trabajo común.
 /// </summary>
 public partial class PersonLeftPane : UserControl
@@ -38,7 +38,7 @@ public partial class PersonLeftPane : UserControl
         e.Handled = true;
     }
 
-    /// <summary>Teclado de la lista de años (tarea-57-ficha-persona.md §3.3).</summary>
+    /// <summary>Teclado de la lista de años.</summary>
     private void OnYearsKeyDown(object sender, KeyEventArgs e)
     {
         switch (e.Key)

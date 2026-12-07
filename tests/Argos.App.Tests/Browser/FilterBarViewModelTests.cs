@@ -24,7 +24,7 @@ public class FilterBarViewModelTests
         Assert.Equal(3, bar.Filter.MinRating);
         Assert.Equal(1980, bar.Filter.YearFrom);
         Assert.Equal(1989, bar.Filter.YearTo);
-        // Las estrellas ya no generan chip (tarea 39 §2.2): quedan persona y años.
+        // Las estrellas ya no generan chip: quedan persona y años.
         Assert.Equal(2, bar.Chips.Count);
 
         bar.RemoveChip("rating");

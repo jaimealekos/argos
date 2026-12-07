@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Focusable="False" VerticalAlignment="Bottom" Margin="0,0,0,8"
              Width="{Binding SpineWidth}" Height="{Binding SpineHeight}">
-    <!-- Lomo de mes (docs/DISENO.md §15.7): misma familia que el lomo de año, más fino y sin el
+    <!-- Lomo de mes: misma familia que el lomo de año, más fino y sin el
          hover de estante. No se enfoca ni responde al clic. -->
     <Grid Background="Transparent"
           AutomationProperties.Name="{Binding MonthAutomationName}"

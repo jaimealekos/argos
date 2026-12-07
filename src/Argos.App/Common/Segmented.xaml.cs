@@ -7,7 +7,7 @@ using Argos.Core.Model;
 namespace Argos.App.Common;
 
 /// <summary>
-/// Control Escoger (docs/DISENO.md §7.10): alto 48, ancho del contenedor, tres segmentos (icono encima, texto debajo; tarea 156) «✕ Rechazar», «⚑ Pendiente» y
+/// Control Escoger: alto 48, ancho del contenedor, tres segmentos (icono encima, texto debajo) «✕ Rechazar», «⚑ Pendiente» y
 /// «✓ Aceptar». El segmento activo se marca con fondo de selección y su glifo en el color de
 /// <see cref="Pick"/>; pulsar el activo deja la foto sin escoger.
 /// </summary>
@@ -58,7 +58,7 @@ public partial class Segmented : UserControl
             };
 
             // Icono encima y texto pequeño debajo: en la columna de datos, estrecha, los tres
-            // segmentos con texto al lado no cabían (tarea 156).
+            // segmentos con texto al lado no cabían.
             var content = new StackPanel { Orientation = Orientation.Vertical, Margin = new Thickness(2, 0, 2, 0) };
             content.Children.Add(glyphText);
             content.Children.Add(labelText);

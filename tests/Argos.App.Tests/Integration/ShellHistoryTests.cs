@@ -11,7 +11,7 @@ using Xunit;
 namespace Argos.App.Tests.Integration;
 
 /// <summary>
-/// Historial en el <see cref="ShellViewModel"/> (tarea 27): cambiar de pantalla y volver restaura,
+/// Historial en el <see cref="ShellViewModel"/>: cambiar de pantalla y volver restaura,
 /// ir Atrás no apila ni corta la rama de Adelante, y cada pantalla captura y restaura su estado.
 /// </summary>
 public class ShellHistoryTests

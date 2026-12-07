@@ -7,7 +7,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 25: el lenguaje de resalte de la aplicación es rectangular (docs/DISENO.md §14.1). Estas
+/// El lenguaje de resalte de la aplicación es rectangular. Estas
 /// pruebas recorren los XAML de Argos.App y comprueban que no queda ninguna píldora (radio 999 o el
 /// token `Argos.Radius.Pill`) ni anillo de foco circular; que cada `<Ellipse>` que queda es un objeto
 /// redondo de verdad de §14.1.7 y está admitido por su `x:Name`; y que todo `CornerRadius` es un
@@ -17,7 +17,7 @@ public class HighlightLanguageMarkupTests
 {
     private static readonly XNamespace Xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
 
-    /// <summary>Radios de la escala de docs/DISENO.md §4.4, en valor y en token.</summary>
+    /// <summary>Radios de la escala, en valor y en token.</summary>
     private static readonly HashSet<string> AllowedLiteralRadii = new() { "0", "1.5", "2", "4", "8", "12" };
 
     private static readonly HashSet<string> AllowedRadiusTokens = new()
@@ -25,7 +25,7 @@ public class HighlightLanguageMarkupTests
         "Argos.Radius.Indicator", "Argos.Radius.Nested", "Argos.Radius.Small",
         "Argos.Radius.Control", "Argos.Radius.Overlay", "Argos.Radius.Card",
         "Argos.Years.BarRadius",
-        "Argos.Radius.FaceCursorOuter", "Argos.Radius.FaceCursorInner", // anillo del cursor de Caras, por fuera del recorte de 8 (tarea-64 §3.9)
+        "Argos.Radius.FaceCursorOuter", "Argos.Radius.FaceCursorInner", // anillo del cursor de Caras, por fuera del recorte de 8
     };
 
     /// <summary>Estilos cuyos radios son derivados documentados (§4.7 foco = radio + 3; §14.1.5 segmentado = 3).</summary>
@@ -36,9 +36,9 @@ public class HighlightLanguageMarkupTests
     {
         "PhotoWorkspace.xaml#ColorDot",       // punto de color de etiqueta
         "PreviewPane.xaml#BusyRing",          // anillo de progreso
-        "PersonLeftPane.xaml#CompanionPortraitBack", "PersonLeftPane.xaml#CompanionPortrait", // retrato redondo de 32 de «Aparece con» (tarea-57)
-        "MergePersonDialog.xaml#MergePortraitBack", // retrato redondo de 32 del diálogo de fundir (tarea-57)
-        // Puntos de color de la fila de filtros (tarea 39 §4.3: siguen siendo círculos de etiqueta).
+        "PersonLeftPane.xaml#CompanionPortraitBack", "PersonLeftPane.xaml#CompanionPortrait", // retrato redondo de 32 de «Aparece con»
+        "MergePersonDialog.xaml#MergePortraitBack", // retrato redondo de 32 del diálogo de fundir
+        // Puntos de color de la fila de filtros.
         "FilterBar.xaml#ColorDotRed", "FilterBar.xaml#ColorDotOrange", "FilterBar.xaml#ColorDotYellow",
         "FilterBar.xaml#ColorDotGreen", "FilterBar.xaml#ColorDotBlue", "FilterBar.xaml#ColorDotMagenta",
         "FilterBar.xaml#ColorDotGray", "FilterBar.xaml#ColorDotBlack", "FilterBar.xaml#ColorDotWhite",

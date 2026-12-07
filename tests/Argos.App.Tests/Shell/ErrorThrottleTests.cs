@@ -4,7 +4,7 @@ using Xunit;
 namespace Argos.App.Tests.Shell;
 
 /// <summary>
-/// Limitador de avisos de error (tarea 15): un error repetido dentro de la ventana no vuelve a
+/// Limitador de avisos de error: un error repetido dentro de la ventana no vuelve a
 /// abrir diálogo, y mientras hay uno abierto no se abre otro. El reloj se inyecta.
 /// </summary>
 public class ErrorThrottleTests

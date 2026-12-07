@@ -62,7 +62,7 @@
                     <DataTemplate>
                         <Border Style="{StaticResource Argos.Card}" Width="240" Margin="0,0,12,12" Padding="12">
                             <StackPanel>
-                                <!-- Miniatura de la foto (docs/modulos/app-memoria.md: miniatura, ruta…). -->
+                                <!-- Miniatura de la foto. -->
                                 <Border Height="150" Margin="0,0,0,8" CornerRadius="{StaticResource Argos.Radius.Small}" ClipToBounds="True"
                                         Background="{DynamicResource Argos.Brush.Sunken}">
                                     <common:AsyncImage PhotoId="{Binding PhotoId}" Stretch="Uniform"

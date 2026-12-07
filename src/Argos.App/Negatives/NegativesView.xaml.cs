@@ -28,13 +28,14 @@ using Microsoft.Web.WebView2.Core;
 namespace Argos.App.Negatives;
 
 /// <summary>
-/// Pestaña Negativos (tarea 116): carga una copia literal de Almendros en un WebView2 y le inyecta
+/// Pestaña Negativos: carga una copia literal de Almendros en un WebView2 y le inyecta
 /// el puente que reenvía sus órdenes al anfitrión. Antes de cargar sincroniza los carretes con las
 /// subcarpetas de la colección.
 /// </summary>
 public partial class NegativesView : UserControl, IScreenActivation, IDisposable
 {
-    private const string DefaultImportPath = @"D:\NEGATIVOS\almendros.json";
+    private static readonly string DefaultImportPath =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "almendros.json");
 
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
 
@@ -141,7 +142,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
 
     /// <summary>
     /// Consume la ficha de carrete que pidió la barra de búsqueda u otro módulo. La página acaba de
-    /// empezar a cargar: se encola y la manda NavigationCompleted (tarea 136).
+    /// empezar a cargar: se encola y la manda NavigationCompleted.
     /// </summary>
     private void OpenPendingRoll()
     {
@@ -168,7 +169,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         try
         {
             // Se recarga la página justo después: mandarlo ya lo borraba la recarga. Queda en cola y
-            // lo envía NavigationCompleted (tarea 136).
+            // lo envía NavigationCompleted.
             if (_services.Navigation.TakePendingNegativesRoll() is { } rollId)
                 _host.QueueRoll(rollId);
 
@@ -822,7 +823,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
 
         // Los argumentos del evento solo se pueden tocar en el hilo de interfaz: la dirección se lee
         // aquí. Leerla dentro de Task.Run lanzaba, el catch respondía 404 y ninguna miniatura
-        // cargaba (tarea 134).
+        // cargaba.
         string uri = e.Request.Uri;
         CoreWebView2Deferral deferral = e.GetDeferral();
         try

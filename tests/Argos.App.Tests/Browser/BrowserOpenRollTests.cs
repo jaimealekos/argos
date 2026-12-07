@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Browser;
 
-/// <summary>Doble clic en una carpeta: solo lleva a Negativos si la colección es de negativos (tarea 128).</summary>
+/// <summary>Doble clic en una carpeta: solo lleva a Negativos si la colección es de negativos.</summary>
 public class BrowserOpenRollTests
 {
     [Fact]

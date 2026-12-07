@@ -114,7 +114,7 @@ public partial class PhotoGridViewModel
 
     /// <summary>
     /// Mueve el foco <paramref name="delta"/> fotos, seleccionando si <paramref name="extend"/>; los
-    /// lomos de año se saltan (docs/DISENO.md §14.3.2), de modo que ← → pasan de la última foto de
+    /// lomos de año se saltan, de modo que ← → pasan de la última foto de
     /// un año a la primera del siguiente sin detenerse en el lomo.
     /// </summary>
     public void MoveCurrent(int delta, bool extend)

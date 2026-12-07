@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Common;
 
-/// <summary>Tarea 148: lo trazado con Trace llega al registro con su tipo.</summary>
+/// <summary>Lo trazado con Trace llega al registro con su tipo.</summary>
 public sealed class TraceLogListenerTests
 {
     [Fact]

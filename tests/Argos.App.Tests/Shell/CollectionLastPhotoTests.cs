@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Shell;
 
-/// <summary>Tarea 117: última foto vista por colección, guardada y reabierta sin escribir en la base.</summary>
+/// <summary>Última foto vista por colección, guardada y reabierta sin escribir en la base.</summary>
 public class CollectionLastPhotoTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);

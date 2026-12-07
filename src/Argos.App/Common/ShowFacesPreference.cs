@@ -4,7 +4,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Preferencia compartida entre el visor y la vista previa para mostrar u ocultar los rectángulos
-/// de cara (tarea 30): una sola clave del catálogo y un aviso para que ambos vayan a la par.
+/// de cara: una sola clave del catálogo y un aviso para que ambos vayan a la par.
 /// </summary>
 public sealed class ShowFacesPreference
 {

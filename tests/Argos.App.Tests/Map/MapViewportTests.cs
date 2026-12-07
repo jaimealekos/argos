@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Map;
 
-/// <summary>Geometría del mapa (tarea 68): conversión, zoom anclado y encuadre, sin red ni pintura.</summary>
+/// <summary>Geometría del mapa: conversión, zoom anclado y encuadre, sin red ni pintura.</summary>
 public class MapViewportTests
 {
     [Fact]

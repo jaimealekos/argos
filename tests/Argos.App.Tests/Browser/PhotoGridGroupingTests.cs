@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Browser;
 
-/// <summary>Cabeceras de grupo por carpeta en la rejilla (docs/modulos/app-navegador.md, línea 106).</summary>
+/// <summary>Cabeceras de grupo por carpeta en la rejilla.</summary>
 public class PhotoGridGroupingTests
 {
     [Fact]
@@ -39,7 +39,7 @@ public class PhotoGridGroupingTests
         grid.Sort = PhotoSort.DateDesc;
         await grid.ApplyAsync(new PhotoFilter { IncludeSubfolders = true });
 
-        // El marbete va en la primera foto de cada carpeta también en «Fecha» (tarea 34, §14.3.2).
+        // El marbete va en la primera foto de cada carpeta también en «Fecha».
         Assert.True(grid.Cells[0].IsFolderStart);
         Assert.Equal(3, grid.Cells.Count(cell => cell.IsFolderStart));
         services.CloseCollection();

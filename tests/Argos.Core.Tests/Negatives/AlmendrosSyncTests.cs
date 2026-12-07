@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Negatives;
 
-/// <summary>Tarea 116: las subcarpetas se convierten en carretes sin tocar los que no tienen carpeta.</summary>
+/// <summary>Las subcarpetas se convierten en carretes sin tocar los que no tienen carpeta.</summary>
 public class AlmendrosSyncTests
 {
     [Fact]

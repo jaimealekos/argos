@@ -16,7 +16,7 @@ using Xunit;
 namespace Argos.App.Tests.Map;
 
 /// <summary>
-/// Tarea 75: cambio de nivel sin mezclar teselas, prioridad de peticiones, precarga de vecinos,
+/// Cambio de nivel sin mezclar teselas, prioridad de peticiones, precarga de vecinos,
 /// cancelación por niveles y presupuesto de memoria por bytes.
 /// </summary>
 public class MapTilePerformanceTests
@@ -296,7 +296,7 @@ public class MapTilePerformanceTests
             MapControl control = CreateControl();
             using var store = new TestStore(new ImmediateTileHandler());
             control.Tiles = store.Store;
-            // Tres teselas al tamaño que usa el control: con pantalla al 150 % son de 512 px (tarea 149).
+            // Tres teselas al tamaño que usa el control: con pantalla al 150 % son de 512 px.
             control.TileMemoryBudgetForTest = 3 * control.EstimatedPreloadTileBytesForTest;
             var requested = new List<(int Zoom, int X, int Y)>();
             control.TileRequestedForTest = (zoom, x, y) => requested.Add((zoom, x, y));

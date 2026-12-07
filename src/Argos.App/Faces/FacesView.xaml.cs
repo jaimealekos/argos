@@ -18,7 +18,7 @@ namespace Argos.App.Faces;
 /// <summary>
 /// Pestaña Caras: lista de grupos a la izquierda, mesa de caras del grupo elegido en el centro y el
 /// panel de análisis emergente. La barra de acciones se compacta midiendo lo que ocupa cada paso y
-/// el teclado mueve un cursor visible (docs/diseno-grafico/tarea-64-caras.md §3.9 y §4).
+/// el teclado mueve un cursor visible.
 /// </summary>
 public partial class FacesView : UserControl, IScreenActivation
 {
@@ -268,7 +268,7 @@ public partial class FacesView : UserControl, IScreenActivation
     }
 
     /// <summary>
-    /// Compacta la barra por pasos medidos (tarea 64 §4): teclas, tamaño plegado, desborde de una en
+    /// Compacta la barra por pasos medidos: teclas, tamaño plegado, desborde de una en
     /// una, secundarias en icono, principal corto y, al final, todo lo que no es el principal a «Más».
     /// </summary>
     private void ApplyBarCompaction()
@@ -624,7 +624,7 @@ public partial class FacesView : UserControl, IScreenActivation
 
     /// <summary>
     /// Clic derecho en una fila de sugerencias o de grupos sin nombre: menú con las acciones
-    /// sobre el grupo entero (tarea 90). Caras sueltas no tiene menú: no es un grupo.
+    /// sobre el grupo entero. Caras sueltas no tiene menú: no es un grupo.
     /// </summary>
     private void OnGroupListRightClick(object sender, MouseButtonEventArgs e)
     {

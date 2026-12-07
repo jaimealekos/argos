@@ -14,7 +14,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: datos y operaciones de Core sobre las notas de audio.</summary>
+/// <summary>Datos y operaciones de Core sobre las notas de audio.</summary>
 public class AudioNotesTests
 {
     [Fact]

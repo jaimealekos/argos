@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Audio;
 
-/// <summary>Tarea 129: búsqueda FTS5 en lo que dicen las notas.</summary>
+/// <summary>Búsqueda FTS5 en lo que dicen las notas.</summary>
 public class TranscriptSearchTests
 {
     [Fact]

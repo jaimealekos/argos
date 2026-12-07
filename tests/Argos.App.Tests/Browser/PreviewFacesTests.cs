@@ -10,7 +10,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Rectángulos de cara en la vista previa de Carpetas (tarea 30): preferencia compartida con el
+/// Rectángulos de cara en la vista previa de Carpetas: preferencia compartida con el
 /// visor, carga en segundo plano de las caras de las fotos mostradas y orientación de usuario.
 /// </summary>
 public class PreviewFacesTests

@@ -2,13 +2,13 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Argos.App.Common">
-    <!-- Caja de búsqueda unificada (docs/DISENO.md §8.2.4): un único contenedor redondeado con
+    <!-- Caja de búsqueda unificada: un único contenedor redondeado con
          lupa, campo y botón de borrar. El campo no pinta borde ni fondo propios (Argos.SearchField);
          los estados viven en el contenedor (Argos.SearchContainer) y los lee por Tag. -->
     <Grid>
         <Border x:Name="Root" Style="{StaticResource Argos.SearchContainer}"
                 Tag="{Binding ElementName=SearchInput}">
-            <!-- Hover «esquineras de álbum» (docs/DISENO.md §15.2): solo Opacity y transformaciones, con valores literales. -->
+            <!-- Hover «esquineras de álbum»: solo Opacity y transformaciones, con valores literales. -->
             <Border.Triggers>
                 <EventTrigger RoutedEvent="Mouse.MouseEnter">
                     <BeginStoryboard>
@@ -228,7 +228,7 @@
             </Grid>
         </Border>
 
-        <!-- Esquineras de álbum (docs/DISENO.md §15.2.3): solo se ven con el puntero encima. -->
+        <!-- Esquineras de álbum: solo se ven con el puntero encima. -->
         <Grid x:Name="Ornaments" IsHitTestVisible="False"
               Visibility="{Binding IsEnabled, ElementName=SearchInput, Converter={StaticResource Argos.BoolToVisibility}}">
             <Path x:Name="CornerTL" Width="12" Height="12" Data="M1,12 L1,1 L12,1" HorizontalAlignment="Left" VerticalAlignment="Top"
@@ -259,7 +259,7 @@
                 <ListBox x:Name="SuggestionsList" MaxHeight="480" Background="Transparent" BorderThickness="0"
                          ItemsSource="{Binding Suggestions}">
                     <ListBox.ItemContainerStyle>
-                        <!-- Fila de lista (docs/DISENO.md §7.5): hover y seleccionado animados. -->
+                        <!-- Fila de lista: hover y seleccionado animados. -->
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Template">
                                 <Setter.Value>
@@ -276,7 +276,7 @@
                                                     Opacity="0" IsHitTestVisible="False" />
                                             <Border x:Name="Bd" CornerRadius="4" Padding="4,2" Background="Transparent">
                                                 <Border.Triggers>
-                                                    <!-- Pulsado (docs/DISENO.md §7.5). -->
+                                                    <!-- Pulsado. -->
                                                     <EventTrigger RoutedEvent="Mouse.MouseDown">
                                                         <BeginStoryboard>
                                                             <Storyboard>

@@ -87,7 +87,7 @@ public sealed class ScreenToVisibilityConverter : IValueConverter
 }
 
 /// <summary>
-/// Marca una estrella de la fila de filtros (docs/diseno-grafico/tarea-39-filtros.md §4.3): la
+/// Marca una estrella de la fila de filtros: la
 /// estrella k sale llena si el valor de estrellas mínimas (o su previsualización) llega a k.
 /// </summary>
 public sealed class RatingAtLeastConverter : IValueConverter
@@ -143,8 +143,7 @@ public sealed class SubtractConverter : IValueConverter
 }
 
 /// <summary>
-/// Largo de la barra de un año en la columna de la línea temporal (docs/diseno-grafico/
-/// tarea-38-linea-temporal.md §5.2): densidad × ancho real de la pista, con un mínimo de
+/// Largo de la barra de un año en la columna de la línea temporal: densidad × ancho real de la pista, con un mínimo de
 /// <c>Argos.Years.BarMin</c> px. Los dos valores llegan por el `MultiBinding`: la densidad de la
 /// fila y el `ActualWidth` de la pista.
 /// </summary>
@@ -170,7 +169,7 @@ public sealed class DensityToLengthConverter : IMultiValueConverter
 }
 
 /// <summary>
-/// Convierte el nivel de una fila del árbol en su sangría izquierda (docs/DISENO.md §14.2.1):
+/// Convierte el nivel de una fila del árbol en su sangría izquierda:
 /// 8 + 16·nivel, con los tokens <c>Argos.Space.8</c> y <c>Argos.Tree.Indent</c> del tema.
 /// </summary>
 public sealed class LevelToIndentConverter : IValueConverter

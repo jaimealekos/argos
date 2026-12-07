@@ -4,7 +4,7 @@ using System.Windows.Controls;
 namespace Argos.App.Home;
 
 /// <summary>
-/// Mosaico de la tarjeta de colección (docs/DISENO.md §8.1): reparte las portadas disponibles en
+/// Mosaico de la tarjeta de colección: reparte las portadas disponibles en
 /// lugar de dejar huecos — 1 ocupa todo, 2 en mitades, 3 en una grande y dos pequeñas, 4 o más en
 /// una cuadrícula 2×2, con una separación de 2 px.
 /// </summary>

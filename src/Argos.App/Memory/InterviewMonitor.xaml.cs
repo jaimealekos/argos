@@ -11,7 +11,7 @@ using Argos.Core.Audio;
 namespace Argos.App.Memory;
 
 /// <summary>
-/// Monitor de la grabación en la vista previa (tarea 163, módulo 4): cabecera con tiempo y señal,
+/// Monitor de la grabación en la vista previa: cabecera con tiempo y señal,
 /// dibujo de la sesión, miniaturas de los cortes y gestos de zoom y desplazamiento.
 /// </summary>
 public partial class InterviewMonitor : UserControl

@@ -16,7 +16,7 @@ using Xunit;
 namespace Argos.App.Tests.Map;
 
 /// <summary>
-/// Control del mapa (tarea 68): los grupos se recalculan al desplazarse al mismo zoom, como mucho
+/// Control del mapa: los grupos se recalculan al desplazarse al mismo zoom, como mucho
 /// cada 100 ms durante el gesto y en cuanto el mapa se queda quieto.
 /// </summary>
 public class MapControlTests
@@ -222,7 +222,7 @@ public class MapControlTests
     [Fact]
     public void ZoomingInRequestsTheTilesOfTheNewZoomAlthoughTheParentIsLoaded()
     {
-        // Tarea 70: con la tesela de zoom 2 en memoria, al acercar se pintaba ampliada y la del
+        // Con la tesela de zoom 2 en memoria, al acercar se pintaba ampliada y la del
         // zoom nuevo no se pedía nunca: el mapa se quedaba sin detalle.
         string cache = Path.Combine(Path.GetTempPath(), "argos-maptest-" + Guid.NewGuid().ToString("N"));
         var handler = new RecordingTileHandler();

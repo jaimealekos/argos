@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.People;
 
-/// <summary>Puntuación de calidad de retrato del selector «Cambiar retrato» (docs/DISENO.md §8.4).</summary>
+/// <summary>Puntuación de calidad de retrato del selector «Cambiar retrato».</summary>
 public class PortraitScoreTests
 {
     [Theory]

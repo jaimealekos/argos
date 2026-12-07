@@ -13,7 +13,7 @@ using Xunit;
 namespace Argos.App.Tests.People;
 
 /// <summary>
-/// Selector «Cambiar retrato» de la ficha de persona (docs/DISENO.md §8.4): todas las caras
+/// Selector «Cambiar retrato» de la ficha de persona: todas las caras
 /// confirmadas con rectángulo válido, orden por calidad o fecha, variedad por carpeta en la
 /// primera página, sugeridas sin confirmar cuando hay pocas confirmadas y paginado de 48.
 /// </summary>

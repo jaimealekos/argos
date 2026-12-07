@@ -185,7 +185,7 @@ public sealed class MapViewport
 }
 
 /// <summary>
-/// Control propio del mapa (tarea 68): teselas raster con la del nivel superior escalada mientras
+/// Control propio del mapa: teselas raster con la del nivel superior escalada mientras
 /// llega la buena, mundo vectorial de fondo, marcadores agrupados por zoom y gestos de ratón y
 /// teclado. Pinta con <see cref="DrawingContext"/>, sin crear un elemento por marcador.
 /// </summary>

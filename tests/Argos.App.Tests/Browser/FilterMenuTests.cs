@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Filtros a un clic (docs/diseno-grafico/tarea-39-filtros.md §2, §4): estrellas, escoger, colores,
+/// Filtros a un clic: estrellas, escoger, colores,
 /// caras sin nombre y nota ya no generan chip; su estado vive en la fila de filtros.
 /// </summary>
 public class FilterMenuTests

@@ -6,7 +6,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Revisión estática de los deslizadores de la aplicación (docs/tareas.md, tarea 78): un clic en
+/// Revisión estática de los deslizadores de la aplicación: un clic en
 /// cualquier punto de la barra lleva el rectángulo a ese punto, sin tener que arrastrarlo.
 /// </summary>
 public class SliderMarkupTests

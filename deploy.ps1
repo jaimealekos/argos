@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Target = 'C:\jaime\apps\argos',
+    [string]$Target = (Join-Path $env:LOCALAPPDATA 'Programs\Argos'),
     # Espera máxima, en segundos, a que se cierren las instancias abiertas.
     [int]$CloseTimeoutSeconds = 5
 )

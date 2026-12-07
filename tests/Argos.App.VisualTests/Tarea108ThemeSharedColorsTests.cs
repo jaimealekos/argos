@@ -9,7 +9,7 @@ using Xunit;
 namespace Argos.App.VisualTests;
 
 /// <summary>
-/// Tarea 108: al aplicar un tema, ThemeManager quitaba también Colors.Shared.xaml y la ventana
+/// Al aplicar un tema, ThemeManager quitaba también Colors.Shared.xaml y la ventana
 /// de foto de portada fallaba con «Recurso Argos.Brush.Viewer.Veil.Dark no encontrado».
 /// </summary>
 [Collection(VisualTestCollection.Name)]

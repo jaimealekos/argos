@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Argos.Core.Tests.Dates;
 
-/// <summary>Fecha efectiva de una foto: EXIF y, si falta, la del nombre de la carpeta (tarea 28).</summary>
+/// <summary>Fecha efectiva de una foto: EXIF y, si falta, la del nombre de la carpeta.</summary>
 public class EffectiveDateTests
 {
     private static readonly CultureInfo Spanish = new("es-ES");

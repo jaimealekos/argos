@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.People;
 
 /// <summary>
-/// Cara candidata a retrato en el selector «Cambiar retrato» (docs/DISENO.md §8.4): su recorte,
+/// Cara candidata a retrato en el selector «Cambiar retrato»: su recorte,
 /// si es el retrato actual, su año y si todavía está sin confirmar. El recorte se carga en segundo
 /// plano, así que la miniatura primero se pinta con el hueco vacío del mismo tamaño.
 /// </summary>

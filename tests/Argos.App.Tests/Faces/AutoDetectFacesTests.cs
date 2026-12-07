@@ -11,7 +11,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Faces;
 
-/// <summary>Tarea 111: al aparecer fotos nuevas se buscan las caras de esas fotos, si el ajuste está activo.</summary>
+/// <summary>Al aparecer fotos nuevas se buscan las caras de esas fotos, si el ajuste está activo.</summary>
 public class AutoDetectFacesTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);

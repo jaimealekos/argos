@@ -86,7 +86,7 @@ public partial class ShellViewModel : ObservableObject
         : "Argos";
 
     /// <summary>
-    /// La colección abierta es de negativos (tarea 116): entonces se enseña la pestaña Negativos.
+    /// La colección abierta es de negativos: entonces se enseña la pestaña Negativos.
     /// La marca viaja en <c>_argos\collection.json</c>.
     /// </summary>
     public bool IsNegativesCollection => _isNegativesCollection;
@@ -487,7 +487,7 @@ public partial class ShellViewModel : ObservableObject
         NavigateCommand.NotifyCanExecuteChanged();
 
         // Quitar la marca con la pestaña abierta no puede dejar una pantalla que ya no existe.
-        // Sin sesión (cerrando la colección, tarea 135) no se va a Carpetas: SessionChanged lleva a Inicio.
+        // Sin sesión (cerrando la colección) no se va a Carpetas: SessionChanged lleva a Inicio.
         if (!IsNegativesCollection && Current == Screen.Negatives && _services.Session is not null)
             Current = Screen.Browser;
     }

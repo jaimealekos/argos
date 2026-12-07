@@ -9,7 +9,7 @@
                 <ResourceDictionary Source="../Timeline/YearRows.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Fila de «Aparece con» (docs/diseno-grafico/tarea-57-ficha-persona.md §3.4). -->
+            <!-- Fila de «Aparece con». -->
             <Style x:Key="Argos.People.CoPersonRow" TargetType="Button">
                 <Setter Property="Height" Value="{StaticResource Argos.Height.PersonRow}" />
                 <Setter Property="Background" Value="Transparent" />

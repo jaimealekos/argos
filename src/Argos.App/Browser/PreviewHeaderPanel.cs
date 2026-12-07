@@ -4,7 +4,7 @@ using System.Windows.Controls;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Reparte la cabecera de la vista previa (docs/DISENO.md §14.5, tarea 40): coloca el título, la
+/// Reparte la cabecera de la vista previa: coloca el título, la
 /// fecha y el enlace a la carpeta seguidos y alineados a la izquierda. La fecha nunca se recorta;
 /// con poco ancho se recorta primero el nombre de la carpeta y, si aún no cabe, el título. El
 /// espacio sobrante queda a la derecha, antes de los botones.

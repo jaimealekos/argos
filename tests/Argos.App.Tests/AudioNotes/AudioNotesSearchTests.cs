@@ -13,7 +13,7 @@ using Xunit;
 
 namespace Argos.App.Tests.AudioNotes;
 
-/// <summary>Tarea 129 E: «Dicho en notas» en la caja de búsqueda y salto al segmento.</summary>
+/// <summary>«Dicho en notas» en la caja de búsqueda y salto al segmento.</summary>
 public class AudioNotesSearchTests
 {
     [Fact]

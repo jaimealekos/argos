@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-    <!-- Tema claro. Claves Argos.Color.<Rol> y Argos.Brush.<Rol> según docs/DISENO.md
+    <!-- Tema claro. Claves Argos.Color.<Rol> y Argos.Brush.<Rol>
          §2.1, §2.2 y §4.5 (columna claro). -->
 
     <Color x:Key="Argos.Color.Window">#F5F1EA</Color>
@@ -142,7 +142,7 @@
                       Color="#000000" Opacity="0.16" />
     <DropShadowEffect x:Key="Argos.Shadow.Dialog" BlurRadius="48" ShadowDepth="16" Direction="270"
                       Color="#000000" Opacity="0.22" />
-    <!-- Mapa (docs/diseno-grafico/tarea-68-mapa.md §15.1). -->
+    <!-- Mapa. -->
     <SolidColorBrush x:Key="Argos.Brush.Map.Veil" Color="#0F9C5E12" />
     <sys:Double x:Key="Argos.Map.ShadowOpacity">0.30</sys:Double>
     <sys:Double x:Key="Argos.Map.ShadowOpacityHover">0.45</sys:Double>

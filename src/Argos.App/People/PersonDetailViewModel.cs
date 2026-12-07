@@ -20,7 +20,7 @@ using CoreTimeline = Argos.Core.Queries.Timeline;
 
 namespace Argos.App.People;
 
-/// <summary>Persona que aparece junto a otra, con su retrato (docs/DISENO.md §8.4).</summary>
+/// <summary>Persona que aparece junto a otra, con su retrato.</summary>
 public sealed partial class CoPersonCard : ObservableObject
 {
     /// <summary>Crea la fila de «aparece con».</summary>
@@ -60,7 +60,7 @@ public sealed partial class CoPersonCard : ObservableObject
     private static readonly CultureInfo SpanishCulture = new("es-ES");
 }
 
-/// <summary>Validación del formulario «Editar persona» (tarea-57-ficha-persona.md §4.2).</summary>
+/// <summary>Validación del formulario «Editar persona».</summary>
 public sealed record PersonEditValidation(string? NameError, string? BirthError, string? DeathError)
 {
     /// <summary>No hay ningún error.</summary>
@@ -72,14 +72,13 @@ public sealed record PersonEditValidation(string? NameError, string? BirthError,
 
 /// <summary>
 /// Ficha de una persona montada sobre <see cref="PhotoWorkspaceViewModel"/>: identidad, nota, años,
-/// «aparece con» y sus fotos con la rejilla y la vista previa comunes
-/// (docs/diseno-grafico/tarea-57-ficha-persona.md).
+/// «aparece con» y sus fotos con la rejilla y la vista previa comunes.
 /// </summary>
 public partial class PersonDetailViewModel : ObservableObject, IDisposable
 {
     private static readonly CultureInfo Spanish = new("es-ES");
 
-    /// <summary>Anchos de la columna de la ficha (tarea-57-ficha-persona.md §9).</summary>
+    /// <summary>Anchos de la columna de la ficha.</summary>
     public const double MinPaneWidth = 264;
     public const double MaxPaneWidth = 480;
     public const double DefaultPaneWidth = 320;
@@ -309,7 +308,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>Hay fotos sin fecha pero ninguna fechada (§6).</summary>
     public bool ShowNoDatesMessage => Years.Count == 0 && _personUndated > 0;
 
-    /// <summary>Título del estado vacío de las fotos (docs/DISENO.md §13).</summary>
+    /// <summary>Título del estado vacío de las fotos.</summary>
     public string PhotosEmptyTitle => HasAnyPhotos ? "Ninguna foto cumple estos filtros" : "Todavía no hay fotos de esta persona";
 
     /// <summary>Texto del estado vacío de las fotos.</summary>
@@ -321,7 +320,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     public string HeaderTitle => Person.Name;
 
     /// <summary>
-    /// Recuento de la cabecera de la rejilla (tarea-57-ficha-persona.md §5): «1.234 fotos»,
+    /// Recuento de la cabecera de la rejilla: «1.234 fotos»,
     /// «46 fotos en 1968», «412 fotos en los años 60», «57 fotos sin fecha», con «12 de …» si hay chips.
     /// </summary>
     public string HeaderSubtitle
@@ -348,7 +347,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
         }
     }
 
-    /// <summary>La vista abre el visor con la selección de la rejilla (tarea 58).</summary>
+    /// <summary>La vista abre el visor con la selección de la rejilla.</summary>
     public event EventHandler? ViewerRequested;
 
     /// <summary>La ficha se cierra: la persona ya no existe.</summary>

@@ -5,7 +5,7 @@ using System.Windows.Controls;
 namespace Argos.App.Common;
 
 /// <summary>
-/// Estrellas de valoración (docs/DISENO.md §7.10): cinco zonas de 40×40 con glifo 20. Pasar el
+/// Estrellas de valoración: cinco zonas de 40×40 con glifo 20. Pasar el
 /// puntero por la n-ésima previsualiza n llenas en acento; pulsar la estrella del valor actual
 /// quita la valoración.
 /// </summary>

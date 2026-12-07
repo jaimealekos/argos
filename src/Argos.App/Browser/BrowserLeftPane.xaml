@@ -4,10 +4,10 @@
              xmlns:common="clr-namespace:Argos.App.Common"
              xmlns:browser="clr-namespace:Argos.App.Browser">
     <UserControl.Resources>
-        <!-- Sangría de las filas del árbol según su nivel (docs/DISENO.md §14.2.1). -->
+        <!-- Sangría de las filas del árbol según su nivel. -->
         <common:LevelToIndentConverter x:Key="Argos.LevelToIndent" />
 
-        <!-- Fila de carpeta (docs/DISENO.md §14.2.5): solo texto, contador a la derecha. -->
+        <!-- Fila de carpeta: solo texto, contador a la derecha. -->
         <HierarchicalDataTemplate x:Key="Argos.Browser.Folder" DataType="{x:Type browser:FolderNode}"
                                   ItemsSource="{Binding Children}">
             <Grid Height="{StaticResource Argos.Height.TreeRow}" Background="Transparent"
@@ -97,7 +97,7 @@
             </HierarchicalDataTemplate.Triggers>
         </HierarchicalDataTemplate>
 
-        <!-- Fila del árbol (docs/DISENO.md §14.2.1, §14.2.5). -->
+        <!-- Fila del árbol. -->
         <Style x:Key="Argos.Browser.TreeRow" TargetType="TreeViewItem">
             <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
             <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
@@ -207,7 +207,7 @@
                     ToolTip="Plegar todas las carpetas" AutomationProperties.Name="Plegar todas las carpetas" />
         </Grid>
 
-        <!-- La raíz «Toda la colección» es una fila más del mismo árbol (docs/DISENO.md §14.2.3). -->
+        <!-- La raíz «Toda la colección» es una fila más del mismo árbol. -->
         <browser:FolderTreeView x:Name="FolderTree" Grid.Row="1" ItemsSource="{Binding Tree.Nodes}"
                   ItemTemplate="{StaticResource Argos.Browser.Folder}"
                   ItemContainerStyle="{StaticResource Argos.Browser.TreeRow}"

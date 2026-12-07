@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Negatives;
 
-/// <summary>Tarea 116: la pestaña Negativos va después de Mapa y solo se ve en colecciones de negativos.</summary>
+/// <summary>La pestaña Negativos va después de Mapa y solo se ve en colecciones de negativos.</summary>
 public class NegativesTabTests
 {
     private static readonly XNamespace Presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";

@@ -6,7 +6,7 @@ using Xunit;
 namespace Argos.App.Tests.Browser;
 
 /// <summary>
-/// Selección múltiple del árbol de carpetas (tarea 31, docs/DISENO.md §14.2.4): clic, Ctrl+clic,
+/// Selección múltiple del árbol de carpetas: clic, Ctrl+clic,
 /// Mayús+clic, Ctrl+Mayús+clic, intervalo visible tras plegar/desplegar y el historial.
 /// </summary>
 public class FolderTreeSelectionTests

@@ -22,7 +22,7 @@ internal static class BackgroundTask
     /// <summary>
     /// Ejecuta <paramref name="work"/> fuera del hilo de interfaz. Sin despachador (pruebas) se
     /// ejecuta en el hilo que llama: así ninguna lectura queda viva en segundo plano mientras la
-    /// prueba usa el catálogo, cuya conexión no es segura entre hilos (tarea 44).
+    /// prueba usa el catálogo, cuya conexión no es segura entre hilos.
     /// </summary>
     public static Task<T> OffUiAsync<T>(Dispatcher? dispatcher, Func<T> work) =>
         dispatcher is null ? Task.FromResult(work()) : Task.Run(work);

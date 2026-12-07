@@ -3,7 +3,7 @@ using System;
 namespace Argos.Core.People;
 
 /// <summary>
-/// Puntuación de calidad de un retrato para elegir la cara de portada (docs/DISENO.md §8.4).
+/// Puntuación de calidad de un retrato para elegir la cara de portada.
 /// Función pura: cuanto mayor sea el valor, mejor retrato. Combina el tamaño de la cara en
 /// píxeles del original, la confianza del detector y una proporción razonable del rectángulo.
 /// Las caras demasiado pequeñas (lado menor por debajo del umbral) quedan siempre al final.

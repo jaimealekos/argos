@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Argos.App.Tests.People;
 
-/// <summary>Textos de la ficha de persona (docs/DISENO.md §8.4).</summary>
+/// <summary>Textos de la ficha de persona.</summary>
 public class PersonCardTests
 {
     [Theory]

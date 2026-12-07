@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Argos.App.Browser;
 
 /// <summary>
-/// Lomo de año de la rejilla (docs/DISENO.md §14.3 y §15.3): una columna estrecha del alto del hueco
+/// Lomo de año de la rejilla: una columna estrecha del alto del hueco
 /// de imagen de la celda con las cifras del año apiladas, de arriba abajo. Antes de la primera foto de cada
 /// año de la fecha efectiva y antes de la primera foto sin fecha («Sin fecha»).
 /// </summary>
@@ -18,7 +18,7 @@ public sealed partial class YearSpineCell : GridItem
     private const string UndatedStackedText = "s.\nf.";
 
     /// <summary>
-    /// Medidas del lomo por paso (docs/DISENO.md §15.3.2), en el mismo orden que
+    /// Medidas del lomo por paso, en el mismo orden que
     /// <see cref="GridSizes.Steps"/>.
     /// </summary>
     private static readonly SpineMetrics[] Table =
@@ -56,7 +56,7 @@ public sealed partial class YearSpineCell : GridItem
         ? string.Join('\n', YearText.ToCharArray())
         : UndatedStackedText;
 
-    /// <summary>«Sin fecha»; el lomo se pinta en cursiva (docs/DISENO.md §15.3.3).</summary>
+    /// <summary>«Sin fecha»; el lomo se pinta en cursiva.</summary>
     public bool IsUndated => Year is null;
 
     /// <summary>Descripción para el lector de pantalla: «Año 1989» / «Fotos sin fecha».</summary>
@@ -65,7 +65,7 @@ public sealed partial class YearSpineCell : GridItem
     /// <summary>«1989 · 412 fotos en esta vista» / «Sin fecha · 57 fotos en esta vista».</summary>
     public string SpineToolTip => $"{YearText} · {PhotoCount} {(PhotoCount == 1 ? "foto" : "fotos")} en esta vista";
 
-    /// <summary>Ancho del lomo; el panel lo usa para el flujo (docs/DISENO.md §14.3.3).</summary>
+    /// <summary>Ancho del lomo; el panel lo usa para el flujo.</summary>
     [ObservableProperty]
     private double spineWidth;
 
@@ -93,7 +93,7 @@ public sealed partial class YearSpineCell : GridItem
     [ObservableProperty]
     private bool hasTwoRibs;
 
-    /// <summary>Reajusta las medidas al tamaño de miniatura actual (zoom, tarea 3).</summary>
+    /// <summary>Reajusta las medidas al tamaño de miniatura actual (zoom).</summary>
     public void ApplyCellSize(double cellSize)
     {
         SpineMetrics metrics = Table[GridSizes.StepIndex(cellSize)];
@@ -109,6 +109,6 @@ public sealed partial class YearSpineCell : GridItem
     /// <inheritdoc />
     public override double FlowWidth(double cellSize) => SpineWidth;
 
-    /// <summary>Medidas de un paso del deslizador (docs/DISENO.md §15.3.2).</summary>
+    /// <summary>Medidas de un paso del deslizador.</summary>
     private readonly record struct SpineMetrics(double Width, double FontSize, double Padding, double Margin, int Ribs);
 }

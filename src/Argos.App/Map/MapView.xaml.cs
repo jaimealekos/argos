@@ -11,7 +11,7 @@ using Argos.Core.Settings;
 namespace Argos.App.Map;
 
 /// <summary>
-/// Pestaña Mapa (tarea 68): el mapa propio en la columna izquierda de <see cref="PhotoWorkspace"/>
+/// Pestaña Mapa: el mapa propio en la columna izquierda de <see cref="PhotoWorkspace"/>
 /// y la rejilla y la vista previa comunes a la derecha.
 /// </summary>
 public partial class MapView : UserControl, IScreenActivation, IDisposable
@@ -124,7 +124,7 @@ public partial class MapView : UserControl, IScreenActivation, IDisposable
 
     private void OnUnloaded(object sender, RoutedEventArgs e) => Dispose();
 
-    /// <summary>Suelta el mapa y su rejilla al cambiar de colección, sin esperar a <c>Unloaded</c> (tarea 157).</summary>
+    /// <summary>Suelta el mapa y su rejilla al cambiar de colección, sin esperar a <c>Unloaded</c>.</summary>
     public void Dispose()
     {
         _services.SettingsChanged -= OnSettingsChanged;

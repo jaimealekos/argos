@@ -42,7 +42,7 @@
                        Visibility="{Binding HasMultiple, Converter={StaticResource Argos.BoolToVisibility}}" />
         </Grid>
 
-        <!-- Grabación en curso de la foto que se ve (tarea 129 §6). -->
+        <!-- Grabación en curso de la foto que se ve. -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,2,0,0"
                     Visibility="{Binding IsRecordingNow, Converter={StaticResource Argos.BoolToVisibility}}">
             <Ellipse x:Name="RecordingNowDot" Width="8" Height="8" Fill="{DynamicResource Argos.Brush.Record}"
@@ -136,7 +136,7 @@
                 </Style>
             </Border.Style>
             <Grid>
-                <!-- Aviso y «Reintentar» en filas propias: antes compartían celda y se pisaban (tarea 131). -->
+                <!-- Aviso y «Reintentar» en filas propias: antes compartían celda y se pisaban. -->
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
@@ -186,7 +186,7 @@
         </Border>
 
         <!-- Lista de notas cuando hay más de una. Ocupa el alto que queda y se desplaza: si el
-             panel se encoge con el divisor, las que no caben siguen al alcance (tarea 137). -->
+             panel se encoge con el divisor, las que no caben siguen al alcance. -->
         <Border x:Name="NotesList" Grid.Row="5" Margin="0,4,0,0" Focusable="True"
                 FocusVisualStyle="{x:Null}" PreviewKeyDown="OnNotesListKeyDown"
                 Visibility="{Binding HasMultiple, Converter={StaticResource Argos.BoolToVisibility}}">
@@ -231,7 +231,7 @@
                                 <Setter TargetName="RowNumber" Property="Foreground" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
                                 <Setter TargetName="RowTitle" Property="FontWeight" Value="SemiBold" />
                             </DataTrigger>
-                            <!-- Nota sin fichero o vacía: atenuada; el texto «sin audio» lo da la fila (tarea 130). -->
+                            <!-- Nota sin fichero o vacía: atenuada; el texto «sin audio» lo da la fila. -->
                             <DataTrigger Binding="{Binding IsMissing}" Value="True">
                                 <Setter TargetName="NoteRow" Property="Opacity" Value="0.55" />
                                 <Setter TargetName="NoteRow" Property="ToolTip" Value="El fichero de esta nota falta o está vacío." />

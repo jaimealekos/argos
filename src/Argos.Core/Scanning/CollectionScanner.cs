@@ -21,7 +21,7 @@ public sealed class CollectionScanner
     /// <summary>Ajuste con la versión del lector de RAW con la que se leyeron los RAW de la colección.</summary>
     private const string RawReaderSettingKey = "scan.rawReaderVersion";
 
-    /// <summary>2: la fecha sale del DateTimeOriginal del propio RAW, no de su previa (tarea 45).</summary>
+    /// <summary>2: la fecha sale del DateTimeOriginal del propio RAW, no de su previa.</summary>
     private const string RawReaderVersion = "2";
 
     private readonly CollectionSession _session;

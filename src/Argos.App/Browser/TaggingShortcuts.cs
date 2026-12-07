@@ -3,7 +3,7 @@ using Argos.Core.Model;
 
 namespace Argos.App.Browser;
 
-/// <summary>Acción de etiquetado que dispara un atajo de teclado (docs/modulos/app-navegador.md).</summary>
+/// <summary>Acción de etiquetado que dispara un atajo de teclado.</summary>
 public readonly record struct TagShortcut(int? Rating, Pick? Pick, ColorLabel? Color);
 
 /// <summary>

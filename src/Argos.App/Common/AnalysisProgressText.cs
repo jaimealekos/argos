@@ -5,7 +5,7 @@ namespace Argos.App.Common;
 
 /// <summary>
 /// Textos compartidos del progreso de un análisis: el panel de análisis y la barra de estado
-/// muestran el mismo número y el mismo tiempo restante (tarea 63).
+/// muestran el mismo número y el mismo tiempo restante.
 /// </summary>
 internal static class AnalysisProgressText
 {

@@ -34,7 +34,7 @@ public class FolderTreeViewModelTests
         services.CloseCollection();
     }
 
-    /// <summary>Tarea 109: una carpeta ignorada sale del árbol y vuelve al dejar de ignorarla.</summary>
+    /// <summary>Una carpeta ignorada sale del árbol y vuelve al dejar de ignorarla.</summary>
     [Fact]
     public async Task Reload_HidesIgnoredFoldersAndShowsThemAgainWhenUnignored()
     {

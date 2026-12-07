@@ -4,7 +4,7 @@ using Argos.App.Shell;
 
 namespace Argos.App.People;
 
-/// <summary>Pestaña Personas: rejilla de retratos y ficha de persona (docs/DISENO.md §8.4).</summary>
+/// <summary>Pestaña Personas: rejilla de retratos y ficha de persona.</summary>
 public partial class PeopleView : UserControl, IDisposable
 {
     private readonly AppServices _services;
@@ -60,7 +60,7 @@ public partial class PeopleView : UserControl, IDisposable
 
     /// <summary>
     /// Suelta la lista y la ficha abierta (con su rejilla) al cambiar de colección; antes la ficha
-    /// seguía escuchando los cambios de la colección nueva (tarea 157).
+    /// seguía escuchando los cambios de la colección nueva.
     /// </summary>
     public void Dispose()
     {

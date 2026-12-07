@@ -478,7 +478,7 @@ public sealed class TileStore : IDisposable
     private static bool IsImage(byte[] bytes) => StartsWith(bytes, PngSignature) || StartsWith(bytes, JpegSignature);
 
     // World Street Map responde 200 image/jpeg con una tesela de aviso donde no tiene datos. Si su
-    // huella está configurada, se trata como fallo para que entre el respaldo Canvas (tarea 73).
+    // huella está configurada, se trata como fallo para que entre el respaldo Canvas.
     private bool IsWarningTile(byte[] bytes)
     {
         if (_warningHashes.Length == 0)

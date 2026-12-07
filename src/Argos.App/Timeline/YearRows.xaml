@@ -1,10 +1,9 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:timeline="clr-namespace:Argos.App.Timeline">
-    <!-- Filas de año compartidas por la Línea temporal y la ficha de persona
-         (docs/diseno-grafico/tarea-38-linea-temporal.md §5 y tarea-57-ficha-persona.md §3.3). -->
+    <!-- Filas de año compartidas por la Línea temporal y la ficha de persona. -->
 
-    <!-- Fila de año (docs/diseno-grafico/tarea-38-linea-temporal.md §5.2). -->
+    <!-- Fila de año. -->
     <DataTemplate x:Key="Argos.Timeline.YearRow" DataType="{x:Type timeline:TimelineRow}">
         <Grid x:Name="Row" Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
               AutomationProperties.Name="{Binding AccessibleName}">
@@ -128,8 +127,8 @@
         </Grid>
     </DataTemplate>
 
-    <!-- «Sin fecha»: en la Línea temporal va fija al pie; en la ficha, dentro del desplazamiento
-         (tarea-57-ficha-persona.md §3.3). El contendor decide dónde colocarla. -->
+    <!-- «Sin fecha»: en la Línea temporal va fija al pie; en la ficha, dentro del desplazamiento.
+El contendor decide dónde colocarla. -->
     <DataTemplate x:Key="Argos.Timeline.UndatedFooter" DataType="{x:Type timeline:TimelineRow}">
         <Grid Background="Transparent">
             <Grid.RowDefinitions>

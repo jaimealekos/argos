@@ -2,61 +2,60 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
-    <!-- Tema oscuro «cuarto oscuro» (por defecto). Mismas claves que Colors.Light.xaml con
-         valores. -->
+    <!-- Tema oscuro «cuarto oscuro» (por defecto). Mismas claves que Colors.Light.xaml. -->
 
-    <Color x:Key="Argos.Color.Window">#16130F</Color>
-    <Color x:Key="Argos.Color.Surface">#1C1814</Color>
-    <Color x:Key="Argos.Color.Card">#262019</Color>
-    <Color x:Key="Argos.Color.CardSecondary">#2E2820</Color>
-    <Color x:Key="Argos.Color.ControlHover">#352E25</Color>
-    <Color x:Key="Argos.Color.ControlPressed">#2A241D</Color>
-    <Color x:Key="Argos.Color.Sunken">#120F0C</Color>
-    <Color x:Key="Argos.Color.StrokeSubtle">#3A332A</Color>
-    <Color x:Key="Argos.Color.StrokeControl">#4A4238</Color>
-    <Color x:Key="Argos.Color.StrokeField">#8A8175</Color>
-    <Color x:Key="Argos.Color.TextPrimary">#F2EDE4</Color>
-    <Color x:Key="Argos.Color.TextSecondary">#C4BCAF</Color>
-    <Color x:Key="Argos.Color.TextTertiary">#9C9488</Color>
-    <Color x:Key="Argos.Color.TextCounter">#948C80</Color>
-    <Color x:Key="Argos.Color.TextDisabled">#6B6459</Color>
-    <Color x:Key="Argos.Color.FillDisabled">#26221C</Color>
-    <Color x:Key="Argos.Color.FillSubtleHover">#14FFFFFF</Color>
-    <Color x:Key="Argos.Color.FillSubtlePressed">#0AFFFFFF</Color>
-    <Color x:Key="Argos.Color.Accent">#E5A24A</Color>
-    <Color x:Key="Argos.Color.AccentHover">#EDB268</Color>
-    <Color x:Key="Argos.Color.AccentPressed">#D08F35</Color>
-    <Color x:Key="Argos.Color.OnAccent">#241A0C</Color>
-    <Color x:Key="Argos.Color.AccentText">#EDB268</Color>
-    <Color x:Key="Argos.Color.SelectionFill">#33291C</Color>
-    <Color x:Key="Argos.Color.SelectionFillHover">#3D3222</Color>
-    <Color x:Key="Argos.Color.FocusOuter">#FFFFFF</Color>
-    <Color x:Key="Argos.Color.FocusInner">#000000</Color>
-    <Color x:Key="Argos.Color.Danger">#F2847A</Color>
-    <Color x:Key="Argos.Color.DangerHover">#F5978E</Color>
-    <Color x:Key="Argos.Color.DangerPressed">#E57369</Color>
-    <Color x:Key="Argos.Color.OnDanger">#1F0B09</Color>
-    <Color x:Key="Argos.Color.DangerSubtle">#3A2220</Color>
-    <Color x:Key="Argos.Color.Success">#6CCB94</Color>
-    <Color x:Key="Argos.Color.SuccessSubtle">#1F3327</Color>
-    <Color x:Key="Argos.Color.Warning">#F2B84B</Color>
-    <Color x:Key="Argos.Color.WarningSubtle">#3A3020</Color>
-    <Color x:Key="Argos.Color.Star">#F5C344</Color>
-    <Color x:Key="Argos.Color.StarEmpty">#8A8175</Color>
-    <Color x:Key="Argos.Color.ChartBar">#B99A6A</Color>
-    <Color x:Key="Argos.Color.PickRejected">#F2847A</Color>
-    <Color x:Key="Argos.Color.PickPending">#F2B84B</Color>
-    <Color x:Key="Argos.Color.PickAccepted">#6CCB94</Color>
-    <Color x:Key="Argos.Color.Scrollbar">#8A8175</Color>
-    <Color x:Key="Argos.Color.Marquee">#26E5A24A</Color>
-    <Color x:Key="Argos.Color.Spine.Fill">#30271C</Color>
-    <Color x:Key="Argos.Color.Spine.Leather">#4A3220</Color>
-    <Color x:Key="Argos.Color.Spine.Highlight">#6A4C33</Color>
-    <Color x:Key="Argos.Color.Spine.Shadow">#120F0C</Color>
-    <Color x:Key="Argos.Color.Spine.Band">#B99A6A</Color>
-    <Color x:Key="Argos.Color.Spine.Rib">#6E5C40</Color>
-    <Color x:Key="Argos.Color.Spine.Label">#1A140E</Color>
-    <Color x:Key="Argos.Color.Spine.LabelText">#E3C38D</Color>
+    <Color x:Key="Argos.Color.Window">#0A0C12</Color>
+    <Color x:Key="Argos.Color.Surface">#0A0C12</Color>
+    <Color x:Key="Argos.Color.Card">#12151D</Color>
+    <Color x:Key="Argos.Color.CardSecondary">#181C26</Color>
+    <Color x:Key="Argos.Color.ControlHover">#222734</Color>
+    <Color x:Key="Argos.Color.ControlPressed">#222734</Color>
+    <Color x:Key="Argos.Color.Sunken">#181C26</Color>
+    <Color x:Key="Argos.Color.StrokeSubtle">#12FFFFFF</Color>
+    <Color x:Key="Argos.Color.StrokeControl">#29FFFFFF</Color>
+    <Color x:Key="Argos.Color.StrokeField">#7C7A72</Color>
+    <Color x:Key="Argos.Color.TextPrimary">#F2F0E9</Color>
+    <Color x:Key="Argos.Color.TextSecondary">#B9B7AD</Color>
+    <Color x:Key="Argos.Color.TextTertiary">#8A887F</Color>
+    <Color x:Key="Argos.Color.TextCounter">#B9B7AD</Color>
+    <Color x:Key="Argos.Color.TextDisabled">#727373</Color>
+    <Color x:Key="Argos.Color.FillDisabled">#181C26</Color>
+    <Color x:Key="Argos.Color.FillSubtleHover">#0EF2F0E9</Color>
+    <Color x:Key="Argos.Color.FillSubtlePressed">#17F2F0E9</Color>
+    <Color x:Key="Argos.Color.Accent">#E8C268</Color>
+    <Color x:Key="Argos.Color.AccentHover">#ECCD83</Color>
+    <Color x:Key="Argos.Color.AccentPressed">#F0D89E</Color>
+    <Color x:Key="Argos.Color.OnAccent">#0A0C12</Color>
+    <Color x:Key="Argos.Color.AccentText">#E8C268</Color>
+    <Color x:Key="Argos.Color.SelectionFill">#17F2F0E9</Color>
+    <Color x:Key="Argos.Color.SelectionFillHover">#21F2F0E9</Color>
+    <Color x:Key="Argos.Color.FocusOuter">#E8C268</Color>
+    <Color x:Key="Argos.Color.FocusInner">#0A0C12</Color>
+    <Color x:Key="Argos.Color.Danger">#F0A0A0</Color>
+    <Color x:Key="Argos.Color.DangerHover">#F0A0A0</Color>
+    <Color x:Key="Argos.Color.DangerPressed">#F0A0A0</Color>
+    <Color x:Key="Argos.Color.OnDanger">#0A0C12</Color>
+    <Color x:Key="Argos.Color.DangerSubtle">#29E66767</Color>
+    <Color x:Key="Argos.Color.Success">#6FD6AD</Color>
+    <Color x:Key="Argos.Color.SuccessSubtle">#29199E70</Color>
+    <Color x:Key="Argos.Color.Warning">#F0B48A</Color>
+    <Color x:Key="Argos.Color.WarningSubtle">#29E0803A</Color>
+    <Color x:Key="Argos.Color.Star">#E8C268</Color>
+    <Color x:Key="Argos.Color.StarEmpty">#7C7A72</Color>
+    <Color x:Key="Argos.Color.ChartBar">#7C7A72</Color>
+    <Color x:Key="Argos.Color.PickRejected">#F0A0A0</Color>
+    <Color x:Key="Argos.Color.PickPending">#F0B48A</Color>
+    <Color x:Key="Argos.Color.PickAccepted">#6FD6AD</Color>
+    <Color x:Key="Argos.Color.Scrollbar">#7C7A72</Color>
+    <Color x:Key="Argos.Color.Marquee">#26E8C268</Color>
+    <Color x:Key="Argos.Color.Spine.Fill">#181C26</Color>
+    <Color x:Key="Argos.Color.Spine.Leather">#222734</Color>
+    <Color x:Key="Argos.Color.Spine.Highlight">#414550</Color>
+    <Color x:Key="Argos.Color.Spine.Shadow">#0A0C12</Color>
+    <Color x:Key="Argos.Color.Spine.Band">#E8C268</Color>
+    <Color x:Key="Argos.Color.Spine.Rib">#7C7A72</Color>
+    <Color x:Key="Argos.Color.Spine.Label">#12151D</Color>
+    <Color x:Key="Argos.Color.Spine.LabelText">#E8C268</Color>
 
     <Color x:Key="Argos.Color.Label.None">#00000000</Color>
     <Color x:Key="Argos.Color.Label.Red">#F0675F</Color>
@@ -138,12 +137,13 @@
                       Color="#000000" Opacity="0.40" />
     <DropShadowEffect x:Key="Argos.Shadow.CardHover" BlurRadius="16" ShadowDepth="4" Direction="270"
                       Color="#000000" Opacity="0.50" />
-    <DropShadowEffect x:Key="Argos.Shadow.Flyout" BlurRadius="24" ShadowDepth="8" Direction="270"
-                      Color="#000000" Opacity="0.55" />
-    <DropShadowEffect x:Key="Argos.Shadow.Dialog" BlurRadius="48" ShadowDepth="16" Direction="270"
-                      Color="#000000" Opacity="0.65" />
+    <DropShadowEffect x:Key="Argos.Shadow.Flyout" BlurRadius="16" ShadowDepth="4" Direction="270"
+                      Color="#000000" Opacity="0.45" />
+    <DropShadowEffect x:Key="Argos.Shadow.Dialog" BlurRadius="40" ShadowDepth="10" Direction="270"
+                      Color="#000000" Opacity="0.45" />
     <!-- Mapa. -->
-    <SolidColorBrush x:Key="Argos.Brush.Map.Veil" Color="#14E5A24A" />
+    <SolidColorBrush x:Key="Argos.Brush.Map.Veil" Color="#14E8C268" />
     <sys:Double x:Key="Argos.Map.ShadowOpacity">0.55</sys:Double>
     <sys:Double x:Key="Argos.Map.ShadowOpacityHover">0.80</sys:Double>
+    <SolidColorBrush x:Key="Argos.Brush.Veil" Color="#A30A0C12" />
 </ResourceDictionary>

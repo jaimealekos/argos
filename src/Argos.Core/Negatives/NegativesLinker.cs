@@ -26,7 +26,7 @@ public sealed record RollLink(
 /// <summary>Carpeta de primer nivel sin carrete.</summary>
 public sealed record UnlinkedFolder(string RelPath, int PhotoCount);
 
-/// <summary>Problemas para la hoja «Revisión de enlaces» (propuesta 11).</summary>
+/// <summary>Problemas para la hoja «Revisión de enlaces».</summary>
 public sealed record LinkIssue(string Kind, string Code, string? FolderRelPath, string Message);
 
 /// <summary>Carretes, carpetas sin carrete y problemas de enlace de una colección de negativos.</summary>
@@ -96,7 +96,7 @@ public static class NegativesLinker
     }
 
     /// <summary>
-    /// Enlace manual (propuesta 5): el carrete <paramref name="rollId"/> pasa a llamarse como la
+    /// Enlace manual: el carrete <paramref name="rollId"/> pasa a llamarse como la
     /// carpeta <paramref name="folderName"/>. Si había un carrete con ese código creado
     /// automáticamente y vacío, se borra (marca en la papelera). Si tenía datos, error. Devuelve el
     /// id del carrete borrado, o null.
@@ -130,7 +130,7 @@ public static class NegativesLinker
     }
 
     /// <summary>
-    /// Carpeta renombrada (propuesta 6): el carrete cuyo código es <paramref name="oldName"/> pasa a
+    /// Carpeta renombrada: el carrete cuyo código es <paramref name="oldName"/> pasa a
     /// <paramref name="newName"/>. Si ya existe un carrete <paramref name="newName"/> creado
     /// automáticamente y vacío, se borra como en <see cref="LinkToFolder"/>. Devuelve true si había
     /// carrete <paramref name="oldName"/>.

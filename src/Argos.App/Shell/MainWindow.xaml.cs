@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.ComponentModel;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -8,6 +9,7 @@ using System.Windows.Interop;
 using Argos.App.AudioNotes;
 using Argos.App.Browser;
 using Argos.App.Common;
+using Argos.App.Faces;
 using Argos.App.Home;
 using Argos.App.People;
 using Argos.App.Printing;
@@ -21,7 +23,18 @@ namespace Argos.App.Shell;
 public partial class MainWindow : Window
 {
     private static readonly int ShowWindowMessage = NativeMethods.RegisterWindowMessage("Argos.ShowWindow");
+    private static readonly Size DefaultWindowSize = new(1440, 900);
+    private static readonly Size DesignMinSize = new(760, 560);
+    private const double DipsPerInch = 96;
 
+    /// <summary>Marca de `Tabs.Tag` que deja las pestañas en iconos.</summary>
+    private const string CompactTabs = "Compact";
+
+    /// <summary>Ancho que conserva el buscador, con sus márgenes, antes de quitar nada de la barra.</summary>
+    private const double SearchMinWidth = 200;
+
+    private readonly BrandBox _brand = new();
+    private ContentControl? _brandHost;
     private readonly AppServices _services;
     private bool _closingCollection;
     private bool _fullScreen;
@@ -52,7 +65,6 @@ public partial class MainWindow : Window
 
         _homeViewModel = new HomeViewModel(services);
         _homeView = new HomeView { DataContext = _homeViewModel };
-        _homeView.SettingsRequested += (_, _) => OpenSettings();
         HomeRegion.Content = _homeView;
 
         shell.PropertyChanged += OnShellPropertyChanged;
@@ -69,7 +81,10 @@ public partial class MainWindow : Window
             Argos.App.Viewer.ViewerModule.Open(services, request.PhotoIds, request.StartIndex,
                 request.HighlightFaceId);
 
-        ApplyPlacement(services.Settings.Window);
+        ThemeManager.Changed += OnThemeChanged;
+        Closed += (_, _) => ThemeManager.Changed -= OnThemeChanged;
+
+        UpdateThemeButton();
         UpdateTitle();
         UpdateScreen();
         UpdateCurrentPhotoProvider();
@@ -105,10 +120,10 @@ public partial class MainWindow : Window
         if (PresentationSource.FromVisual(this) is HwndSource source)
         {
             source.AddHook(WndProc);
-            bool dark = _services.Settings.Theme == ThemeChoice.Dark
-                || (_services.Settings.Theme == ThemeChoice.System && ThemeManager.SystemPrefersDark());
-            NativeMethods.TryApplyBackdrop(source.Handle, dark);
+            NativeMethods.TryApplyBackdrop(source.Handle, IsDarkTheme());
         }
+
+        ApplyPlacement(_services.Settings.Window);
     }
 
     /// <inheritdoc />
@@ -161,6 +176,13 @@ public partial class MainWindow : Window
     {
         if (e.PropertyName == nameof(ShellViewModel.Current))
             UpdateScreen();
+
+        // Cambian lo que ocupan las pestañas; se mide cuando los enlaces ya lo han aplicado.
+        if (e.PropertyName is nameof(ShellViewModel.CollectionName) or nameof(ShellViewModel.OrganizeMode)
+            or nameof(ShellViewModel.HasAudioNotes) or nameof(ShellViewModel.IsNegativesCollection))
+        {
+            Dispatcher.BeginInvoke(FitTopBar, System.Windows.Threading.DispatcherPriority.Loaded);
+        }
     }
 
     /// <summary>
@@ -214,15 +236,109 @@ public partial class MainWindow : Window
             _ => null,
         };
 
-        TabBrowser.IsChecked = _shell.Current == Screen.Browser;
-        TabPeople.IsChecked = _shell.Current == Screen.People;
-        TabTimeline.IsChecked = _shell.Current == Screen.Timeline;
-        TabFaces.IsChecked = _shell.Current == Screen.Faces;
-        TabMap.IsChecked = _shell.Current == Screen.Map;
-        TabNegatives.IsChecked = _shell.Current == Screen.Negatives;
-        TabAudioNotes.IsChecked = _shell.Current == Screen.AudioNotes;
+        SearchBox.Visibility = home ? Visibility.Hidden : Visibility.Visible;
+        InterviewButton.Visibility = home ? Visibility.Collapsed : Visibility.Visible;
+
+        Tabs.Visibility = home ? Visibility.Collapsed : Visibility.Visible;
+        HomeBrandSlot.Visibility = home ? Visibility.Visible : Visibility.Collapsed;
+        PlaceBrand(home);
+        SelectTab(_shell.Current);
+        FitTopBar();
 
         UpdateCurrentPhotoProvider();
+    }
+
+    private void SelectTab(Screen current)
+    {
+        TabBrowser.IsChecked = current == Screen.Browser;
+        TabPeople.IsChecked = current == Screen.People;
+        TabTimeline.IsChecked = current == Screen.Timeline;
+        TabFaces.IsChecked = current == Screen.Faces;
+        TabMap.IsChecked = current == Screen.Map;
+        TabNegatives.IsChecked = current == Screen.Negatives;
+        TabAudioNotes.IsChecked = current == Screen.AudioNotes;
+    }
+
+    private void OnTopBarSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged)
+            FitTopBar();
+    }
+
+    /// <summary>
+    /// Ajusta la barra a su ancho: si no cabe, la impresión pasa a «Más acciones»; si aún no cabe,
+    /// las pestañas se quedan en iconos.
+    /// </summary>
+    private void FitTopBar()
+    {
+        if (Tabs.Visibility != Visibility.Visible)
+        {
+            SetTopBar(printing: false, labels: true);
+            return;
+        }
+
+        double available = TopBar.ActualWidth > 0 ? TopBar.ActualWidth : Width;
+        SetTopBar(printing: true, labels: true);
+        if (TopBarWidth() > available)
+            SetTopBar(printing: false, labels: true);
+        if (TopBarWidth() > available)
+            SetTopBar(printing: false, labels: false);
+    }
+
+    private void SetTopBar(bool printing, bool labels)
+    {
+        PrepareButton.Visibility = PrintLogButton.Visibility = printing ? Visibility.Visible : Visibility.Collapsed;
+        CollectionLabel.Visibility = labels ? Visibility.Visible : Visibility.Collapsed;
+        Tabs.Tag = labels ? null : CompactTabs;
+    }
+
+    private double TopBarWidth()
+    {
+        var unlimited = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        // Sin invalidar por dentro, WPF devolvería el ancho de antes de poner o quitar los nombres.
+        InvalidateMeasureTree(Tabs);
+        Tabs.Measure(unlimited);
+        Printing.Measure(unlimited);
+        Actions.Measure(unlimited);
+        return Tabs.DesiredSize.Width + Printing.DesiredSize.Width + SearchMinWidth + Actions.DesiredSize.Width;
+    }
+
+    private static void InvalidateMeasureTree(DependencyObject element)
+    {
+        (element as UIElement)?.InvalidateMeasure();
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(element); i++)
+            InvalidateMeasureTree(System.Windows.Media.VisualTreeHelper.GetChild(element, i));
+    }
+
+    /// <summary>
+    /// Coloca el letrero: en Inicio, en la barra; en las demás pantallas, arriba de su columna
+    /// izquierda. Las que no tienen columna (lista de Personas, Mapa y Negativos) no lo llevan.
+    /// </summary>
+    private void PlaceBrand(bool home)
+    {
+        ContentControl? host = home
+            ? HomeBrandSlot
+            : _screens.View(_shell.Current) switch
+            {
+                BrowserView browser => browser.WorkspaceControl.BrandHost,
+                TimelineView timeline => timeline.WorkspaceControl.BrandHost,
+                PeopleView people => people.DetailView?.WorkspaceControl.BrandHost,
+                FacesView faces => faces.BrandSlot,
+                AudioNotesView notes => notes.BrandSlot,
+                _ => null,
+            };
+        if (ReferenceEquals(host, _brandHost))
+            return;
+
+        if (_brandHost is not null)
+            _brandHost.Content = null;
+        if (host is not null)
+        {
+            _brand.ShowRule(!home);
+            host.Content = _brand;
+        }
+
+        _brandHost = host;
     }
 
     /// <summary>
@@ -277,7 +393,11 @@ public partial class MainWindow : Window
 
     private void OnGridSelectionChanged(object? sender, EventArgs e) => UpdatePrintButtons();
 
-    private void OnPeopleDetailChanged(object? sender, EventArgs e) => UpdateCurrentPhotoProvider();
+    private void OnPeopleDetailChanged(object? sender, EventArgs e)
+    {
+        UpdateCurrentPhotoProvider();
+        PlaceBrand(home: _shell.Current == Screen.Home || _services.Session is null);
+    }
 
     /// <summary>Preparar e imprimir necesita una foto actual; sin ella el botón queda apagado.</summary>
     private void UpdatePrintButtons()
@@ -482,20 +602,56 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnSettingsClick(object sender, RoutedEventArgs e)
+    private bool IsDarkTheme() => _services.Settings.Theme == ThemeChoice.Dark
+        || (_services.Settings.Theme == ThemeChoice.System && ThemeManager.SystemPrefersDark());
+
+    /// <summary>Cambia entre noche y día; queda guardado como en Ajustes.</summary>
+    private void OnThemeClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button button)
-            return;
+        ThemeChoice choice = IsDarkTheme() ? ThemeChoice.Light : ThemeChoice.Dark;
+        _services.UpdateSettings(s => s with { Theme = choice });
+        ThemeManager.Apply(Application.Current, choice);
+    }
 
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        UpdateThemeButton();
+        NativeMethods.TryApplyBackdrop(new WindowInteropHelper(this).Handle, IsDarkTheme());
+    }
+
+    private void UpdateThemeButton()
+    {
+        bool dark = IsDarkTheme();
+        string action = dark ? "Cambiar a modo día" : "Cambiar a modo noche";
+        ThemeButton.Content = FindResource(dark ? "Argos.Glyph.Light" : "Argos.Glyph.Dark");
+        ThemeButton.ToolTip = action;
+        // En alto contraste mandan los colores de Windows y el botón no cambiaría nada.
+        ThemeButton.IsEnabled = !SystemParameters.HighContrast;
+        System.Windows.Automation.AutomationProperties.SetName(ThemeButton, action);
+    }
+
+    private void OnMoreClick(object sender, RoutedEventArgs e)
+    {
         var menu = new ContextMenu();
-
-        var settings = new MenuItem { Header = "Ajustes…" };
-        settings.Click += (_, _) => OpenSettings();
-        menu.Items.Add(settings);
-
         if (_services.Session is not null)
         {
-            menu.Items.Add(new Separator());
+            if (_shell.OrganizeMode)
+            {
+                menu.Items.Add(new MenuItem { Header = "Deshacer", InputGestureText = "Ctrl+Z", Command = _shell.UndoCommand });
+                menu.Items.Add(new MenuItem { Header = "Rehacer", InputGestureText = "Ctrl+Y", Command = _shell.RedoCommand });
+                menu.Items.Add(new Separator());
+            }
+
+            if (PrepareButton.Visibility != Visibility.Visible)
+            {
+                var prepare = new MenuItem { Header = "Preparar e imprimir…", InputGestureText = "Ctrl+P", IsEnabled = PrepareButton.IsEnabled };
+                prepare.Click += OnPrepareClick;
+                menu.Items.Add(prepare);
+                var printLog = new MenuItem { Header = "Registro de impresión", InputGestureText = "Ctrl+Mayús+P" };
+                printLog.Click += OnPrintLogClick;
+                menu.Items.Add(printLog);
+                menu.Items.Add(new Separator());
+            }
 
             var export = new MenuItem { Header = "Exportar…" };
             export.Click += (_, _) => OpenExport();
@@ -504,9 +660,17 @@ public partial class MainWindow : Window
             var duplicates = new MenuItem { Header = "Buscar duplicados…" };
             duplicates.Click += (_, _) => Argos.App.Memory.MemoryModule.OpenDuplicates(_services);
             menu.Items.Add(duplicates);
+            menu.Items.Add(new Separator());
         }
 
-        ButtonMenu.Open(menu, button);
+        var shortcuts = new MenuItem { Header = "Atajos de teclado", InputGestureText = "?" };
+        shortcuts.Click += (_, _) => ShowShortcuts();
+        menu.Items.Add(shortcuts);
+        var about = new MenuItem { Header = "Acerca de Argos" };
+        about.Click += (_, _) => new AboutWindow(this).ShowDialog();
+        menu.Items.Add(about);
+
+        ButtonMenu.Open(menu, (Button)sender);
     }
 
     private void OpenExport()
@@ -615,7 +779,8 @@ public partial class MainWindow : Window
 
         if (_services.Session is not { } session)
         {
-            ApplyPlacement(_services.Settings.Window);
+            if (_services.Settings.Window is { } global)
+                ApplyPlacement(global);
             return;
         }
 
@@ -625,39 +790,66 @@ public partial class MainWindow : Window
             ApplyPlacement(placement);
     }
 
+    /// <summary>Aplica una colocación guardada, o la inicial si no hay ninguna o no es controlable.</summary>
     private void ApplyPlacement(WindowPlacement? placement)
     {
-        if (placement is null)
+        IntPtr handle = new WindowInteropHelper(this).Handle;
+        if (handle == IntPtr.Zero)
             return;
 
-        // Se aplica también en caliente al cambiar de colección: se vuelve a Normal antes de mover
-        // y redimensionar, y se maximiza solo si la colocación lo pide.
-        WindowState = WindowState.Normal;
-        Width = Math.Max(MinWidth, placement.Width);
-        Height = Math.Max(MinHeight, placement.Height);
-        Left = placement.Left;
-        Top = placement.Top;
-        if (placement.Maximized)
-            WindowState = WindowState.Maximized;
-
-        if (IsOutsideAllScreens(placement.Left, placement.Top, Width, Height))
+        if (placement is not null)
         {
-            // Una pantalla que ya no está conectada no debe dejar la ventana fuera de vista.
-            Rect work = SystemParameters.WorkArea;
-            Left = work.Left + Math.Max(0, (work.Width - Width) / 2);
-            Top = work.Top + Math.Max(0, (work.Height - Height) / 2);
+            // Sin mínimo mientras se coloca: el que vale depende del monitor de destino.
+            MinWidth = 0;
+            MinHeight = 0;
+            WindowState = WindowState.Normal;
+            Left = placement.Left;
+            Top = placement.Top;
+            Width = placement.Width;
+            Height = placement.Height;
         }
+
+        uint dpi = NativeMethods.GetDpiForWindow(handle);
+        FitToScreen(handle, keepIfControllable: placement is not null);
+
+        // Al pasar a un monitor con otra escala, Windows redimensiona la ventana: se vuelve a medir.
+        if (NativeMethods.GetDpiForWindow(handle) != dpi)
+            FitToScreen(handle, keepIfControllable: placement is not null);
+
+        // Se maximiza al final para que «Restaurar» también deje la ventana dentro.
+        if (placement is { Maximized: true })
+            WindowState = WindowState.Maximized;
     }
 
-    private static bool IsOutsideAllScreens(double left, double top, double width, double height)
+    /// <summary>Deja la ventana, en estado normal, dentro del área de trabajo.</summary>
+    private void FitToScreen(IntPtr handle, bool keepIfControllable)
     {
-        double screenLeft = SystemParameters.VirtualScreenLeft;
-        double screenTop = SystemParameters.VirtualScreenTop;
-        double screenRight = screenLeft + SystemParameters.VirtualScreenWidth;
-        double screenBottom = screenTop + SystemParameters.VirtualScreenHeight;
-        return left + width <= screenLeft || left >= screenRight ||
-               top + height <= screenTop || top >= screenBottom;
+        if (!NativeMethods.GetWindowRect(handle, out Rect bounds) ||
+            !NativeMethods.GetMonitorInfo(NativeMethods.MonitorFromWindow(handle), out Rect workArea))
+        {
+            TracePlacementFailure("medir la ventana o su monitor");
+            return;
+        }
+
+        double scale = NativeMethods.GetDpiForWindow(handle) / DipsPerInch;
+        Size min = WindowFit.MinSize(DesignMinSize, workArea, scale);
+        MinWidth = min.Width;
+        MinHeight = min.Height;
+        bounds.Width = Math.Max(bounds.Width, min.Width * scale);
+        bounds.Height = Math.Max(bounds.Height, min.Height * scale);
+
+        IntPtr buttonsMonitor = NativeMethods.MonitorFromRect(WindowFit.ButtonsArea(bounds, scale));
+        Rect? buttonsArea = NativeMethods.GetMonitorInfo(buttonsMonitor, out Rect area) ? area : null;
+
+        Rect target = keepIfControllable && WindowFit.IsControllable(bounds, workArea, buttonsArea, scale)
+            ? bounds
+            : WindowFit.Initial(workArea, DefaultWindowSize, scale);
+        if (!NativeMethods.SetWindowPos(handle, target))
+            TracePlacementFailure("colocar la ventana");
     }
+
+    private static void TracePlacementFailure(string action) =>
+        Trace.TraceWarning($"No se pudo {action} (error {Marshal.GetLastWin32Error()} de Windows); queda donde estaba.");
 
     private WindowPlacement CurrentPlacement()
     {

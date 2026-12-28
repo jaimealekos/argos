@@ -57,7 +57,7 @@ public sealed class ModelCatalog : IDisposable
         var activePath = Path.Combine(modelsDir, "active.json");
         if (!File.Exists(activePath))
         {
-            throw new ModelLoadException($"No encuentro los modelos en '{modelsDir}' (falta active.json). Reinstala Argos.");
+            throw new ModelLoadException($"No se encuentran los modelos en '{modelsDir}' (falta active.json). Reinstala Argos.");
         }
 
         ActiveSet active;
@@ -68,7 +68,7 @@ public sealed class ModelCatalog : IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new ModelLoadException($"No puedo leer '{activePath}': {ex.Message}");
+            throw new ModelLoadException($"No se pudo leer '{activePath}': {ex.Message}");
         }
 
         var factory = new SessionFactory(preferDml);
@@ -117,7 +117,7 @@ public sealed class ModelCatalog : IDisposable
         var path = Path.Combine(modelsDir, id, "manifest.json");
         if (!File.Exists(path))
         {
-            throw new ModelLoadException($"No encuentro el modelo '{id}' en '{path}'. Revisa 'active.json'.");
+            throw new ModelLoadException($"No se encuentra el modelo '{id}' en '{path}'. Revisa 'active.json'.");
         }
 
         try

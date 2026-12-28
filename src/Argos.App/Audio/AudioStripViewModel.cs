@@ -546,7 +546,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo cambiar el título", ex.Message);
+            _services.Dialogs.ShowError("No se pudo cambiar el título", ex.Message);
         }
     }
 
@@ -798,7 +798,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo mover la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo mover la nota", ex.Message);
         }
     }
 
@@ -818,7 +818,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo partir la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo partir la nota", ex.Message);
         }
     }
 
@@ -837,7 +837,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo unir las notas", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron unir las notas", ex.Message);
         }
     }
 
@@ -858,7 +858,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo unir las notas", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron unir las notas", ex.Message);
         }
     }
 
@@ -881,7 +881,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo exportar la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo exportar la nota", ex.Message);
         }
     }
 
@@ -930,13 +930,13 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
                 return;
             }
 
-            _services.Dialogs.ShowError("No puedo exportar algunas notas",
+            _services.Dialogs.ShowError("No se pudieron exportar algunas notas",
                 $"{failures.Count} de {ids.Length} notas no se han podido exportar:\n" +
                 string.Join("\n", failures.Select(failure => $"«{failure.Title}»: {failure.Message}")));
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo exportar las notas", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron exportar las notas", ex.Message);
         }
     }
 
@@ -964,7 +964,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo cambiar el título", ex.Message);
+            _services.Dialogs.ShowError("No se pudo cambiar el título", ex.Message);
         }
     }
 
@@ -1007,7 +1007,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo borrar la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo borrar la nota", ex.Message);
         }
     }
 
@@ -1049,7 +1049,7 @@ public sealed partial class AudioStripViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo actualizar las notas",
+            _services.Dialogs.ShowError("No se pudieron actualizar las notas",
                 $"La lista de notas no se ha podido refrescar: {ex.Message}");
         }
     }

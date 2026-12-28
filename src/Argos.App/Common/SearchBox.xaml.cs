@@ -76,7 +76,7 @@ public partial class SearchBox : UserControl
         AcceptSuggestion(suggestion, openPhotos);
     }
 
-    /// <summary>Intro acepta la sugerencia resaltada; Ctrl+Intro abre sus fotos (propuesta 23–25).</summary>
+    /// <summary>Intro acepta la sugerencia resaltada; Ctrl+Intro abre sus fotos.</summary>
     private void OnSearchPreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter || _viewModel is null)

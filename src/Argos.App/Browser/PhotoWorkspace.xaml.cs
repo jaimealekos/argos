@@ -150,9 +150,16 @@ public partial class PhotoWorkspace : UserControl
             FilterControl.SizeChanged += (_, _) => ApplyHeaderCompaction(ActualWidth);
         }
 
-        LeftColumn.MinWidth = LeftMinWidth;
-        LeftColumn.MaxWidth = LeftMaxWidth;
-        LeftColumn.Width = new GridLength(ApplyLeftMax(InitialLeftWidth()));
+        // Con poco ancho, el cambio de tamaño ya la ha plegado antes de cargar.
+        if (!_narrow)
+        {
+            LeftColumn.MinWidth = LeftMinWidth;
+            LeftColumn.MaxWidth = LeftMaxWidth;
+            LeftColumn.Width = new GridLength(ApplyLeftMax(InitialLeftWidth()));
+        }
+
+        BrandSlot.SizeChanged -= OnBrandSizeChanged;
+        BrandSlot.SizeChanged += OnBrandSizeChanged;
         LeftMenuButton.ToolTip = LeftPaneName;
         System.Windows.Automation.AutomationProperties.SetName(LeftMenuButton, LeftPaneName);
         Workspace.Preview.PixelsPerDip = VisualTreeHelper.GetDpi(this).DpiScaleX;
@@ -181,7 +188,7 @@ public partial class PhotoWorkspace : UserControl
             : LeftDefaultWidth;
     }
 
-    /// <summary>Recorta el ancho pintado al máximo que deja sitio a la rejilla y la vista previa (§3).</summary>
+    /// <summary>Recorta el ancho pintado al máximo que deja sitio a la rejilla y la vista previa.</summary>
     private double ApplyLeftMax(double width)
     {
         double min = EffectiveLeftMin();
@@ -252,6 +259,9 @@ public partial class PhotoWorkspace : UserControl
         return Math.Max(0, ActualWidth - left - 2 * Resource("Argos.Width.Splitter", 8));
     }
 
+    /// <summary>Hueco sobre el contenido izquierdo donde la ventana principal aloja el letrero.</summary>
+    internal ContentControl BrandHost => BrandSlot;
+
     /// <summary>Muestra u oculta el panel «Datos de la foto» al pie de la columna izquierda.</summary>
     private void ApplyDataVisibility()
     {
@@ -262,7 +272,7 @@ public partial class PhotoWorkspace : UserControl
         DataSplitter.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
         DataScroller.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
         DataSplitterRow.Height = open ? new GridLength(Resource("Argos.Width.Splitter", 8)) : new GridLength(0);
-        LeftContentRow.MinHeight = open ? Resource("Argos.Height.TreeMin", 160) : 0;
+        LeftContentRow.MinHeight = open ? Resource("Argos.Height.TreeMin", 160) + BrandSlot.ActualHeight : 0;
         DataRow.MinHeight = open ? InfoPanelViewModel.MinDataHeight : 0;
         DataRow.Height = open
             ? Workspace.Info.DataHeight > 0 ? new GridLength(Workspace.Info.DataHeight) : new GridLength(1, GridUnitType.Star)
@@ -271,10 +281,12 @@ public partial class PhotoWorkspace : UserControl
         LeftColumn.MaxWidth = LeftMaxWidth;
     }
 
+    private void OnBrandSizeChanged(object sender, SizeChangedEventArgs e) => ApplyDataVisibility();
+
     /// <summary>Valor de un recurso de `Metrics.xaml`, o el de reserva si aún no está cargado.</summary>
     private double Resource(string key, double fallback) => TryFindResource(key) is double value ? value : fallback;
 
-    /// <summary>Máximo que puede ocupar la vista previa dejando la rejilla en su mínimo (§8.2.5).</summary>
+    /// <summary>Máximo que puede ocupar la vista previa dejando la rejilla en su mínimo.</summary>
     private double MaxPreviewWidth()
     {
         double available = ActualWidth - LeftColumn.ActualWidth
@@ -387,7 +399,7 @@ public partial class PhotoWorkspace : UserControl
     private void ApplyHeaderCompaction(double windowWidth)
     {
         // W es el ancho útil de la fila de filtros (columna de la rejilla − 48); H le resta los
-        // botones fijos visibles de la cabecera (§5.2).
+        // botones fijos visibles de la cabecera.
         double w = FilterControl.ActualWidth > 0
             ? FilterControl.ActualWidth
             : GridColumn.ActualWidth > 0
@@ -401,13 +413,14 @@ public partial class PhotoWorkspace : UserControl
             fixedButtons += Resource("Argos.Height.IconButton", 44) + 8;
         double h = Math.Max(0, w - fixedButtons);
 
-        bool full = h >= Resource("Argos.Filter.HeaderFullMin", 560);
-        bool compact = !full && h >= Resource("Argos.Filter.HeaderCompactMin", 400);
+        bool full = h >= Resource("Argos.Filter.HeaderFullMin", 760);
+        bool compact = !full && h >= Resource("Argos.Filter.HeaderCompactMin", 640);
 
         SortFull.Visibility = (full || compact) ? Visibility.Visible : Visibility.Collapsed;
         SortPrefix.Visibility = full ? Visibility.Visible : Visibility.Collapsed;
         SortIcon.Visibility = full || compact ? Visibility.Collapsed : Visibility.Visible;
-        SizeSlider.Width = h >= Resource("Argos.Filter.HeaderCompactMin", 400) ? 120 : Resource("Argos.Filter.SliderCompact", 96);
+        SizeSlider.Visibility = h >= Resource("Argos.Filter.HeaderSliderMin", 340) ? Visibility.Visible : Visibility.Collapsed;
+        SizeSlider.Width = full || compact ? 120 : Resource("Argos.Filter.SliderCompact", 96);
 
         if (full || compact)
         {
@@ -541,14 +554,14 @@ public partial class PhotoWorkspace : UserControl
 
     private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e) => UpdateHeaderDateVisibility();
 
-    /// <summary>Pinta la fecha en la cabecera solo cuando hay fecha y el espacio alcanza el mínimo (§14.5).</summary>
+    /// <summary>Pinta la fecha en la cabecera solo cuando hay fecha y el espacio alcanza el mínimo.</summary>
     private void UpdateHeaderDateVisibility()
     {
         if (HeaderDateGroup is null || HeaderContainer is null || Workspace is null)
             return;
 
         double textWidth = HeaderContainer.ActualWidth - (HeaderButtons?.ActualWidth ?? 0);
-        bool wide = textWidth >= Resource("Argos.Preview.HeaderDateMinWidth", 200);
+        bool wide = textWidth >= Resource("Argos.Preview.HeaderDateMinWidth", 240);
         bool hasDate = !string.IsNullOrEmpty(Workspace.Preview.HeaderDate);
         HeaderDateGroup.Visibility = wide && hasDate ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -738,15 +751,15 @@ public partial class PhotoWorkspace : UserControl
                 Folder? folder = session.Db.Catalog.GetFolder(roll.FolderRelPath);
                 if (folder is null)
                     throw new InvalidOperationException(
-                        $"No encuentro la carpeta {roll.FolderRelPath} del carrete {roll.Code} en el catálogo.");
+                        $"No se encuentra la carpeta {roll.FolderRelPath} del carrete {roll.Code} en el catálogo.");
                 session.Db.Catalog.SetFolderCover(folder.Id, current.PhotoId);
             });
             BackgroundTask.Run(negatives.RefreshAsync(), Workspace.Services,
-                "No puedo actualizar los carretes", "El enlace de los carretes no se ha actualizado");
+                "No se pudieron actualizar los carretes", "El enlace de los carretes no se ha actualizado");
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            Workspace.Services.Dialogs.ShowError("No puedo usar la foto como portada del carrete", ex.Message);
+            Workspace.Services.Dialogs.ShowError("No se pudo usar la foto como portada del carrete", ex.Message);
         }
     }
 
@@ -1181,7 +1194,7 @@ public partial class PhotoWorkspace : UserControl
         }
     }
 
-    // ------------------------------------------------------------------ Ventana estrecha (§11)
+    // ------------------------------------------------------------------ Ventana estrecha
 
     private void ApplyNarrowLayout(double width)
     {

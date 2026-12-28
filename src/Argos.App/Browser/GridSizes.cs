@@ -2,7 +2,7 @@ namespace Argos.App.Browser;
 
 /// <summary>
 /// Paradas del deslizador de tamaño de miniatura y su índice de paso, que
-/// ordena las tablas de medidas del lomo y del marbete (§14.3.3).
+/// ordena las tablas de medidas del lomo y del marbete.
 /// </summary>
 internal static class GridSizes
 {

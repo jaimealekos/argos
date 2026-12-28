@@ -79,7 +79,7 @@ public class AlmendrosImportTests
         AlmendrosDataException error = Assert.Throws<AlmendrosDataException>(
             () => AlmendrosImport.Import(source, tmp.Root));
 
-        Assert.Contains("No puedo leer", error.Message, StringComparison.Ordinal);
+        Assert.Contains("No se pudo leer", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]

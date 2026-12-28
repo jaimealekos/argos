@@ -37,7 +37,7 @@ public sealed class ScrfdDetector : IFaceDetector
         var path = Path.Combine(modelsDir, manifest.Id, manifest.File ?? throw new ModelLoadException($"El modelo '{manifest.Id}' no declara 'file'."));
         if (!File.Exists(path))
         {
-            throw new ModelLoadException($"No encuentro el modelo '{manifest.Id}' en '{path}'.");
+            throw new ModelLoadException($"No se encuentra el modelo '{manifest.Id}' en '{path}'.");
         }
 
         _session = factory.Create(manifest.Id, path);

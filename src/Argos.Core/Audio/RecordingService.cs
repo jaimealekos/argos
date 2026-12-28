@@ -33,7 +33,7 @@ public sealed class RecordingService
         if (tempWavPath is null)
             throw new ArgumentNullException(nameof(tempWavPath));
         if (!File.Exists(tempWavPath))
-            throw new FileNotFoundException("No encuentro el WAV temporal de la grabación.", tempWavPath);
+            throw new FileNotFoundException("No se encuentra el WAV temporal de la grabación.", tempWavPath);
 
         string audioDir = _session.AudioDir;
         string baseName = photoId.ToString(CultureInfo.InvariantCulture) + "-" +

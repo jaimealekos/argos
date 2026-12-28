@@ -62,7 +62,7 @@ public partial class HomeViewModel : ObservableObject
 
         if (!Directory.Exists(card.Path))
         {
-            _services.Dialogs.ShowError("No puedo abrir la colección",
+            _services.Dialogs.ShowError("No se pudo abrir la colección",
                 $"{card.Path} no está disponible. Comprueba que el disco o la unidad de red están conectados.");
             return;
         }
@@ -81,7 +81,7 @@ public partial class HomeViewModel : ObservableObject
 
         if (!Directory.Exists(path))
         {
-            _services.Dialogs.ShowError("No puedo abrir la colección",
+            _services.Dialogs.ShowError("No se pudo abrir la colección",
                 $"{path} no está disponible. Comprueba que el disco o la unidad de red están conectados.");
             return;
         }
@@ -94,8 +94,8 @@ public partial class HomeViewModel : ObservableObject
         // La marca viaja en collection.json, también si la colección se abrirá en solo lectura.
         if (!CollectionIdentity.TryWriteNegatives(normalized, negatives.Value))
         {
-            _services.Dialogs.ShowError("No puedo guardar los datos de la colección",
-                $"No he podido escribir {CollectionIdentity.FilePath(normalized)}. " +
+            _services.Dialogs.ShowError("No se pudieron guardar los datos de la colección",
+                $"No se pudo escribir {CollectionIdentity.FilePath(normalized)}. " +
                 "Comprueba que la carpeta admite escritura y vuelve a intentarlo.");
             return;
         }
@@ -118,8 +118,8 @@ public partial class HomeViewModel : ObservableObject
         bool negatives = !CollectionIdentity.ReadNegatives(card.Path);
         if (!CollectionIdentity.TryWriteNegatives(card.Path, negatives))
         {
-            _services.Dialogs.ShowError("No puedo cambiar la colección de negativos",
-                $"No he podido escribir {CollectionIdentity.FilePath(card.Path)}. " +
+            _services.Dialogs.ShowError("No se pudo cambiar la colección de negativos",
+                $"No se pudo escribir {CollectionIdentity.FilePath(card.Path)}. " +
                 "Comprueba que la carpeta admite escritura y vuelve a intentarlo.");
             return;
         }
@@ -167,7 +167,7 @@ public partial class HomeViewModel : ObservableObject
 
         if (!Directory.Exists(card.Path))
         {
-            _services.Dialogs.ShowError("No puedo cambiar la portada",
+            _services.Dialogs.ShowError("No se pudo cambiar la portada",
                 $"{card.Path} no está disponible. Comprueba que el disco o la unidad de red están conectados.");
             return;
         }
@@ -208,7 +208,7 @@ public partial class HomeViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedImageException)
         {
-            _services.Dialogs.ShowError("No puedo leer esa foto", ex.Message);
+            _services.Dialogs.ShowError("No se pudo leer esa foto", ex.Message);
             return;
         }
 
@@ -225,7 +225,7 @@ public partial class HomeViewModel : ObservableObject
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
                                    ArgumentException or NotSupportedImageException)
         {
-            _services.Dialogs.ShowError("No puedo guardar la foto de portada", ex.Message);
+            _services.Dialogs.ShowError("No se pudo guardar la foto de portada", ex.Message);
             return;
         }
 
@@ -247,7 +247,7 @@ public partial class HomeViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _services.Dialogs.ShowError("No puedo quitar la foto de portada", ex.Message);
+            _services.Dialogs.ShowError("No se pudo quitar la foto de portada", ex.Message);
             return;
         }
 
@@ -289,7 +289,7 @@ public partial class HomeViewModel : ObservableObject
             if (card.ReadOnly)
                 _services.Dialogs.Toast(save.Warning!);
             else
-                _services.Dialogs.ShowError("No puedo guardar el nombre en la colección", save.Warning!);
+                _services.Dialogs.ShowError("No se pudo guardar el nombre en la colección", save.Warning!);
         }
     }
 

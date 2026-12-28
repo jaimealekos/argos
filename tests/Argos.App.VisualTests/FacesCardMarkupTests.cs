@@ -34,7 +34,7 @@ public class FacesCardMarkupTests
         XElement glyph = Assert.Single(badge.Descendants(Presentation + "TextBlock"));
         Assert.Equal("\uE73E", glyph.Attribute("Text")?.Value);
         Assert.Equal("{StaticResource Argos.Font.Icons}", glyph.Attribute("FontFamily")?.Value);
-        Assert.Equal("12", glyph.Attribute("FontSize")?.Value);
+        Assert.Equal("16", glyph.Attribute("FontSize")?.Value);
         Assert.Equal("{DynamicResource Argos.Brush.OnAccent}", glyph.Attribute("Foreground")?.Value);
 
         Assert.Equal("1", AnimationTo(badge, "IsSelected", "EnterActions"));

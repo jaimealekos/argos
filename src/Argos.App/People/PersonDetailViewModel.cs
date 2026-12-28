@@ -50,7 +50,7 @@ public sealed partial class CoPersonCard : ObservableObject
     /// <summary>Recuento sin la palabra («214»), como en la fila de la ficha.</summary>
     public string CountText => SharedPhotos.ToString("N0", SpanishCulture);
 
-    /// <summary>Iniciales para el hueco del retrato (§8.4).</summary>
+    /// <summary>Iniciales para el hueco del retrato.</summary>
     public string Initials => PersonCard.BuildInitials(Name);
 
     /// <summary>La persona está marcada como chip en la barra de filtros.</summary>
@@ -83,7 +83,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     public const double MaxPaneWidth = 480;
     public const double DefaultPaneWidth = 320;
 
-    /// <summary>Caras que se muestran de golpe en «Cambiar retrato» antes de «Ver más» (§4.3.1).</summary>
+    /// <summary>Caras que se muestran de golpe en «Cambiar retrato» antes de «Ver más».</summary>
     private const int FaceChoicePage = 48;
 
     /// <summary>
@@ -98,7 +98,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>Puntuación mínima de una sugerencia para ofrecerla como retrato provisional.</summary>
     public const double SuggestedMinimumScore = 0.60;
 
-    /// <summary>Años seguidos sin fotos a partir de los cuales se pliegan en un hueco (§3.3).</summary>
+    /// <summary>Años seguidos sin fotos a partir de los cuales se pliegan en un hueco.</summary>
     private const int CollapseRun = 3;
 
     private const string PaneWidthKey = "people.detailWidth";
@@ -197,7 +197,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>Recorte redondo de su cara de portada, o null.</summary>
     public BitmapSource? Portrait { get; private set; }
 
-    /// <summary>Iniciales de la cabecera cuando todavía no hay retrato (§3.1).</summary>
+    /// <summary>Iniciales de la cabecera cuando todavía no hay retrato.</summary>
     public string Initials => PersonCard.BuildInitials(Person.Name);
 
     /// <summary>Años en que aparece, ascendente (sin filtros).</summary>
@@ -305,7 +305,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>La persona tiene alguna foto, con o sin fecha.</summary>
     public bool HasAnyPhotos => _allPhotoCount > 0;
 
-    /// <summary>Hay fotos sin fecha pero ninguna fechada (§6).</summary>
+    /// <summary>Hay fotos sin fecha pero ninguna fechada.</summary>
     public bool ShowNoDatesMessage => Years.Count == 0 && _personUndated > 0;
 
     /// <summary>Título del estado vacío de las fotos.</summary>
@@ -396,7 +396,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>Elige todos los años (quita el filtro de periodo).</summary>
     public Task SelectAllYearsAsync() => SetPeriodAsync(null, null, false);
 
-    /// <summary>Elige un año; si ya estaba elegido, no hace nada (§3.3).</summary>
+    /// <summary>Elige un año; si ya estaba elegido, no hace nada.</summary>
     public async Task SelectYearAsync(int year)
     {
         if (!AllYearsSelected && SelectedYear == year)
@@ -585,7 +585,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
 
         _pendingPeriod = ReloadPeriodAsync(null);
         BackgroundTask.Run(_pendingPeriod, _services,
-            "No puedo aplicar el filtro", "No se ha podido filtrar la ficha de la persona");
+            "No se pudo aplicar el filtro", "No se ha podido filtrar la ficha de la persona");
         RefreshCoPersonMarks();
     }
 
@@ -694,7 +694,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     /// <summary>Cierra el formulario sin guardar (Cancelar o Esc).</summary>
     public void CancelEdit() => IsEditing = false;
 
-    /// <summary>Valida los campos con los mensajes literales del diseño (§4.2).</summary>
+    /// <summary>Valida los campos con los mensajes literales del diseño.</summary>
     public PersonEditValidation ValidateEdit()
     {
         int currentYear = DateTime.Now.Year;
@@ -1242,7 +1242,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
 
         _pendingPeriod = ReloadPeriodAsync(state.PhotoId);
         BackgroundTask.Run(_pendingPeriod, _services,
-            "No puedo mostrar el periodo", "No se han podido cargar las fotos de la ficha");
+            "No se pudo mostrar el periodo", "No se han podido cargar las fotos de la ficha");
     }
 
     // ------------------------------------------------------------------ Carga
@@ -1260,7 +1260,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
             _restorePhotoId = null;
             await ReloadPeriodAsync(photoId).ConfigureAwait(true);
         },
-        _services, "No puedo mostrar la persona", "No he podido leer los datos de la persona");
+        _services, "No se pudo mostrar la persona", "No se han podido leer los datos de la persona");
 
     private Snapshot Read()
     {
@@ -2048,7 +2048,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
     private void ReportReadOnly(string action)
     {
         string reason = _services.Session?.ReadOnlyReason ?? "la colección está en solo lectura";
-        _services.Dialogs.ShowError($"No puedo {action}",
+        _services.Dialogs.ShowError($"No fue posible {action}",
             $"La colección no admite cambios ahora mismo ({reason}). " +
             "Vuelve a abrirla cuando puedas escribir en ella.");
     }
@@ -2113,7 +2113,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
 
         _photosDirty = false;
         _pendingPhotos = ReloadAsync();
-        BackgroundTask.Run(_pendingPhotos, _services, "No puedo actualizar la persona",
+        BackgroundTask.Run(_pendingPhotos, _services, "No se pudo actualizar la persona",
             "La ficha no se ha podido actualizar con los datos nuevos");
         return true;
     }
@@ -2143,7 +2143,7 @@ public partial class PersonDetailViewModel : ObservableObject, IDisposable
                 await ReloadAsync().ConfigureAwait(true);
             });
             _pendingPhotos = _photosCoalescer.Pending;
-            BackgroundTask.Run(_pendingPhotos, _services, "No puedo actualizar la persona",
+            BackgroundTask.Run(_pendingPhotos, _services, "No se pudo actualizar la persona",
                 "La ficha no se ha podido actualizar con los datos nuevos");
         });
 

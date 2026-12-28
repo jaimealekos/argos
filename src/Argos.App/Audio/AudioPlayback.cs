@@ -250,7 +250,7 @@ public sealed partial class AudioPlayback : ObservableObject, IDisposable
         _listenedRecordingId = note.Recording.Id;
         long recordingId = note.Recording.Id;
         Task task = Task.Run(() => _services.AudioNotes?.MarkListened(recordingId));
-        BackgroundTask.Run(task, _services, "No puedo marcar la nota como escuchada",
+        BackgroundTask.Run(task, _services, "No se pudo marcar la nota como escuchada",
             "La nota suena, pero no se ha podido recordar como escuchada");
     }
 
@@ -280,7 +280,7 @@ public sealed partial class AudioPlayback : ObservableObject, IDisposable
             return;
         }
 
-        _services.Dialogs.ShowError("No puedo reproducir esta nota",
+        _services.Dialogs.ShowError("No se pudo reproducir esta nota",
             $"{error.Message} Comprueba que el archivo de audio existe y que su formato es compatible.");
     }
 

@@ -36,7 +36,7 @@
                              IsChecked="{Binding IsDateOrder, Mode=TwoWay}" />
             </StackPanel>
 
-            <Border Grid.Row="3" Margin="0,12,0,0" Padding="12,16" CornerRadius="8"
+            <Border Grid.Row="3" Margin="0,12,0,0" Padding="12,16" CornerRadius="4"
                     Background="{DynamicResource Argos.Brush.DangerSubtle}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                     AutomationProperties.LiveSetting="Assertive"
@@ -81,17 +81,17 @@
                                             <Grid x:Name="TileContent"
                                                   Width="{StaticResource Argos.Width.FaceChoice}"
                                                   Height="{StaticResource Argos.Height.FaceChoice}">
-                                                <Border CornerRadius="8" Background="{DynamicResource Argos.Brush.Sunken}" />
+                                                <Border CornerRadius="4" Background="{DynamicResource Argos.Brush.Sunken}" />
                                                 <Image Source="{Binding Crop}" Stretch="Uniform"
                                                        RenderOptions.BitmapScalingMode="HighQuality">
                                                     <Image.Clip>
                                                         <RectangleGeometry Rect="0,0,96,128" RadiusX="8" RadiusY="8" />
                                                     </Image.Clip>
                                                 </Image>
-                                                <Border x:Name="HoverRing" CornerRadius="8" BorderThickness="2"
+                                                <Border x:Name="HoverRing" CornerRadius="4" BorderThickness="2"
                                                         BorderBrush="{DynamicResource Argos.Brush.StrokeField}"
                                                         Visibility="Collapsed" IsHitTestVisible="False" />
-                                                <Border CornerRadius="8" BorderThickness="3"
+                                                <Border CornerRadius="4" BorderThickness="3"
                                                         BorderBrush="{DynamicResource Argos.Brush.Accent}"
                                                         IsHitTestVisible="False"
                                                         Visibility="{Binding IsCurrent, Converter={StaticResource Argos.BoolToVisibility}}" />
@@ -100,7 +100,7 @@
                                                         Background="{DynamicResource Argos.Brush.Accent}" IsHitTestVisible="False"
                                                         Visibility="{Binding IsCurrent, Converter={StaticResource Argos.BoolToVisibility}}">
                                                     <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Argos.Font.Icons}"
-                                                               FontSize="12" Foreground="{DynamicResource Argos.Brush.OnAccent}"
+                                                               FontSize="16" Foreground="{DynamicResource Argos.Brush.OnAccent}"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                             </Grid>
@@ -133,7 +133,7 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <Border Background="{DynamicResource Argos.Brush.Viewer.Veil.Dark}" CornerRadius="8"
+                <Border Background="{DynamicResource Argos.Brush.Viewer.Veil.Dark}" CornerRadius="4"
                         Visibility="{Binding IsApplyingCover, Converter={StaticResource Argos.BoolToVisibility}}">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <ProgressBar Width="96" Height="4" IsIndeterminate="True" />

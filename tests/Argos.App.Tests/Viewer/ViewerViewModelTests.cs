@@ -14,7 +14,7 @@ namespace Argos.App.Tests.Viewer;
 public class ViewerViewModelTests
 {
     [Fact]
-    public async Task NextCommand_StopsAtTheLastPhoto()
+    public async Task NextAndPreviousCommands_WrapAroundTheListAndNotify()
     {
         using var tmp = new TempCollection();
         tmp.WriteJpeg("A/1.jpg");
@@ -25,14 +25,46 @@ public class ViewerViewModelTests
 
         var vm = new ViewerViewModel(services, ids, 0);
 
+        var wraps = new List<bool>();
+        vm.WrappedAround += (_, toStart) => wraps.Add(toStart);
+
         Assert.EndsWith("· 1 de 3", vm.Title);
         vm.NextCommand.Execute(null);
         vm.NextCommand.Execute(null);
-        vm.NextCommand.Execute(null);
-
-        Assert.Equal(2, vm.Index);
-        Assert.False(vm.NextCommand.CanExecute(null));
         Assert.EndsWith("· 3 de 3", vm.Title);
+        Assert.Empty(wraps);
+        Assert.True(vm.NextCommand.CanExecute(null));
+
+        vm.NextCommand.Execute(null);
+        Assert.Equal(0, vm.Index);
+        Assert.Equal(new[] { true }, wraps);
+
+        Assert.True(vm.PreviousCommand.CanExecute(null));
+        vm.PreviousCommand.Execute(null);
+        Assert.Equal(2, vm.Index);
+        Assert.EndsWith("· 3 de 3", vm.Title);
+        Assert.Equal(new[] { true, false }, wraps);
+        services.CloseCollection();
+    }
+
+    [Fact]
+    public async Task SinglePhoto_DoesNotWrapNorNotify()
+    {
+        using var tmp = new TempCollection();
+        tmp.WriteJpeg("A/1.jpg");
+        (AppServices services, _) = await ViewerTestSupport.OpenAsync(tmp);
+        long photoId = services.Session!.Db.Catalog.GetPhotos().Single().Id;
+        var vm = new ViewerViewModel(services, new[] { photoId }, 0);
+        bool wrapped = false;
+        vm.WrappedAround += (_, _) => wrapped = true;
+
+        vm.NextCommand.Execute(null);
+        vm.PreviousCommand.Execute(null);
+
+        Assert.Equal(0, vm.Index);
+        Assert.False(wrapped);
+        Assert.False(vm.NextCommand.CanExecute(null));
+        Assert.False(vm.PreviousCommand.CanExecute(null));
         services.CloseCollection();
     }
 
@@ -266,11 +298,12 @@ public class ViewerViewModelTests
         (AppServices services, _) = await ViewerTestSupport.OpenAsync(tmp);
         long[] ids = services.Session!.Db.Catalog.GetPhotos().Select(photo => photo.Id).ToArray();
         var vm = new ViewerViewModel(services, ids, 2);
+        bool wrapped = false;
+        vm.WrappedAround += (_, _) => wrapped = true;
 
         vm.FirstCommand.Execute(null);
         Assert.Equal(0, vm.Index);
         Assert.False(vm.FirstCommand.CanExecute(null));
-        Assert.False(vm.PreviousCommand.CanExecute(null));
 
         vm.LastCommand.Execute(null);
         Assert.Equal(2, vm.Index);
@@ -278,6 +311,7 @@ public class ViewerViewModelTests
 
         vm.PreviousCommand.Execute(null);
         Assert.Equal(1, vm.Index);
+        Assert.False(wrapped);
         services.CloseCollection();
     }
 
@@ -294,7 +328,7 @@ public class ViewerViewModelTests
 
         Assert.True(await ViewerTestSupport.WaitUntilAsync(() => !string.IsNullOrEmpty(vm.ImageError),
             TimeSpan.FromSeconds(5)));
-        Assert.Contains("No puedo abrir esta imagen", vm.ImageError);
+        Assert.Contains("No se pudo abrir esta imagen", vm.ImageError);
         services.CloseCollection();
     }
 

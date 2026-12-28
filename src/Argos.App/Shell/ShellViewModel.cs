@@ -171,7 +171,7 @@ public partial class ShellViewModel : ObservableObject
             {
                 int pending = PendingNotes();
                 if (pending < 0)
-                    return "No puedo leer las notas pendientes";
+                    return "No se pudieron leer las notas pendientes";
                 if (pending > 0)
                     return WhisperModelText.MissingPending(pending);
             }
@@ -186,7 +186,7 @@ public partial class ShellViewModel : ObservableObject
             }
 
             if (transcription?.LastError is { Length: > 0 } error)
-                return $"No puedo transcribir: {error}";
+                return $"No se pudo transcribir: {error}";
 
             AnalysisJob? job = _services.CurrentJob;
             if (job is not null && job.State is (JobState.Running or JobState.Paused) && job.Progress.Total > 0)
@@ -234,7 +234,7 @@ public partial class ShellViewModel : ObservableObject
     /// <summary>En Inicio no hay recuento de pantalla: se limpia la barra de estado.</summary>
     partial void OnCurrentChanged(Screen value)
     {
-        // Al salir de Negativos se vacía la búsqueda de la página (propuesta 25).
+        // Al salir de Negativos se vacía la búsqueda de la página.
         if (_previousScreen == Screen.Negatives && value != Screen.Negatives)
             _services.Negatives?.SendSearch(string.Empty);
         _previousScreen = value;

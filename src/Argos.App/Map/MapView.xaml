@@ -17,7 +17,7 @@
                         AutomationProperties.LiveSetting="Polite"
                         Visibility="{Binding IsOffline, Converter={StaticResource Argos.BoolToVisibility}}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                    Foreground="{DynamicResource Argos.Brush.AccentText}"
                                    VerticalAlignment="Top" Margin="0,2,8,0" />
                         <TextBlock Style="{StaticResource Argos.Text.Caption}"
@@ -29,7 +29,7 @@
 
                 <!-- Placa «buscando dónde se hizo cada foto». -->
                 <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="12"
-                        Width="400" MinWidth="320" Padding="16,12" CornerRadius="8"
+                        Width="400" MinWidth="320" Padding="16,12" CornerRadius="4"
                         Background="{DynamicResource Argos.Brush.Card}"
                         BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                         Effect="{DynamicResource Argos.Shadow.Card}"
@@ -110,7 +110,7 @@
                     <!-- Dos placas de 44 de ancho alineadas a la derecha: «Ver todas» y, 8 px debajo, el zoom. -->
                     <Border HorizontalAlignment="Right" Background="{DynamicResource Argos.Brush.Card}"
                             BorderBrush="{DynamicResource Argos.Brush.StrokeControl}" BorderThickness="1"
-                            CornerRadius="8" Effect="{DynamicResource Argos.Shadow.Card}">
+                            CornerRadius="4" Effect="{DynamicResource Argos.Shadow.Card}">
                         <Button Style="{StaticResource Argos.Button.Icon}"
                                 Content="{StaticResource Argos.Glyph.FitAll}"
                                 Command="{Binding FitAllCommand}"
@@ -120,7 +120,7 @@
                     </Border>
                     <Border HorizontalAlignment="Right" Margin="0,8,0,0" Background="{DynamicResource Argos.Brush.Card}"
                             BorderBrush="{DynamicResource Argos.Brush.StrokeControl}" BorderThickness="1"
-                            CornerRadius="8" Effect="{DynamicResource Argos.Shadow.Card}">
+                            CornerRadius="4" Effect="{DynamicResource Argos.Shadow.Card}">
                         <StackPanel>
                             <Button Style="{StaticResource Argos.Button.Icon}"
                                     Content="{StaticResource Argos.Glyph.Add}"
@@ -158,15 +158,15 @@
 
                 <!-- Colección sin ninguna foto con ubicación. -->
                 <Border HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
-                        Padding="24" CornerRadius="12" Background="{DynamicResource Argos.Brush.Card}"
+                        Padding="24" CornerRadius="4" Background="{DynamicResource Argos.Brush.Card}"
                         BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                         Effect="{DynamicResource Argos.Shadow.Card}"
                         Visibility="{Binding IsEmpty, Converter={StaticResource Argos.BoolToVisibility}}">
                     <StackPanel>
-                        <Border Width="96" Height="96" CornerRadius="12"
+                        <Border Width="96" Height="96" CornerRadius="4"
                                 Background="{DynamicResource Argos.Brush.Sunken}" HorizontalAlignment="Center">
                             <TextBlock Text="{StaticResource Argos.Glyph.Map}" FontFamily="{StaticResource Argos.Font.Icons}"
-                                       FontSize="40" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                       FontSize="32" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <TextBlock Text="Ninguna foto tiene ubicación" Style="{StaticResource Argos.Text.Subtitle}"

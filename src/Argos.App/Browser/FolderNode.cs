@@ -65,7 +65,7 @@ public partial class FolderNode : ObservableObject
     /// <summary>La carpeta tiene nota; el árbol muestra el glifo correspondiente.</summary>
     public bool HasNote { get; }
 
-    /// <summary>Color del estado del carrete de esta carpeta de primer nivel, o null (propuesta 29).</summary>
+    /// <summary>Color del estado del carrete de esta carpeta de primer nivel, o null.</summary>
     [ObservableProperty]
     private string? rollStatusColor;
 
@@ -96,7 +96,7 @@ public partial class FolderNode : ObservableObject
     /// <summary>Foto(s) contadas con la palabra: «36 fotos» / «1 foto»; la usan el globo y el lector.</summary>
     public string CountText => PhotoCount == 1 ? "1 foto" : $"{PhotoCount.ToString("N0", Spanish)} fotos";
 
-    /// <summary>Contador de la fila en solo cifras («36», «1.204»), sin la palabra «fotos» (§14.2.1).</summary>
+    /// <summary>Contador de la fila en solo cifras («36», «1.204»), sin la palabra «fotos».</summary>
     public string CountNumber => PhotoCount.ToString("N0", Spanish);
 
     /// <summary>Globo de la fila: «1989.08.11 Playa de Gandía · 36 fotos».</summary>

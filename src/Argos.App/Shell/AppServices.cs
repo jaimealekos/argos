@@ -282,7 +282,7 @@ public sealed class AppServices
         {
             UpdateSettings(s => _settingsStore.RenameCollection(s, normalized, trimmed, namePendingWrite: true));
             return new(false,
-                $"No he podido escribir {CollectionIdentity.FilePath(normalized)}. El nombre «{trimmed}» " +
+                $"No se pudo escribir {CollectionIdentity.FilePath(normalized)}. El nombre «{trimmed}» " +
                 "queda solo en este ordenador y se volverá a intentar al abrir la colección.");
         }
 
@@ -605,7 +605,7 @@ public sealed class AppServices
         var service = new NegativesService(this, session.RootPath);
         Negatives = service;
         BackgroundTask.Run(service.RefreshAsync(), this,
-            "No puedo leer los carretes", "El enlace de los carretes no se ha podido leer");
+            "No se pudieron leer los carretes", "El enlace de los carretes no se ha podido leer");
     }
 
     /// <summary>
@@ -763,7 +763,7 @@ public sealed class AppServices
             if (Negatives is { } negatives)
             {
                 BackgroundTask.Run(negatives.RefreshAsync(), this,
-                    "No puedo actualizar los negativos", "El enlace de los carretes no se ha actualizado");
+                    "No se pudieron actualizar los negativos", "El enlace de los carretes no se ha actualizado");
             }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -773,7 +773,7 @@ public sealed class AppServices
             {
                 _folderBatchFailureNotified = true;
                 Post(() => Dialogs.Toast(
-                    $"No puedo aplicar los cambios del disco: {ex.Message}. Pulsa Escanear para ver lo nuevo."));
+                    $"No se pudieron aplicar los cambios del disco: {ex.Message}. Pulsa Escanear para ver lo nuevo."));
             }
         }
         finally
@@ -893,7 +893,7 @@ public sealed class AppServices
             {
                 // Una colección marcada como solo lectura todavía no tiene `argos.db`: no se puede
                 // abrir en ese modo y hay que pedir que se desmarque para crearla.
-                Dialogs.ShowError("No puedo abrir la colección",
+                Dialogs.ShowError("No se pudo abrir la colección",
                     "Esta colección aún no tiene datos de Argos. Desmarca \"Solo lectura\" para crearlos.");
                 return;
             }
@@ -901,7 +901,7 @@ public sealed class AppServices
                 or IOException or UnauthorizedAccessException)
             {
                 Trace.TraceWarning($"No puedo abrir '{rootPath}': {ex.Message}");
-                Dialogs.ShowError("No puedo abrir la colección",
+                Dialogs.ShowError("No se pudo abrir la colección",
                     $"{rootPath} no está disponible. Comprueba que el disco o la unidad de red están conectados.");
                 return;
             }
@@ -1643,7 +1643,7 @@ public sealed class AppServices
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo buscar novedades en '{readOnly.RootPath}': {ex.Message}");
-            Post(() => Dialogs.ShowError("No puedo buscar las fotos",
+            Post(() => Dialogs.ShowError("No se pudieron buscar las fotos",
                 $"La colección se ha abierto, pero la búsqueda de novedades falló: {ex.Message}"));
         }
         finally
@@ -1666,8 +1666,8 @@ public sealed class AppServices
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo abrir la colección para escribir: {ex.Message}");
-            Post(() => Dialogs.ShowError("No puedo actualizar la colección",
-                $"No he podido abrir «{readOnly.RootPath}» para escribir: {ex.Message}. Las fotos no se han tocado."));
+            Post(() => Dialogs.ShowError("No se pudo actualizar la colección",
+                $"No se pudo abrir «{readOnly.RootPath}» para escribir: {ex.Message}. Las fotos no se han tocado."));
             return;
         }
 
@@ -1677,8 +1677,8 @@ public sealed class AppServices
             if (temp.ReadOnly)
             {
                 string reason = temp.ReadOnlyReason ?? "otro equipo la tiene abierta o la base no es escribible";
-                Post(() => Dialogs.ShowError("No puedo actualizar la colección",
-                    $"No he podido abrir «{readOnly.RootPath}» para escribir: {reason}. Las fotos no se han tocado."));
+                Post(() => Dialogs.ShowError("No se pudo actualizar la colección",
+                    $"No se pudo abrir «{readOnly.RootPath}» para escribir: {reason}. Las fotos no se han tocado."));
                 return;
             }
 
@@ -1756,7 +1756,7 @@ public sealed class AppServices
             _ => $"{string.Join(", ", parts.Take(parts.Count - 1))} y {parts[^1]}",
         };
 
-        return $"Hay {list}. ¿Las añado a la colección? Solo se actualiza el catálogo de Argos (_argos); " +
+        return $"Hay {list}. ¿Añadirlas a la colección? Solo se actualiza el catálogo de Argos (_argos); " +
                "las fotos no se tocan.";
     }
 
@@ -1802,7 +1802,7 @@ public sealed class AppServices
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo escanear la colección: {ex.Message}");
-            Post(() => Dialogs.ShowError("No puedo buscar las fotos",
+            Post(() => Dialogs.ShowError("No se pudieron buscar las fotos",
                 $"La colección se ha abierto, pero la búsqueda de fotos falló: {ex.Message}"));
         }
         finally
@@ -2051,7 +2051,7 @@ public sealed class AppServices
             or IOException or UnauthorizedAccessException)
         {
             Trace.TraceWarning($"No puedo restaurar la copia de '{rootPath}': {ex.Message}");
-            Dialogs.ShowError("No puedo abrir la colección",
+            Dialogs.ShowError("No se pudo abrir la colección",
                 $"{rootPath} no está disponible tras restaurar la copia. Comprueba que el disco está conectado.");
             return null;
         }

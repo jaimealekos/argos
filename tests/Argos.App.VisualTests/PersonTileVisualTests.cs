@@ -142,7 +142,7 @@ public class PersonTileVisualTests
                 string glyph = (string)_host.App.FindResource("Argos.Glyph.Faces");
                 TextBlock icon = Assert.Single(FindDescendants<TextBlock>(button), t => t.Text == glyph);
                 Assert.True(icon.IsVisible);
-                Assert.Equal(40, icon.FontSize);
+                Assert.Equal(32, icon.FontSize);
                 Assert.Single(FindDescendants<TextBlock>(button), t => t.Text == "Caras sin nombre");
                 Assert.Single(FindDescendants<TextBlock>(button), t => t.Text == "6.000 caras");
             }

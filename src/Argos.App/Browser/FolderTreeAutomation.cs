@@ -26,7 +26,7 @@ public sealed class FolderTreeView : TreeView
     protected override bool IsItemItsOwnContainerOverride(object item) => item is FolderTreeItem;
 }
 
-/// <summary>Fila del árbol: expone su estado de selección con `SelectionItemPattern` (§14.2.4).</summary>
+/// <summary>Fila del árbol: expone su estado de selección con `SelectionItemPattern`.</summary>
 public sealed class FolderTreeItem : TreeViewItem
 {
     /// <inheritdoc />
@@ -95,7 +95,7 @@ internal sealed class FolderTreeAutomationPeer : TreeViewAutomationPeer, ISelect
     }
 }
 
-/// <summary>Peer de una fila: `SelectionItemPattern` sobre el estado del ViewModel (§14.2.4).</summary>
+/// <summary>Peer de una fila: `SelectionItemPattern` sobre el estado del ViewModel.</summary>
 internal sealed class FolderTreeItemAutomationPeer : TreeViewItemAutomationPeer, ISelectionItemProvider
 {
     public FolderTreeItemAutomationPeer(TreeViewItem owner) : base(owner)

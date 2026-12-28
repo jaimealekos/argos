@@ -201,17 +201,24 @@ public class NegativesHostTests
     }
 
     [Fact]
+    public void CssColorKeepsTheOpacityAtTheEnd()
+    {
+        Assert.Equal("#FFFFFF12", NegativesHost.CssColor(System.Windows.Media.Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF)));
+        Assert.Equal("#E8C268", NegativesHost.CssColor(System.Windows.Media.Color.FromRgb(0xE8, 0xC2, 0x68)));
+    }
+
+    [Fact]
     public void ThemeVariablesUseTheArgosResourcesAndFallBackWhenMissing()
     {
-        var dark = NegativesHost.ThemeVariables(true, _ => null, "Segoe UI");
-        Assert.Equal("#e0a030", dark["--aviso"]);
-        Assert.Equal("Segoe UI", dark["--f-prosa"]);
+        var dark = NegativesHost.ThemeVariables(true, _ => null);
+        Assert.Equal("#F0B48A", dark["--aviso"]);
+        Assert.Equal("#0A0C12", dark["--sobre-naranja"]);
 
         var light = NegativesHost.ThemeVariables(false,
-            key => key == "Argos.Brush.Accent" ? "#E64500" : null,
-            "Segoe UI");
+            key => key == "Argos.Brush.Accent" ? "#E64500" : null);
         Assert.Equal("#E64500", light["--naranja"]);
-        Assert.Equal("#9a6200", light["--aviso"]);
+        Assert.Equal("#7A5A10", light["--naranja-texto"]);
+        Assert.Equal("#8A3F08", light["--aviso"]);
     }
 
     [Fact]

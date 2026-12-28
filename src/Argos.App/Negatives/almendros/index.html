@@ -20,6 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090a0b'/%3E%3Crect x='11' y='4' width='16' height='24' fill='%23ff5b14'/%3E%3Cg fill='%23ff5b14'%3E%3Crect x='4' y='5' width='4' height='3'/%3E%3Crect x='4' y='11' width='4' height='3'/%3E%3Crect x='4' y='17' width='4' height='3'/%3E%3Crect x='4' y='23' width='4' height='3'/%3E%3C/g%3E%3C/svg%3E">
 <style>
+/* Tipografía de Argos: la aplicación copia los ficheros junto a la página. */
+@font-face{font-family:Geist; font-weight:400; src:url("fuentes/Geist-Regular.ttf")}
+@font-face{font-family:Geist; font-weight:500; src:url("fuentes/Geist-Medium.ttf")}
+@font-face{font-family:Geist; font-weight:700; src:url("fuentes/Geist-Bold.ttf")}
 /* ═══════════════════════════════════════════════════════════════════
    ALMENDROS · lenguaje visual — «la tira»
    · La página es una tira de película: lomo perforado fijo a la izquierda
@@ -38,22 +42,22 @@
   --negro:#090a0b; --carbon:#101214; --panel:#15181a;
   --linea:#1f2427; --linea2:#333a3f;
   --texto:#eef1f2; --texto2:#8d979c; --texto3:#5c666b;
-  --naranja:#ff5b14; --naranja2:#8c3208;
+  --naranja:#ff5b14; --naranja-texto:var(--naranja); --naranja2:#8c3208;
   --aviso:#e0a030;
   --c-Cargado:#2fbfa8; --c-Revelar:#ff5b14; --c-Revelando:#9b6bf5;
   --c-Revelado:#2e8fff; --c-Recogido:#e8b62c; --c-Escaneado:#3fbf5f;
   --c-Archivado:#5a6169;
   --rojo:#ff4d3d;
-  --f-cond:Bahnschrift,"Arial Narrow","Helvetica Neue Condensed","Franklin Gothic Medium",Impact,sans-serif;
-  --f-mono:"Cascadia Mono","SF Mono",Consolas,"Roboto Mono","DejaVu Sans Mono",monospace;
-  --f-prosa:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --sobre-naranja:#0a0c12;
+  --f-prosa:Geist,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --f-cond:var(--f-prosa); --f-mono:var(--f-prosa);
   --lomo:56px;
 }
 :root[data-tema="claro"]{
   --negro:#fbfaf8; --carbon:#f2f0ec; --panel:#ffffff;
   --linea:#dcd8d1; --linea2:#b3aca1;
   --texto:#14161a; --texto2:#5d646a; --texto3:#8b9299;
-  --naranja:#e64500; --naranja2:#ffb491;
+  --naranja:#e64500; --naranja-texto:var(--naranja); --naranja2:#ffb491;
   --aviso:#9a6200;
   --c-Cargado:#00786a; --c-Revelar:#e64500; --c-Revelando:#6a3fd4;
   --c-Revelado:#0a63c4; --c-Recogido:#9a7205; --c-Escaneado:#1f7d3c;
@@ -62,7 +66,8 @@
 }
 
 *{box-sizing:border-box; margin:0; padding:0; border-radius:0}
-html{background:var(--negro)}
+html{background:var(--negro); color-scheme:dark; scrollbar-color:var(--linea2) transparent}
+html[data-tema="claro"]{color-scheme:light}
 body{
   background:var(--negro); color:var(--texto);
   font:14px/1.5 var(--f-mono);
@@ -73,7 +78,7 @@ body.en-argos{font:14px/1.5 var(--f-prosa)}
 body.en-argos #lomo{display:none}
 body.en-argos #conexion{display:none !important}
 ::selection{background:var(--naranja); color:#000}
-a{color:var(--naranja)}
+a{color:var(--naranja-texto)}
 
 /* ── el lomo: canto perforado de la película ────────────────────── */
 #lomo{
@@ -89,8 +94,7 @@ a{color:var(--naranja)}
 }
 #lomo .rotulo{
   writing-mode:vertical-rl; transform:rotate(180deg);
-  font:700 11px/1 var(--f-cond); font-stretch:75%;
-  letter-spacing:.42em; text-transform:uppercase; color:var(--naranja);
+  font:700 12px/1 var(--f-cond); color:var(--naranja-texto);
   white-space:nowrap; user-select:none; margin:0;
 }
 #lomo .rotulo em{font-style:normal; color:var(--texto3)}
@@ -107,23 +111,23 @@ a{color:var(--naranja)}
 .busca .pre{font:12px/1 var(--f-mono); color:var(--texto3); flex:none}
 .busca input{
   flex:1; min-width:0; background:none; border:none; color:var(--texto);
-  font:15px/1.4 var(--f-mono); outline:none; padding:2px 0;
+  font:16px/1.4 var(--f-mono); outline:none; padding:2px 0;
 }
 .busca input::placeholder{color:var(--texto3)}
-.busca:focus-within .pre{color:var(--naranja)}
+.busca:focus-within .pre{color:var(--naranja-texto)}
 .cima-der{display:flex; align-items:center; gap:10px; position:relative}
 
 button{
   background:none; color:var(--texto); border:1px solid var(--linea2);
-  padding:6px 12px; font:13px/1.35 var(--f-mono); cursor:pointer;
+  padding:6px 12px; font:14px/1.35 var(--f-mono); cursor:pointer;
   transition:color .12s, border-color .12s, background .12s;
 }
 button:hover{border-color:var(--texto2)}
 button:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--naranja); outline-offset:2px}
 button.primario{
-  background:var(--naranja); border-color:var(--naranja); color:#0a0500;
-  font:700 12px/1.35 var(--f-cond); letter-spacing:.13em; text-transform:uppercase;
+  background:var(--naranja); border-color:var(--naranja); color:var(--sobre-naranja);
+  font:700 12px/1.35 var(--f-cond);
   padding:8px 15px;
 }
 button.primario:hover{filter:brightness(1.12)}
@@ -134,31 +138,31 @@ button.peligro:hover{border-color:var(--rojo)}
 
 .estado-linea{
   display:flex; gap:18px; align-items:baseline; flex-wrap:wrap;
-  padding:9px 0; font:11.5px/1.4 var(--f-mono); color:var(--texto3);
+  padding:9px 0; font:12px/1.4 var(--f-mono); color:var(--texto3);
 }
-.est-ok{color:#4f9d63} .est-guardando{color:var(--texto2)} .est-aviso{color:var(--naranja)}
+.est-ok{color:#4f9d63} .est-guardando{color:var(--texto2)} .est-aviso{color:var(--naranja-texto)}
 .estado-linea .dato{border:none; padding:0; background:none; color:var(--texto3);
   font:inherit; cursor:pointer}
 .estado-linea .dato:hover{color:var(--texto2)}
-.estado-linea .dato.on{color:var(--naranja)}
+.estado-linea .dato.on{color:var(--naranja-texto)}
 
 /* ── cámaras: índice impreso separado por barras ────────────────── */
 .camaras{display:flex; flex-wrap:wrap; align-items:center; padding:12px 0 4px; gap:0}
 .camaras button{
-  border:none; padding:4px 0; color:var(--texto2); font:13.5px/1.4 var(--f-mono);
+  border:none; padding:4px 0; color:var(--texto2); font:14px/1.4 var(--f-mono);
 }
 .camaras button:hover{color:var(--texto)}
-.camaras button.on{color:var(--naranja)}
-.camaras .barra{color:var(--linea2); padding:0 9px; user-select:none; font-size:13px}
+.camaras button.on{color:var(--naranja-texto)}
+.camaras .barra{color:var(--linea2); padding:0 9px; user-select:none; font-size:14px}
 .camaras .quita{margin-left:6px; color:var(--texto3); opacity:0; transition:opacity .12s}
 .camaras button:hover .quita{opacity:1}
 .camaras .quita:hover{color:var(--rojo)}
 @media (hover:none){ .camaras .quita{opacity:.6} }
 .camaras .anadir{margin-left:16px; color:var(--texto3); border:1px solid var(--linea); padding:3px 9px; font-size:12px}
-.camaras .anadir:hover{color:var(--naranja); border-color:var(--naranja2)}
+.camaras .anadir:hover{color:var(--naranja-texto); border-color:var(--naranja2)}
 .cam-nueva{
   margin-left:16px; background:var(--carbon); border:1px solid var(--naranja);
-  color:var(--texto); padding:3px 9px; font:13px var(--f-mono); outline:none; width:160px;
+  color:var(--texto); padding:3px 9px; font:14px var(--f-mono); outline:none; width:160px;
 }
 
 /* ── la vía: leyenda + filtro + recuento por fase ───────────────── */
@@ -171,7 +175,7 @@ button.peligro:hover{border-color:var(--rojo)}
   display:flex; flex-direction:column; align-items:center; gap:0; background:none;
 }
 .parada .cuenta{
-  font:15px/22px var(--f-mono); color:var(--texto2); font-variant-numeric:tabular-nums;
+  font:16px/22px var(--f-mono); color:var(--texto2); font-variant-numeric:tabular-nums;
 }
 .parada.vacia .cuenta{color:var(--texto3); opacity:.45}
 .parada .riel{display:block; width:100%; height:14px; position:relative}
@@ -186,7 +190,7 @@ button.peligro:hover{border-color:var(--rojo)}
 }
 .parada.vacia .marca{background:var(--negro); box-shadow:inset 0 0 0 1px var(--linea2)}
 .parada .nombre{
-  font:700 10px/1.4 var(--f-cond); letter-spacing:.13em; text-transform:uppercase;
+  font:700 12px/1.4 var(--f-cond);
   color:var(--texto3); margin-top:7px; white-space:nowrap;
 }
 .parada:hover .nombre{color:var(--texto2)}
@@ -214,11 +218,10 @@ button.peligro:hover{border-color:var(--rojo)}
   border-bottom:5px solid var(--texto); padding-bottom:2px;
 }
 .grupo-cab h2{
-  font:700 34px/.92 var(--f-cond); font-stretch:75%; letter-spacing:-.005em;
-  text-transform:uppercase; color:var(--texto);
+  font:700 34px/.92 var(--f-cond); color:var(--texto);
 }
 .grupo-cab .cuenta{
-  font:11px/1.6 var(--f-mono); color:var(--texto3); white-space:nowrap;
+  font:12px/1.6 var(--f-mono); color:var(--texto3); white-space:nowrap;
   font-variant-numeric:tabular-nums; padding-bottom:4px;
 }
 
@@ -241,36 +244,46 @@ body.en-argos .carrete{
   grid-template-columns:196px 156px minmax(150px,1fr) 152px 176px minmax(170px,1.35fr);
 }
 
+/* alta al final de cada cámara: alineada con los códigos, sin aspecto de carrete */
+.fila-nuevo{padding:10px 0 0 20px}
+.fila-nuevo button{
+  width:26px; height:26px; padding:0; border:1px solid var(--linea2);
+  color:var(--texto2); font:16px/1 var(--f-mono); text-align:center;
+}
+.fila-nuevo button:hover, .fila-nuevo button:focus-visible{color:var(--naranja-texto); border-color:var(--naranja)}
+
 .codigo{
-  font:700 21px/1 var(--f-cond); font-stretch:87.5%; letter-spacing:.005em;
+  font:700 20px/1 var(--f-cond);
   color:var(--texto); display:block;
 }
 .bajo-codigo{
-  display:block; font:10.5px/1.7 var(--f-mono); color:var(--texto3); margin-top:5px;
+  display:block; font:12px/1.7 var(--f-mono); color:var(--texto3); margin-top:5px;
   font-variant-numeric:tabular-nums;
 }
 .col-fotos{display:flex; flex-direction:column; gap:4px; min-width:0; overflow:hidden}
 .tira-mini{display:flex; gap:2px; cursor:pointer; align-self:flex-start; max-width:100%; overflow:hidden}
 .tira-mini img{width:36px; height:24px; flex:none; object-fit:cover; border:1px solid var(--linea); display:block}
-.recuento-fotos{font:11px/1.4 var(--f-mono); color:var(--texto2); cursor:pointer; align-self:flex-start}
-.recuento-fotos:hover{color:var(--naranja)}
-.sin-carpeta{font:700 9.5px/1.2 var(--f-cond); letter-spacing:.1em; text-transform:uppercase;
+.recuento-fotos{font:12px/1.4 var(--f-mono); color:var(--texto2); cursor:pointer; align-self:flex-start}
+.recuento-fotos:hover{color:var(--naranja-texto)}
+.sin-carpeta{font:700 12px/1.2 var(--f-cond);
   color:var(--aviso); border:1px solid var(--aviso); padding:2px 5px; align-self:flex-start}
-.aun-sin{font:11px/1.4 var(--f-mono); color:var(--texto3); align-self:flex-start}
-.carpeta-vacia{font:11px/1.4 var(--f-mono); color:var(--aviso); align-self:flex-start}
-.peli{font:13.5px/1.45 var(--f-mono); color:var(--texto)}
-.iso{color:var(--naranja); margin-left:8px; font-size:12px}
+.aun-sin{font:12px/1.4 var(--f-mono); color:var(--texto3); align-self:flex-start}
+.carpeta-vacia{font:12px/1.4 var(--f-mono); color:var(--aviso); align-self:flex-start}
+.peli{font:14px/1.45 var(--f-mono); color:var(--texto)}
+.iso{color:var(--naranja-texto); margin-left:8px; font-size:12px}
 .etiqueta{
   display:inline-block; background:var(--tono); color:#08090a;
-  font:700 9.5px/1 var(--f-cond); letter-spacing:.13em; text-transform:uppercase;
+  font:700 12px/1 var(--f-cond);
   padding:5px 8px; white-space:nowrap; cursor:pointer;
 }
 :root[data-tema="claro"] .etiqueta{color:#fff}
 .etiqueta .flecha{opacity:0; display:inline-block; width:0; transition:opacity .15s, width .15s}
 .carrete:hover .etiqueta .flecha{opacity:.75; width:10px}
-.etiqueta.late{animation:respira 5.5s ease-in-out infinite}
-.receta{display:block; font:10.5px/1.6 var(--f-mono); color:var(--texto3); margin-top:7px}
-.fechas{font:11.5px/1.7 var(--f-mono); color:var(--texto3); font-variant-numeric:tabular-nums}
+.etiqueta.late{animation:respira-texto 5.5s ease-in-out infinite}
+/* La etiqueta lleva texto: late menos que la marca para que siempre se lea. */
+@keyframes respira-texto{0%,100%{opacity:.8} 50%{opacity:1}}
+.receta{display:block; font:12px/1.6 var(--f-mono); color:var(--texto3); margin-top:7px}
+.fechas{font:12px/1.7 var(--f-mono); color:var(--texto3); font-variant-numeric:tabular-nums}
 .fechas b{color:var(--texto2); font-weight:400}
 .fechas .flecha{color:var(--linea2); padding:0 4px}
 .notas{
@@ -279,7 +292,7 @@ body.en-argos .carrete{
 }
 .marcas{margin-right:8px; color:var(--texto3); white-space:nowrap}
 .marcas a{color:var(--texto3); text-decoration:none}
-.marcas a:hover{color:var(--naranja)}
+.marcas a:hover{color:var(--naranja-texto)}
 @media (prefers-reduced-motion:reduce){
   .etiqueta.late, .parada.late .marca{animation:none; opacity:1}
 }
@@ -288,16 +301,16 @@ body.en-argos .carrete{
 #vacio{padding:90px 0 60px; max-width:520px}
 #vacio[hidden]{display:none}
 #vacio .cero{
-  font:700 96px/.8 var(--f-cond); font-stretch:75%; color:transparent;
-  -webkit-text-stroke:2px var(--linea2); letter-spacing:-.02em; margin-bottom:26px;
+  font:700 96px/.8 var(--f-cond); color:transparent;
+  -webkit-text-stroke:2px var(--linea2); margin-bottom:26px;
 }
-#vacio h3{font:700 21px/1.2 var(--f-cond); font-stretch:87.5%; text-transform:uppercase; margin-bottom:12px}
-#vacio p{font:13.5px/1.75 var(--f-mono); color:var(--texto3)}
+#vacio h3{font:700 20px/1.2 var(--f-cond); margin-bottom:12px}
+#vacio p{font:14px/1.75 var(--f-mono); color:var(--texto3)}
 
 footer{
   margin-top:60px; padding-top:14px; border-top:1px solid var(--linea);
   display:flex; gap:18px; flex-wrap:wrap;
-  font:10.5px/1.6 var(--f-mono); color:var(--texto3);
+  font:12px/1.6 var(--f-mono); color:var(--texto3);
 }
 
 /* ── menú: panel de canto vivo ──────────────────────────────────── */
@@ -307,38 +320,39 @@ footer{
   padding:6px; text-align:left;
 }
 #menu[hidden]{display:none}
-#menu .sec{font:10.5px/1 var(--f-mono); color:var(--texto3); padding:12px 10px 6px}
+#menu .sec{font:12px/1 var(--f-mono); color:var(--texto3); padding:12px 10px 6px}
 #menu button.item{
   display:block; width:100%; text-align:left; border:none; padding:8px 10px;
-  font:13px/1.4 var(--f-mono); color:var(--texto);
+  font:14px/1.4 var(--f-mono); color:var(--texto);
 }
-#menu button.item:hover{background:var(--carbon); color:var(--naranja)}
+#menu button.item:hover{background:var(--carbon); color:var(--naranja-texto)}
 #menu hr{border:none; border-top:1px solid var(--linea); margin:5px 0}
 .segmento{display:flex; gap:0; padding:2px 10px 8px}
 .segmento button{
   flex:1; border:1px solid var(--linea2); border-right-width:0; padding:6px 4px;
-  font:700 10px/1.2 var(--f-cond); letter-spacing:.13em; text-transform:uppercase;
+  font:700 12px/1.2 var(--f-cond);
   color:var(--texto3);
 }
 .segmento button:last-child{border-right-width:1px}
-.segmento button.on{background:var(--naranja); border-color:var(--naranja); color:#0a0500}
+.segmento button.on{background:var(--naranja); border-color:var(--naranja); color:var(--sobre-naranja)}
 
-/* ── cajón lateral (la ficha) ───────────────────────────────────── */
+/* ── ventana central (la ficha) ─────────────────────────────────── */
 .velo{
-  position:fixed; inset:0; background:rgba(0,0,0,.55); display:none;
-  justify-content:flex-end; z-index:40;
+  position:fixed; inset:0; background:rgba(0,0,0,.72); display:none;
+  align-items:center; justify-content:center; padding:20px; z-index:40;
 }
-:root[data-tema="claro"] .velo{background:rgba(30,26,20,.34)}
+:root[data-tema="claro"] .velo{background:rgba(30,26,20,.52)}
 .velo.abierto{display:flex}
 .ficha{
-  width:min(500px,100%); height:100%; background:var(--carbon);
-  border-left:3px solid var(--naranja); display:flex; flex-direction:column;
+  width:min(640px,100%); max-height:min(860px,100%); background:var(--carbon);
+  border:1px solid var(--linea2); border-top:3px solid var(--naranja);
+  display:flex; flex-direction:column;
 }
 .ficha-cab{padding:22px 26px 16px; border-bottom:1px solid var(--linea2)}
 .ficha-cab .fila1{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
-.ficha-cab h3{font:700 27px/1 var(--f-cond); font-stretch:87.5%; text-transform:uppercase}
-.ficha-cab .sub{font:11.5px/1.6 var(--f-mono); color:var(--texto3); margin-top:8px}
-.ficha-cuerpo{padding:6px 26px 26px; overflow-y:auto; flex:1}
+.ficha-cab h3{font:700 27px/1 var(--f-cond);}
+.ficha-cab .sub{font:12px/1.6 var(--f-mono); color:var(--texto3); margin-top:8px}
+.ficha-cuerpo{padding:6px 26px 26px; overflow-y:auto; flex:1; overscroll-behavior:contain}
 .ficha-pie{
   display:flex; justify-content:space-between; align-items:center; gap:12px;
   padding:14px 26px; border-top:1px solid var(--linea2);
@@ -350,39 +364,39 @@ footer{
   padding-bottom:5px; border-bottom:2px solid var(--linea2);
   font:12px/1.4 var(--f-mono); color:var(--texto2);
 }
-.apartado .n{color:var(--naranja)}
+.apartado .n{color:var(--naranja-texto)}
 .apartado:first-child{margin-top:10px}
 .apartado .flujo-sel{display:flex; margin-left:auto}
 .flujo-sel button{
   border:1px solid var(--linea2); border-right-width:0; padding:3px 10px;
-  font:700 9.5px/1.4 var(--f-cond); letter-spacing:.12em; text-transform:uppercase;
+  font:700 12px/1.4 var(--f-cond);
   color:var(--texto3);
 }
 .flujo-sel button:last-child{border-right-width:1px}
-.flujo-sel button.on{background:var(--naranja); border-color:var(--naranja); color:#0a0500}
+.flujo-sel button.on{background:var(--naranja); border-color:var(--naranja); color:var(--sobre-naranja)}
 
 .campo{
   display:grid; grid-template-columns:104px 1fr; align-items:baseline; gap:14px;
   padding:8px 0; border-bottom:1px solid var(--linea);
 }
-.campo label{font:11.5px/1.6 var(--f-mono); color:var(--texto3)}
+.campo label{font:12px/1.6 var(--f-mono); color:var(--texto3)}
 .campo input, .campo select{
-  background:none; border:none; color:var(--texto); font:13.5px/1.6 var(--f-mono);
+  background:none; border:none; color:var(--texto); font:14px/1.6 var(--f-mono);
   outline:none; padding:0; width:100%; min-width:0;
 }
 .campo input::placeholder, .campo textarea::placeholder{color:var(--texto3); opacity:1}
 .campo select{color:var(--texto); cursor:pointer}
 .campo:focus-within{border-bottom-color:var(--naranja)}
-.campo:focus-within label{color:var(--naranja)}
+.campo:focus-within label{color:var(--naranja-texto)}
 .campo .conbtn{display:flex; align-items:baseline; gap:8px}
 .campo .conbtn input{flex:1}
-.hoy{border:none; color:var(--texto3); padding:1px 3px; font:11px/1.4 var(--f-mono); flex:none}
-.hoy:hover{color:var(--naranja); border-color:transparent}
+.hoy{border:none; color:var(--texto3); padding:1px 3px; font:12px/1.4 var(--f-mono); flex:none}
+.hoy:hover{color:var(--naranja-texto); border-color:transparent}
 .campo.bloque{display:block}
 .campo.bloque label{display:block; margin-bottom:7px}
 .campo textarea{
   width:100%; background:var(--negro); border:1px solid var(--linea2); color:var(--texto);
-  font:13px/1.65 var(--f-mono); padding:10px 11px; outline:none; resize:vertical; min-height:96px;
+  font:14px/1.65 var(--f-mono); padding:10px 11px; outline:none; resize:vertical; min-height:96px;
 }
 .campo textarea:focus{border-color:var(--naranja)}
 .campo[hidden]{display:none}
@@ -391,50 +405,49 @@ button[hidden]{display:none}
 .grupo-campos[hidden]{display:none}
 .argos-acciones{display:flex; flex-direction:column; gap:8px; padding:8px 0}
 .argos-acciones button{text-align:left; padding:7px 10px}
-.argos-acciones .primario{color:#0a0500}
+.argos-acciones .primario{color:var(--sobre-naranja)}
 .lista-fechas{max-height:min(45vh,320px); overflow-y:auto; margin-top:10px}
 .linea-fecha{display:flex; justify-content:space-between; gap:12px; padding:4px 0;
-  border-bottom:1px solid var(--linea); font:11.5px/1.5 var(--f-mono); color:var(--texto2)}
+  border-bottom:1px solid var(--linea); font:12px/1.5 var(--f-mono); color:var(--texto2)}
 .linea-fecha .fecha-antes{color:var(--texto3); white-space:nowrap}
-.nota-codigo{font:11px/1.6 var(--f-mono); color:var(--texto3); margin:-4px 0 8px 118px}
+.nota-codigo{font:12px/1.6 var(--f-mono); color:var(--texto3); margin:-4px 0 8px 118px}
 .nota-codigo[hidden]{display:none}
-.ruta-carpeta{font:12.5px/1.5 var(--f-mono); color:var(--texto2); word-break:break-word}
-.ver-fotos, .enlazar-carpeta{margin-left:9px; color:var(--naranja); border-color:var(--naranja2)}
-.aviso-fotos{font:11px/1.5 var(--f-mono); color:var(--aviso); margin-top:5px}
+.ruta-carpeta{font:14px/1.5 var(--f-mono); color:var(--texto2); word-break:break-word}
+.ver-fotos, .enlazar-carpeta{margin-left:9px; color:var(--naranja-texto); border-color:var(--naranja2)}
+.aviso-fotos{font:12px/1.5 var(--f-mono); color:var(--aviso); margin-top:5px}
 .lista-carpetas{display:flex; flex-direction:column; gap:2px; max-height:min(60vh,460px); overflow-y:auto}
 .carpeta-opcion{display:flex; align-items:center; gap:9px; width:100%; text-align:left;
   border:1px solid var(--linea); padding:6px; background:none; color:var(--texto)}
 .carpeta-opcion:hover{border-color:var(--linea2); background:var(--carbon)}
 .carpeta-opcion img, .carpeta-opcion .sin-mini{width:48px; height:32px; object-fit:cover;
   border:1px solid var(--linea); flex:none; display:block}
-.nombre-carpeta{flex:1; font:13px/1.4 var(--f-mono); min-width:0; overflow:hidden; text-overflow:ellipsis}
-.cuenta-carpeta{font:11px/1.4 var(--f-mono); color:var(--texto3); white-space:nowrap}
-.parecida{font:9.5px/1 var(--f-cond); letter-spacing:.12em; text-transform:uppercase;
+.nombre-carpeta{flex:1; font:14px/1.4 var(--f-mono); min-width:0; overflow:hidden; text-overflow:ellipsis}
+.cuenta-carpeta{font:12px/1.4 var(--f-mono); color:var(--texto3); white-space:nowrap}
+.parecida{font:12px/1 var(--f-cond);
   color:var(--aviso); border:1px solid var(--aviso); padding:2px 5px; white-space:nowrap}
 .bloque-rev{margin-bottom:18px}
-.bloque-rev h4{font:700 14px/1.3 var(--f-cond); text-transform:uppercase; color:var(--texto2);
+.bloque-rev h4{font:700 14px/1.3 var(--f-cond); color:var(--texto2);
   margin-bottom:7px}
 .linea-rev{padding:5px 0; border-bottom:1px solid var(--linea); font:12px/1.5 var(--f-mono);
   color:var(--texto2); text-align:left; width:100%; background:none; border-left:none;
   border-right:none; border-top:none}
 button.linea-rev{cursor:pointer}
 button.linea-rev:hover{color:var(--texto)}
-.linea-rev button{border-color:var(--naranja2); color:var(--naranja); margin-left:7px}
+.linea-rev button{border-color:var(--naranja2); color:var(--naranja-texto); margin-left:7px}
 
 /* ── hoja auxiliar ──────────────────────────────────────────────── */
-.velo.centro{align-items:center; justify-content:center; padding:20px}
 .hoja{
   background:var(--panel); border:1px solid var(--linea2); border-top:3px solid var(--naranja);
   width:min(430px,100%); padding:26px 28px;
 }
-.hoja h3{font:700 19px/1.2 var(--f-cond); text-transform:uppercase; margin-bottom:20px}
+.hoja h3{font:700 20px/1.2 var(--f-cond); margin-bottom:20px}
 .hoja dl{display:grid; grid-template-columns:auto 1fr; gap:10px 16px; align-items:center}
 .hoja dt{
-  font:12px/1 var(--f-mono); color:var(--naranja); border:1px solid var(--linea2);
+  font:12px/1 var(--f-mono); color:var(--naranja-texto); border:1px solid var(--linea2);
   padding:5px 8px; text-align:center;
 }
-.hoja dd{font:13px/1.5 var(--f-mono); color:var(--texto2)}
-.hoja p{font:13.5px/1.75 var(--f-prosa); color:var(--texto2); margin-bottom:14px}
+.hoja dd{font:14px/1.5 var(--f-mono); color:var(--texto2)}
+.hoja p{font:14px/1.75 var(--f-prosa); color:var(--texto2); margin-bottom:14px}
 .hoja .fin{display:flex; justify-content:flex-end; margin-top:24px}
 
 /* ── conexión ───────────────────────────────────────────────────── */
@@ -445,57 +458,55 @@ button.linea-rev:hover{color:var(--texto)}
 #conexion[hidden]{display:none}
 .tarjeta{max-width:520px}
 .tarjeta .cabecera{
-  font:700 46px/.9 var(--f-cond); font-stretch:75%; letter-spacing:.02em;
-  text-transform:uppercase; color:var(--naranja); margin-bottom:6px;
+  font:700 46px/.9 var(--f-cond); color:var(--naranja-texto); margin-bottom:6px;
 }
 .tarjeta .lema{
-  font:11px/1.6 var(--f-mono); color:var(--texto3); letter-spacing:.12em;
-  text-transform:uppercase; margin-bottom:30px; padding-bottom:22px;
+  font:12px/1.6 var(--f-mono); color:var(--texto3); margin-bottom:30px; padding-bottom:22px;
   border-bottom:2px solid var(--linea2);
 }
 .tarjeta p{font:14px/1.8 var(--f-prosa); color:var(--texto2); margin-bottom:26px}
 .tarjeta p b{color:var(--texto)}
 .tarjeta .mini{font:12px/1.6 var(--f-mono); color:var(--texto3); margin:18px 0 0}
 .tarjeta input{
-  width:100%; background:var(--carbon); border:1px solid var(--linea2); color:var(--naranja);
-  padding:10px 12px; font:13px/1.5 var(--f-mono); margin:14px 0;
+  width:100%; background:var(--carbon); border:1px solid var(--linea2); color:var(--naranja-texto);
+  padding:10px 12px; font:14px/1.5 var(--f-mono); margin:14px 0;
 }
 .tarjeta .saltar{
   display:inline-block; margin-top:24px; font:12px/1.5 var(--f-mono); color:var(--texto3);
   cursor:pointer; border-bottom:1px dotted var(--texto3);
 }
-.tarjeta .saltar:hover{color:var(--naranja); border-bottom-color:var(--naranja)}
-.tarjeta .pie-ver{margin-top:40px; font:10.5px/1 var(--f-mono); color:var(--texto3)}
+.tarjeta .saltar:hover{color:var(--naranja-texto); border-bottom-color:var(--naranja)}
+.tarjeta .pie-ver{margin-top:40px; font:12px/1 var(--f-mono); color:var(--texto3)}
 .botonera{display:flex; gap:10px; flex-wrap:wrap}
 
 /* ── aviso y nota ───────────────────────────────────────────────── */
 #aviso{
   display:flex; gap:14px; align-items:center; justify-content:space-between;
   border-left:5px solid var(--naranja); background:var(--carbon);
-  padding:12px 15px; margin:16px 0 0; font:12.5px/1.5 var(--f-mono); color:var(--texto);
+  padding:12px 15px; margin:16px 0 0; font:14px/1.5 var(--f-mono); color:var(--texto);
 }
 #aviso[hidden]{display:none}
 #aviso .txt{flex:1}
-#aviso button{flex:none; border-color:var(--naranja2); color:var(--naranja); font-size:12px}
+#aviso button{flex:none; border-color:var(--naranja2); color:var(--naranja-texto); font-size:12px}
 #aviso button:hover{border-color:var(--naranja)}
 #nota{
   position:fixed; left:calc(var(--lomo) + 26px); bottom:0; z-index:60;
   background:var(--texto); color:var(--negro); padding:11px 14px;
-  font:12.5px/1.4 var(--f-mono); display:flex; align-items:center; gap:16px;
+  font:14px/1.4 var(--f-mono); display:flex; align-items:center; gap:16px;
   transform:translateY(101%); transition:transform .18s ease; pointer-events:none;
 }
 #nota.visible{transform:translateY(0); pointer-events:auto}
 #nota button{
   border:1px solid var(--negro); color:var(--negro); padding:4px 9px;
-  font:700 10px/1.2 var(--f-cond); letter-spacing:.12em; text-transform:uppercase;
+  font:700 12px/1.2 var(--f-cond);
 }
 #nota button:hover{background:var(--negro); color:var(--texto)}
 #nota button[hidden]{display:none}
 
 /* ── pruebas ────────────────────────────────────────────────────── */
-#pruebas{padding:34px 0 34px 26px; font:13px/1.8 var(--f-mono)}
+#pruebas{padding:34px 0 34px 26px; font:14px/1.8 var(--f-mono)}
 #pruebas .ok{color:#4f9d63} #pruebas .mal{color:var(--rojo)}
-#pruebas h2{font:700 26px/1 var(--f-cond); text-transform:uppercase; margin-bottom:20px; color:var(--naranja)}
+#pruebas h2{font:700 20px/1 var(--f-cond); margin-bottom:20px; color:var(--naranja-texto)}
 
 /* ── pantallas estrechas ────────────────────────────────────────── */
 @media (max-width:900px){
@@ -506,6 +517,7 @@ button.linea-rev:hover{color:var(--texto)}
     grid-template-columns:1fr auto; gap:6px 14px; padding:14px 0 14px 16px;
     align-items:start;
   }
+  .fila-nuevo{padding-left:16px}
   .carrete::before{left:-18px; width:6px}
   .carrete:hover::before{left:-18px; width:10px}
   .col-codigo{grid-column:1; grid-row:1}
@@ -514,7 +526,7 @@ button.linea-rev:hover{color:var(--texto)}
   .col-peli{grid-column:1 / -1; grid-row:2}
   .fechas{grid-column:1 / -1; grid-row:3}
   .notas{grid-column:1 / -1; grid-row:4}
-  .grupo-cab h2{font-size:25px}
+  .grupo-cab h2{font-size:20px}
   .campo{grid-template-columns:92px 1fr}
   #conexion{padding-left:46px}
   .tarjeta .cabecera{font-size:34px}
@@ -523,8 +535,8 @@ button.linea-rev:hover{color:var(--texto)}
 
 /* ── impresión: registro de laboratorio ─────────────────────────── */
 @media print{
-  #lomo, .cima, .camaras, .via, .mando, footer, #aviso, #nota, .estado-linea{display:none !important}
-  body{background:#fff; color:#000; padding:0; font-size:10.5px}
+  #lomo, .cima, .camaras, .via, .mando, .fila-nuevo, footer, #aviso, #nota, .estado-linea{display:none !important}
+  body{background:#fff; color:#000; padding:0; font-size:12px}
   #lienzo{max-width:none; padding:0}
   .grupo-cab{border-bottom-color:#000}
   .grupo-cab h2{color:#000; font-size:20px}
@@ -652,7 +664,7 @@ button.linea-rev:hover{color:var(--texto)}
   </div>
 </div>
 
-<div class="velo centro" id="velo-hoja">
+<div class="velo" id="velo-hoja">
   <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-tit">
     <h3 id="hoja-tit"></h3>
     <div id="hoja-cuerpo"></div>
@@ -760,6 +772,7 @@ const TXT = {
   faltaCodigo:'Ponle un código al carrete', hechoGuardado:'Guardado', hechoEliminado:'Eliminado', deshacer:'Deshacer',
   avanzado:(c,e)=>`${c}: ${e.toLowerCase()}`, pasarA:e=>`Pasar a ${e.toLowerCase()}`,
   camAnadida:n=>`Cámara ${n} añadida`, camQuitada:n=>`Cámara ${n} quitada`, camYaEsta:'Esa cámara ya está',
+  nuevoEnCamara:c=>`Nuevo carrete en ${c}`,
   nuevaCamara:'nombre de la cámara', anadirCamara:'+ cámara', quitarCamara:'Quitar esta cámara',
   mCarpeta:'carpeta', mDatos:'tus datos',
   mCambiarCarpeta:'Cambiar de carpeta…', mConectar:'Conectar con una carpeta…',
@@ -782,9 +795,9 @@ const TXT = {
   acercaTxt:'Un cuaderno para los carretes que pasan por tus cámaras: qué película, cuándo la cargaste, dónde está ahora, cómo la revelaste.<br><br>Todo vive en un único archivo dentro de tu carpeta. Sin cuentas, sin servidores, sin cuotas. Nada sale de tu ordenador.',
   copiaHecha:'Copia descargada', csvHecho:'Hoja de cálculo descargada',
   importado:(a,m)=>[a?`${a} ${a===1?'carrete añadido':'carretes añadidos'}`:'',
-                    m?`${m} ${m===1?'actualizado':'actualizados'}`:''].filter(Boolean).join(' · ') || 'Ya lo tenías todo',
+                    m?`${m} ${m===1?'actualizado':'actualizados'}`:''].filter(Boolean).join(' · ') || 'Sin cambios',
   importadoNada:'Ese archivo no traía carretes',
-  importError:'No he podido leer ese archivo',
+  importError:'No se pudo leer ese archivo',
   enlaceTodos:'todos', enlaceCon:'con fotos', enlaceSin:'sin carpeta',
   nFotos:n=>`${n} ${n===1?'foto':'fotos'}`,
   verFotosTitle:n=>`Ver las ${n} fotos en Carpetas`,
@@ -801,7 +814,7 @@ const TXT = {
   nuevoAviso:c=>`Carrete nuevo: ${c}`, enlazadoAviso:c=>`${c} ya tiene sus fotos`,
   renombradoAviso:(a,c)=>`${a} ahora es ${c} (siguió a su carpeta)`,
   enlazadoCon:c=>`${c} enlazado con su carpeta`,
-  avisoConexion:'No puedo leer los datos de negativos de esta colección: ',
+  avisoConexion:'No se pudieron leer los datos de negativos de esta colección: ',
   conPrimera:'Elige una única vez la carpeta donde vivirán tus carretes. Vale una carpeta nueva y vacía, una del NAS o una que ya sincronices.',
   conRepite:'Confirma el acceso a tu carpeta para seguir guardando donde siempre.',
   conElegir:'Elegir la carpeta', conContinuar:'Continuar',
@@ -813,11 +826,11 @@ const TXT = {
       + '<br><br>1 · Copia esta dirección y pégala en la barra de Brave:'
       + '<input id="con-dir" readonly value="__DIR__" onclick="this.select()" aria-label="Dirección del ajuste de Brave">'
       + '2 · En la opción resaltada elige <b>Enabled</b> y pulsa <b>Relaunch</b>.'
-      + '<br>3 · Vuelve a abrir esta página: quedará puesto para siempre.',
+      + '<br>3 · Vuelve a abrir esta página: quedará activado.',
   braveCopiar:'Copiar la dirección', braveCopiada:'Copiada — pégala en la barra de Brave',
-  bienvenidaTit:'Sin carretes todavía', bienvenida:'Añade el primero y empieza el registro. Cada carrete lleva su cámara, su película y su viaje hasta el escáner.',
-  sinResultadosTit:'Nada por aquí', sinResultados:'Ningún carrete encaja con este filtro.',
-  camaraVaciaTit:'Cámara sin estrenar', camaraVacia:n=>`${n} todavía no tiene ningún carrete.`,
+  bienvenidaTit:'Sin carretes todavía', bienvenida:'Añade el primer carrete.',
+  sinResultadosTit:'Sin resultados', sinResultados:'Ningún carrete encaja con este filtro.',
+  camaraVaciaTit:'Cámara sin carretes', camaraVacia:n=>`${n} todavía no tiene ningún carrete.`,
   csv:{codigo:'Código',camara:'Cámara',pelicula:'Película',iso:'Forzado/ISO',formato:'Formato',exposiciones:'Exposiciones',
     estado:'Estado',flujo:'Revelado',laboratorio:'Laboratorio',pedido:'Nº pedido',revelador:'Revelador',dilucion:'Dilución',
     tiempo:'Tiempo',temperatura:'Temperatura',carga:'Cargado el',fin:'Terminado el',revelado:'Revelado el',
@@ -857,6 +870,7 @@ const TXT = {
   faltaCodigo:'Give the roll a code', hechoGuardado:'Saved', hechoEliminado:'Deleted', deshacer:'Undo',
   avanzado:(c,e)=>`${c}: ${e.toLowerCase()}`, pasarA:e=>`Move to ${e.toLowerCase()}`,
   camAnadida:n=>`Camera ${n} added`, camQuitada:n=>`Camera ${n} removed`, camYaEsta:'That camera is already there',
+  nuevoEnCamara:c=>`New roll in ${c}`,
   nuevaCamara:'camera name', anadirCamara:'+ camera', quitarCamara:'Remove this camera',
   mCarpeta:'folder', mDatos:'your data',
   mCambiarCarpeta:'Change folder…', mConectar:'Connect to a folder…',
@@ -877,9 +891,9 @@ const TXT = {
   acercaTxt:'A logbook for the rolls that pass through your cameras: which film, when you loaded it, where it is now, how you developed it.<br><br>Everything lives in a single file inside your folder. No accounts, no servers, no subscriptions. Nothing leaves your computer.',
   copiaHecha:'Copy downloaded', csvHecho:'Spreadsheet downloaded',
   importado:(a,m)=>[a?`${a} ${a===1?'roll added':'rolls added'}`:'',
-                    m?`${m} updated`:''].filter(Boolean).join(' · ') || 'You already had it all',
+                    m?`${m} updated`:''].filter(Boolean).join(' · ') || 'No changes',
   importadoNada:'That file had no rolls in it',
-  importError:'I could not read that file',
+  importError:'That file could not be read',
   enlaceTodos:'all', enlaceCon:'with photos', enlaceSin:'without folder',
   nFotos:n=>`${n} ${n===1?'photo':'photos'}`,
   verFotosTitle:n=>`View the ${n} photos in Folders`,
@@ -896,7 +910,7 @@ const TXT = {
   nuevoAviso:c=>`New roll: ${c}`, enlazadoAviso:c=>`${c} already has its photos`,
   renombradoAviso:(a,c)=>`${a} is now ${c} (it followed its folder)`,
   enlazadoCon:c=>`${c} linked to its folder`,
-  avisoConexion:'I cannot read the negatives data of this collection: ',
+  avisoConexion:'The negatives data of this collection could not be read: ',
   conPrimera:'Choose — just once — the folder where your rolls will live. A new empty folder works, so does one on your NAS or a synced folder.',
   conRepite:'Confirm access to your folder to keep saving where you always do.',
   conElegir:'Choose the folder', conContinuar:'Continue',
@@ -908,11 +922,11 @@ const TXT = {
       + '<br><br>1 · Copy this address and paste it into Brave’s address bar:'
       + '<input id="con-dir" readonly value="__DIR__" onclick="this.select()" aria-label="Brave setting address">'
       + '2 · Set the highlighted option to <b>Enabled</b> and hit <b>Relaunch</b>.'
-      + '<br>3 · Open this page again: it will stick forever.',
+      + '<br>3 · Open this page again: it will stay on.',
   braveCopiar:'Copy the address', braveCopiada:'Copied — paste it into Brave’s address bar',
-  bienvenidaTit:'No rolls yet', bienvenida:'Add the first one and start the log. Each roll carries its camera, its film and its journey to the scanner.',
-  sinResultadosTit:'Nothing here', sinResultados:'No roll matches this filter.',
-  camaraVaciaTit:'Unused camera', camaraVacia:n=>`${n} has no rolls yet.`,
+  bienvenidaTit:'No rolls yet', bienvenida:'Add the first roll.',
+  sinResultadosTit:'No results', sinResultados:'No roll matches this filter.',
+  camaraVaciaTit:'Camera without rolls', camaraVacia:n=>`${n} has no rolls yet.`,
   csv:{codigo:'Code',camara:'Camera',pelicula:'Film',iso:'Push/ISO',formato:'Format',exposiciones:'Exposures',
     estado:'Status',flujo:'Developing',laboratorio:'Lab',pedido:'Order no.',revelador:'Developer',dilucion:'Dilution',
     tiempo:'Time',temperatura:'Temperature',carga:'Loaded on',fin:'Finished on',revelado:'Developed on',
@@ -1468,7 +1482,7 @@ function pinta(){
   }else{
     est.camaras.forEach(c=>{
       const rolls = visto.filter(r=>r.camara===c);
-      if(rolls.length) grupos.push({titulo:c, rolls});
+      if(rolls.length) grupos.push({titulo:c, rolls, camara:c});
     });
   }
 
@@ -1476,7 +1490,7 @@ function pinta(){
     const rolls = g.rolls.slice().sort((a,b)=>a.codigo.localeCompare(b.codigo,'es',{numeric:true}));
     return `<section class="grupo">
       <div class="grupo-cab"><h2>${esc(g.titulo)}</h2><span class="cuenta">${esc(t('nCarretes', rolls.length))}</span></div>
-      ${rolls.map(fila).join('')}
+      ${rolls.map(fila).join('')}${g.camara ? filaNuevo(g.camara) : ''}
     </section>`;
   }).join('');
 
@@ -1495,6 +1509,7 @@ function pinta(){
       };
     }
   });
+  $('lista').querySelectorAll('[data-nuevo-en]').forEach(b=>b.onclick = ()=>abreFicha(null, b.dataset.nuevoEn));
   $('lista').querySelectorAll('[data-abre-carpeta]').forEach(el=>{
     const abrir = ev=>{ ev.preventDefault(); ev.stopPropagation(); abreCarpeta(el.dataset.abreCarpeta); };
     el.onclick = abrir;
@@ -1530,6 +1545,11 @@ function unicos(campo){
   return [...new Set(est.carretes.map(r=>r[campo]).filter(Boolean))].sort(ordenTexto);
 }
 
+/* Botón «+» que cierra la lista de una cámara: abre una ficha nueva con esa cámara puesta. */
+function filaNuevo(camara){
+  const texto = esc(t('nuevoEnCamara', camara));
+  return `<div class="fila-nuevo"><button type="button" data-nuevo-en="${esc(camara)}" title="${texto}" aria-label="${texto}">+</button></div>`;
+}
 function fila(r){
   const tono = `var(--c-${r.estado})`;
   const late = LATEN.includes(r.estado) ? ' late' : '';
@@ -1822,8 +1842,13 @@ function quitaCamara(nombre){
   });
 }
 
-/* ── la ficha (cajón lateral) ────────────────────────────────────── */
+/* ── la ficha (ventana central) ────────────────────────────────────── */
 const fichaAbierta = ()=> $('velo').classList.contains('abierto');
+/* Con la ficha abierta, lo de detrás queda desactivado también para el teclado. */
+function muestraVelo(abierta){
+  $('velo').classList.toggle('abierto', abierta);
+  $('lienzo').inert = abierta;
+}
 let flujoFicha = 'lab', estadoFicha = 'Cargado';
 
 /* El estado vive en `estadoFicha`, no en el desplegable: al cambiar de flujo
@@ -1875,9 +1900,10 @@ document.addEventListener('pointerdown', ()=>{
   resaltadoId = null;
   document.querySelectorAll('.carrete.resaltado').forEach(el=>el.classList.remove('resaltado'));
 }, true);
-function abreFicha(id){
+/* Sin id, ficha nueva: con la cámara indicada o, si no se indica, la del filtro. */
+function abreFicha(id, camara){
   editId = id;
-  const nuevo = {id:'', codigo:'', camara:filtro.camara||'', pelicula:'', iso:'', formato:'', exposiciones:'',
+  const nuevo = {id:'', codigo:'', camara:camara||filtro.camara||'', pelicula:'', iso:'', formato:'', exposiciones:'',
     estado:'Cargado', flujo:est.ajustes.flujo||'lab', laboratorio:'', pedido:'', revelador:'', dilucion:'',
     tiempo:'', temperatura:'', carga:'', fin:'', revelado:'', archivo:'', escaneos:'', notas:''};
   const r = id ? est.carretes.find(x=>x.id===id) : nuevo;
@@ -1901,7 +1927,7 @@ function abreFicha(id){
   $('ficha-tit').textContent = id ? r.codigo : t('nuevoCarrete');
   $('ficha-sub').textContent = id ? [r.camara, r.pelicula].filter(Boolean).join(' · ') : '';
   $('btn-borrar').style.visibility = id ? 'visible' : 'hidden';
-  $('velo').classList.add('abierto');
+  muestraVelo(true);
   $('m-enlace-cuerpo').querySelectorAll('[data-abre-carpeta]').forEach(b=>
     b.onclick = ()=>abreCarpeta(b.dataset.abreCarpeta));
   $('m-enlace-cuerpo').querySelectorAll('[data-enlaza-id]').forEach(b=>
@@ -1910,7 +1936,7 @@ function abreFicha(id){
   if(enArgs) pintaArgos(id);
 }
 function cierraFicha(){
-  $('velo').classList.remove('abierto');
+  muestraVelo(false);
   editId = null;
   if(datosPendientes){ datosPendientes = false; datosCambiados(); }
 }
@@ -1953,7 +1979,7 @@ function borraFicha(){
   });
 }
 
-/* ── acciones de Argos sobre el carrete (propuestas 30–35) ───────── */
+/* ── acciones de Argos sobre el carrete ───────── */
 function pintaArgos(id){
   const bloque = $('ap-argos'), acciones = $('argos-acciones');
   if(!bloque || !acciones) return;
@@ -2087,7 +2113,7 @@ function hojaAtajos(){
   abreHoja(t('atajos'), '<dl>' + filas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>');
 }
 function hojaAcerca(){
-  abreHoja(t('acerca'), `<p>${t('acercaTxt')}</p><p style="font-family:var(--f-mono);font-size:11.5px;opacity:.7">Almendros ${VERSION} · MIT</p>`);
+  abreHoja(t('acerca'), `<p>${t('acercaTxt')}</p><p style="font-family:var(--f-mono);font-size:12px;opacity:.7">Almendros ${VERSION} · MIT</p>`);
 }
 
 /* ── entrada y salida de datos ───────────────────────────────────── */
@@ -2357,6 +2383,14 @@ if(escritorio){
   $(id).onpointerup = e=>{ if(enFondo && e.target.id === id) cerrar(); enFondo = false; };
 });
 
+/* la rueda sobre la ficha, una hoja o su velo no desplaza la página de detrás (Ctrl+rueda sigue siendo zoom) */
+['velo', 'velo-hoja'].forEach(id=> $(id).addEventListener('wheel', e=>{
+  let caja = e.target;
+  while(caja.id !== id && !(caja.scrollHeight > caja.clientHeight && /auto|scroll/.test(getComputedStyle(caja).overflowY)))
+    caja = caja.parentElement;
+  if(!e.ctrlKey && caja.id === id) e.preventDefault();
+}, {passive:false}));
+
 document.addEventListener('keydown', e=>{
   const escribiendo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
   if(e.key === 'Escape'){
@@ -2504,6 +2538,42 @@ function pruebas(){
   est = normaliza({carretes:[carrete('x', {codigo:'Kiev-009', camara:'Kiev'}), carrete('y', {codigo:'Kiev-010', camara:'Kiev'})]});
   ok('sugiere el código siguiente con ceros', siguienteCodigo('Kiev') === 'Kiev-011');
   ok('cámara nueva empieza en 01', siguienteCodigo('Nueva') === 'Nueva01');
+  const guardaVista = vista, filtroPrevio = filtro;
+  est = normaliza({carretes:[
+    carrete('k1', {codigo:'Kiev-009', camara:'Kiev "4"', formato:'120', laboratorio:'Lab K'}),
+    carrete('k2', {codigo:'Kiev-010', camara:'Kiev "4"', formato:'120', laboratorio:'Lab K'}),
+    carrete('l1', {codigo:'Leica01', camara:'Leica', formato:'35mm'})]});
+  filtro = {q:'', estado:'', camara:'', pelicula:'', enlace:''};
+  vista = 'camara';
+  pinta();
+  const altas = [...document.querySelectorAll('[data-nuevo-en]')];
+  ok('un «+» por cámara, tras su último carrete', altas.length === 2 &&
+    altas.every(b=>b.parentElement === b.closest('.grupo').lastElementChild));
+  altas[0]?.click();
+  ok('el «+» abre ficha nueva con su cámara, código y herencia', fichaAbierta() && editId === null &&
+    $('m-camara').value === 'Kiev "4"' && $('m-codigo').value === 'Kiev-011' &&
+    $('m-formato').value === '120' && $('m-laboratorio').value === 'Lab K');
+  const cajaVelo = $('velo').getBoundingClientRect(), cajaFicha = document.querySelector('.ficha').getBoundingClientRect();
+  ok('la ficha es una ventana central que cabe entera',
+    Math.abs((cajaFicha.left + cajaFicha.right) - (cajaVelo.left + cajaVelo.right)) < 2 &&
+    Math.abs((cajaFicha.top + cajaFicha.bottom) - (cajaVelo.top + cajaVelo.bottom)) < 2 &&
+    cajaFicha.top > cajaVelo.top && cajaFicha.left > cajaVelo.left);
+  ok('con ficha abierta, lo de detrás está desactivado', $('lienzo').inert);
+  const ruedaParada = id=>{
+    const giro = new WheelEvent('wheel', {deltaY:100, bubbles:true, cancelable:true});
+    $(id).dispatchEvent(giro);
+    return giro.defaultPrevented;
+  };
+  ok('la rueda no desplaza la página de detrás, ni con la ficha ni con una hoja', ruedaParada('velo') && ruedaParada('hoja-tit'));
+  cierraFicha();
+  ok('al cerrar la ficha, la página vuelve a estar activa', !$('lienzo').inert && !fichaAbierta());
+  $('btn-nuevo').click();
+  ok('«+ Carrete» sin filtro sigue sin cámara', $('m-camara').value === '' && $('m-codigo').value === '');
+  cierraFicha();
+  vista = 'estado';
+  pinta();
+  ok('por estado no hay «+»', !document.querySelector('[data-nuevo-en]'));
+  vista = guardaVista; filtro = filtroPrevio;
   est = guardado;
   ok('el laboratorio pasa por «Recogido»', siguienteEstado({estado:'Revelado', flujo:'lab'}) === 'Recogido');
   ok('en casa se salta «Recogido»', siguienteEstado({estado:'Revelado', flujo:'casa'}) === 'Escaneado');
@@ -2619,7 +2689,7 @@ function pruebas(){
     return;
   }
 
-  let motivo = 'no encuentro almendros.json';
+  let motivo = 'no se encuentra almendros.json';
   try{ await leeArchivo(); }catch(e){ motivo = e.message; }
   muestraAviso(t('avisoConexion') + motivo + '. Cierra y vuelve a abrir la pestaña.', null, true);
 })();

@@ -11,8 +11,8 @@ namespace Argos.App.Browser;
 /// Panel virtualizante propio de la rejilla de miniaturas: solo materializa las filas visibles
 /// más una de margen y recicla los contenedores al desplazarse. Flujo justificado a la izquierda
 /// con celdas de lado <see cref="CellSize"/> y lomos de año de ancho propio
-/// (<see cref="GridItem.FlowWidth"/>); la separación la fija el tamaño,
-/// §8.2.3 y §14.3.2. Un lomo nunca se queda solo al final de una fila: si él y la foto que le
+/// (<see cref="GridItem.FlowWidth"/>); la separación la fija el tamaño.
+/// Un lomo nunca se queda solo al final de una fila: si él y la foto que le
 /// sigue no caben juntos, los dos bajan a la fila siguiente.
 /// </summary>
 public class VirtualPhotoGrid : VirtualizingPanel, IScrollInfo

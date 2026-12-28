@@ -15,7 +15,7 @@ namespace Argos.App.Browser;
 /// </summary>
 public partial class FilterBar : UserControl
 {
-    // Anchos de referencia de los grupos (§5.1), sin el hueco de separación.
+    // Anchos de referencia de los grupos, sin el hueco de separación.
     private const double StarsWidth = 122;
     private const double PickWidth = 86;
     private const double ColorWidth = 218;
@@ -47,7 +47,7 @@ public partial class FilterBar : UserControl
         set => SetValue(EffectiveRatingProperty, value);
     }
 
-    /// <summary>El puntero está sobre una estrella: se previsualizan 1…k en AccentText (§4.3).</summary>
+    /// <summary>El puntero está sobre una estrella: se previsualizan 1…k en AccentText.</summary>
     public static readonly DependencyProperty IsPreviewingProperty =
         DependencyProperty.Register(nameof(IsPreviewing), typeof(bool), typeof(FilterBar),
             new PropertyMetadata(false));
@@ -59,7 +59,7 @@ public partial class FilterBar : UserControl
         set => SetValue(IsPreviewingProperty, value);
     }
 
-    /// <summary>Ancho mínimo para la composición de una línea (§5.1), con el ancho real de los grupos.</summary>
+    /// <summary>Ancho mínimo para la composición de una línea, con el ancho real de los grupos.</summary>
     public double OneLineWidth(bool showFaces) =>
         StarsWidth + PickWidth + ColorWidth + (showFaces ? MarksWidthOrganize : MarksWidthViewer)
         + 3 * GroupGap + ActionsGap + ActionsWidth;
@@ -93,7 +93,7 @@ public partial class FilterBar : UserControl
     }
 
     /// <summary>
-    /// Coloca Color + Marcas en la misma línea que Estrellas y Escoger cuando caben (§5.1); por
+    /// Coloca Color + Marcas en la misma línea que Estrellas y Escoger cuando caben; por
     /// debajo, en una segunda línea. Nunca se oculta ni se recorta nada.
     /// </summary>
     private void ApplyComposition(double width)
@@ -152,7 +152,7 @@ public partial class FilterBar : UserControl
         if (_viewModel is null || sender is not ToggleButton { Tag: string tag } || !int.TryParse(tag, out int index))
             return;
 
-        // Clic en la k actual = cualquiera; en otra k = «al menos k» (§4.3).
+        // Clic en la k actual = cualquiera; en otra k = «al menos k».
         _viewModel.MinRating = _viewModel.MinRating == index ? null : index;
         IsPreviewing = false;
         EffectiveRating = _viewModel.MinRating;

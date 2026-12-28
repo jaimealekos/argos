@@ -2,7 +2,7 @@ namespace Argos.App.Negatives;
 
 /// <summary>
 /// Único mapa de estados de carrete a color CSS. Los valores salen de las variables <c>--c-*</c>
-/// de <c>Negatives/almendros/index.html</c> (tema oscuro, propuesta 23); el mismo color pinta la
+/// de <c>Negatives/almendros/index.html</c> (tema oscuro); el mismo color pinta la
 /// página, la búsqueda, el árbol, la cabecera y el panel de información.
 /// </summary>
 public static class RollStatusColors

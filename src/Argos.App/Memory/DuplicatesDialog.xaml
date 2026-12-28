@@ -15,7 +15,7 @@
 
         <StackPanel Grid.Row="0" Margin="24,20,24,8">
             <TextBlock Text="Fotos duplicadas" Style="{StaticResource Argos.Text.Subtitle}" />
-            <TextBlock Text="Argos nunca borra originales: localiza las copias para que tú decidas." 
+            <TextBlock Text="Los originales no se borran." 
                        Style="{StaticResource Argos.Text.Body}" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                        Margin="0,4,0,0" />
             <Grid Margin="0,12,0,0">

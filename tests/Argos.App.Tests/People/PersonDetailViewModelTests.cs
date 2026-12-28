@@ -54,7 +54,7 @@ public class PersonDetailViewModelTests
         Assert.Equal("1985", detail.YearFilterText);
         Assert.Contains(nameof(PersonDetailViewModel.YearFilterText), changed);
 
-        // Volver a pulsar el año ya elegido no lo quita: se sale por «Todos los años» (§3.3).
+        // Volver a pulsar el año ya elegido no lo quita: se sale por «Todos los años».
         await detail.SelectYearAsync(1985);
         Assert.Equal("1985", detail.YearFilterText);
 
@@ -340,7 +340,7 @@ public class PersonDetailViewModelTests
         {
             await detail.ReloadAsync();
 
-            Assert.Contains(dialogs.Errors, error => error.Title == "No puedo mostrar la persona");
+            Assert.Contains(dialogs.Errors, error => error.Title == "No se pudo mostrar la persona");
         }
         finally
         {

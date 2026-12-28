@@ -46,7 +46,7 @@ public static class EngineImage
     {
         if (!File.Exists(path))
         {
-            throw new FileNotFoundException($"No puedo leer la imagen '{path}': el fichero no existe.");
+            throw new FileNotFoundException($"No se pudo leer la imagen '{path}': el fichero no existe.");
         }
 
         try
@@ -57,7 +57,7 @@ public static class EngineImage
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new InvalidOperationException($"No puedo leer la imagen '{path}': {ex.Message}", ex);
+            throw new InvalidOperationException($"No se pudo leer la imagen '{path}': {ex.Message}", ex);
         }
     }
 
@@ -68,7 +68,7 @@ public static class EngineImage
     {
         if (!File.Exists(path))
         {
-            throw new FileNotFoundException($"No puedo leer la imagen '{path}': el fichero no existe.");
+            throw new FileNotFoundException($"No se pudo leer la imagen '{path}': el fichero no existe.");
         }
 
         try
@@ -79,7 +79,7 @@ public static class EngineImage
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new InvalidOperationException($"No puedo leer la imagen '{path}': {ex.Message}", ex);
+            throw new InvalidOperationException($"No se pudo leer la imagen '{path}': {ex.Message}", ex);
         }
     }
 
@@ -91,7 +91,7 @@ public static class EngineImage
     {
         if (!File.Exists(path))
         {
-            throw new FileNotFoundException($"No puedo leer la imagen '{path}': el fichero no existe.");
+            throw new FileNotFoundException($"No se pudo leer la imagen '{path}': el fichero no existe.");
         }
 
         try
@@ -107,7 +107,7 @@ public static class EngineImage
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new InvalidOperationException($"No puedo leer la imagen '{path}': {ex.Message}", ex);
+            throw new InvalidOperationException($"No se pudo leer la imagen '{path}': {ex.Message}", ex);
         }
     }
 

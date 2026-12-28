@@ -23,11 +23,11 @@
                         <ControlTemplate TargetType="Button">
                             <Grid Background="Transparent">
                                 <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                                    <Border x:Name="SelectionLayer" CornerRadius="4"
+                                    <Border x:Name="SelectionLayer" CornerRadius="2"
                                             Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                                    <Border x:Name="HoverLayer" CornerRadius="4"
+                                    <Border x:Name="HoverLayer" CornerRadius="2"
                                             Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
-                                    <Border x:Name="PressedLayer" CornerRadius="4"
+                                    <Border x:Name="PressedLayer" CornerRadius="2"
                                             Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
                                     <Border x:Name="Indicator" Width="3" Height="16"
                                             CornerRadius="{StaticResource Argos.Radius.Indicator}"
@@ -123,7 +123,7 @@
             <RowDefinition Height="*" MinHeight="0" />
         </Grid.RowDefinitions>
 
-        <!-- Identidad: retrato 96×128, nombre, vida y relación, fotos y periodo (§3.1). -->
+        <!-- Identidad: retrato 96×128, nombre, vida y relación, fotos y periodo. -->
         <Grid Grid.Row="0" Margin="16,16,16,0" AutomationProperties.Name="{Binding HeaderTitle}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -162,7 +162,7 @@
             </StackPanel>
         </Grid>
 
-        <!-- Acciones (§3.1): editar, retrato, caras, fundir y más. -->
+        <!-- Acciones: editar, retrato, caras, fundir y más. -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="12,12,12,0"
                     Visibility="{Binding CanEdit, Converter={StaticResource Argos.BoolToVisibility}}">
             <Button Style="{StaticResource Argos.Button.Icon}" Content="{StaticResource Argos.Glyph.Edit}"
@@ -199,7 +199,7 @@
         <Border Grid.Row="2" Height="1" Margin="16,12,16,0"
                 Background="{DynamicResource Argos.Brush.StrokeSubtle}" />
 
-        <!-- Nota, «aparece con» y años, en un solo desplazamiento (§3.2 y decisiones del arquitecto). -->
+        <!-- Nota, «aparece con» y años, en un solo desplazamiento. -->
         <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Focusable="False">
             <StackPanel>

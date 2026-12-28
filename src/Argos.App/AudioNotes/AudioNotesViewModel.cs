@@ -498,7 +498,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         _storyIndex = 0;
         IsStory = true;
         BackgroundTask.Run(PlayStoryAtAsync(0), _services,
-            "No puedo reproducir el relato", "El relato no se ha podido iniciar");
+            "No se pudo reproducir el relato", "El relato no se ha podido iniciar");
     }
 
     /// <summary>Para el relato; la nota cargada se queda en el reproductor.</summary>
@@ -517,7 +517,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         ArgumentNullException.ThrowIfNull(row);
         SelectRowSilently(row);
         BackgroundTask.Run(_audio.OpenPhoto(row.PhotoId, playFirst: true, seekSegmentRecordingId: row.RecordingId),
-            _services, "No puedo reproducir la nota", "La nota no se ha podido reproducir");
+            _services, "No se pudo reproducir la nota", "La nota no se ha podido reproducir");
     }
 
     /// <summary>Quita los filtros sin tocar la agrupación ni el orden.</summary>
@@ -547,7 +547,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo asignar el audio", ex.Message);
+            _services.Dialogs.ShowError("No se pudo asignar el audio", ex.Message);
         }
     }
 
@@ -592,7 +592,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo borrar el audio", ex.Message);
+            _services.Dialogs.ShowError("No se pudo borrar el audio", ex.Message);
             return;
         }
 
@@ -609,7 +609,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo quitar la nota de la lista", ex.Message);
+            _services.Dialogs.ShowError("No se pudo quitar la nota de la lista", ex.Message);
         }
     }
 
@@ -745,7 +745,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo borrar la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo borrar la nota", ex.Message);
             return;
         }
 
@@ -768,7 +768,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo marcar la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo marcar la nota", ex.Message);
         }
     }
 
@@ -786,7 +786,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo mover la nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo mover la nota", ex.Message);
         }
     }
 
@@ -856,7 +856,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo exportar el grupo", ex.Message);
+            _services.Dialogs.ShowError("No se pudo exportar el grupo", ex.Message);
         }
         finally
         {
@@ -1150,7 +1150,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
             if (IsStory)
             {
                 BackgroundTask.Run(PlayStoryAtAsync(_storyIndex + 1), _services,
-                    "No puedo seguir el relato", "El relato se ha detenido");
+                    "No se pudo seguir el relato", "El relato se ha detenido");
             }
         });
     }
@@ -1160,7 +1160,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         if (_disposed)
             return;
         _services.Post(() => BackgroundTask.Run(ReloadAsync(), _services,
-            "No puedo actualizar las notas", "La lista de notas no se ha podido actualizar"));
+            "No se pudieron actualizar las notas", "La lista de notas no se ha podido actualizar"));
     }
 
     /// <summary>
@@ -1175,7 +1175,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
             if (!_disposed)
             {
                 BackgroundTask.Run(ReloadAsync(), _services,
-                    "No puedo actualizar las notas", "La lista de notas no se ha podido actualizar");
+                    "No se pudieron actualizar las notas", "La lista de notas no se ha podido actualizar");
             }
         });
     }
@@ -1313,7 +1313,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         if (Dispatcher is not null)
         {
             BackgroundTask.Run(ReloadAsync(), _services,
-                "No puedo buscar en las notas", "La búsqueda en las notas no se ha podido completar");
+                "No se pudo buscar en las notas", "La búsqueda en las notas no se ha podido completar");
         }
         else
         {
@@ -1332,7 +1332,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
             // Abre la foto por la nota pulsada, no siempre por la primera de la foto.
             BackgroundTask.Run(_audio.OpenPhoto(value.PhotoId, playFirst: false,
                 seekSegmentRecordingId: value.RecordingId), _services,
-                "No puedo abrir la nota", "La nota no se ha podido cargar");
+                "No se pudo abrir la nota", "La nota no se ha podido cargar");
         }
 
         NavigationChanged?.Invoke(this, EventArgs.Empty);
@@ -1378,7 +1378,7 @@ public sealed partial class AudioNotesViewModel : ObservableObject, IDisposable,
         ArgumentNullException.ThrowIfNull(state);
         SearchText = state.AudioNotesText ?? string.Empty;
         BackgroundTask.Run(RestoreAsync(state), _services,
-            "No puedo restaurar las notas", "La pantalla de notas no se ha podido restaurar");
+            "No se pudieron restaurar las notas", "La pantalla de notas no se ha podido restaurar");
     }
 
     private async Task RestoreAsync(NavigationState state)

@@ -662,7 +662,7 @@ public partial class FacesView : UserControl, IScreenActivation
             },
         };
         item.Click += (_, _) => BackgroundTask.Run(RunOnWholeGroupAsync(group, command), _services,
-            "No puedo actuar sobre el grupo", $"No se ha podido completar «{label.TrimEnd('…')}»");
+            "No se pudo actuar sobre el grupo", $"No se ha podido completar «{label.TrimEnd('…')}»");
         return item;
     }
 

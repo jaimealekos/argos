@@ -73,7 +73,7 @@
             <Button Grid.Column="0" Style="{StaticResource Argos.Button.IconCompact}"
                     Command="{Binding BackCommand}" ToolTip="Retroceder 10 segundos"
                     AutomationProperties.Name="Retroceder 10 segundos">
-                <TextBlock Text="&#x27F2;10" FontFamily="{StaticResource Argos.Font.Text}" FontSize="13"
+                <TextBlock Text="&#x27F2;10" FontFamily="{StaticResource Argos.Font.Text}" FontSize="14"
                            VerticalAlignment="Center" HorizontalAlignment="Center" />
             </Button>
             <Button Grid.Column="1" x:Name="PlayButton" Width="{StaticResource Argos.Audio.PlayButton}"
@@ -98,7 +98,7 @@
             <Button Grid.Column="2" Style="{StaticResource Argos.Button.IconCompact}"
                     Command="{Binding ForwardCommand}" ToolTip="Avanzar 10 segundos"
                     AutomationProperties.Name="Avanzar 10 segundos">
-                <TextBlock Text="&#x27F3;10" FontFamily="{StaticResource Argos.Font.Text}" FontSize="13"
+                <TextBlock Text="&#x27F3;10" FontFamily="{StaticResource Argos.Font.Text}" FontSize="14"
                            VerticalAlignment="Center" HorizontalAlignment="Center" />
             </Button>
             <TextBlock Grid.Column="3" Margin="8,0,8,0" VerticalAlignment="Center"
@@ -118,7 +118,7 @@
             <Button Grid.Column="7" Style="{StaticResource Argos.Button.IconCompact}"
                     Command="{Binding ToggleTranscriptCommand}" ToolTip="Texto transcrito"
                     AutomationProperties.Name="Mostrar u ocultar el texto transcrito">
-                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="14"
+                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                            VerticalAlignment="Center" HorizontalAlignment="Center" />
             </Button>
         </Grid>
@@ -229,7 +229,7 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                                 <Setter TargetName="RowNumber" Property="Foreground" Value="{DynamicResource Argos.Brush.Audio.Accent}" />
-                                <Setter TargetName="RowTitle" Property="FontWeight" Value="SemiBold" />
+                                <Setter TargetName="RowTitle" Property="FontWeight" Value="Medium" />
                             </DataTrigger>
                             <!-- Nota sin fichero o vacía: atenuada; el texto «sin audio» lo da la fila. -->
                             <DataTrigger Binding="{Binding IsMissing}" Value="True">

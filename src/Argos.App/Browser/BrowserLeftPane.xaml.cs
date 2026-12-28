@@ -16,6 +16,24 @@ public partial class BrowserLeftPane : UserControl
 
     private BrowserViewModel ViewModel => (BrowserViewModel)DataContext;
 
+    /// <summary>Desplaza el árbol hasta la fila de la carpeta seleccionada, si está creada.</summary>
+    internal void ScrollToSelected()
+    {
+        if (ViewModel.Tree.Selected is not { } selected)
+            return;
+
+        ItemsControl? parent = FolderTree;
+        foreach (FolderNode ancestor in ViewModel.Tree.AncestorsOfSelected())
+            parent = parent?.ItemContainerGenerator.ContainerFromItem(ancestor) as ItemsControl;
+
+        if (parent?.ItemContainerGenerator.ContainerFromItem(selected) is TreeViewItem row)
+        {
+            // Solo la fila: el contenedor incluye también las subcarpetas desplegadas.
+            double rowHeight = (double)FindResource("Argos.Height.TreeRow");
+            row.BringIntoView(new Rect(0, 0, row.ActualWidth, rowHeight));
+        }
+    }
+
     private void OnTreeSelectionChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
         if (e.NewValue is FolderNode node)
@@ -72,7 +90,7 @@ public partial class BrowserLeftPane : UserControl
         CloseOverlay();
     }
 
-    /// <summary>Mayús+↑↓ amplía el intervalo; Ctrl+↑↓ mueve el foco; Ctrl+Espacio alterna (§14.2.4).</summary>
+    /// <summary>Mayús+↑↓ amplía el intervalo; Ctrl+↑↓ mueve el foco; Ctrl+Espacio alterna.</summary>
     private void OnTreeKeyDown(object sender, KeyEventArgs e)
     {
         bool ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;

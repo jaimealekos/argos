@@ -94,7 +94,7 @@ public partial class EditMetadataViewModel : ObservableObject
             if (_services.Session.ReadOnly)
                 return "La colección está en solo lectura: no se pueden borrar metadatos de los ficheros.";
             if (_services.Metadata is null || !_services.Metadata.HasExifTool)
-                return "No encuentro ExifTool: no se pueden borrar metadatos de los ficheros. Indica su ruta en Ajustes.";
+                return "No se encuentra ExifTool: no se pueden borrar metadatos de los ficheros. Indica su ruta en Ajustes.";
             return null;
         }
     }
@@ -610,7 +610,7 @@ public partial class EditMetadataViewModel : ObservableObject
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo leer qué metadatos tienen las fotos: {ex.Message}");
-            EraseLoadError = "No puedo leer qué metadatos tienen las fotos. Vuelve a abrir la ventana.";
+            EraseLoadError = "No se pudo leer qué metadatos tienen las fotos. Vuelve a abrir la ventana.";
         }
         finally
         {

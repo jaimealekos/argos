@@ -62,9 +62,9 @@
                     </Border.Style>
                 </Border>
 
-                <Border x:Name="Frame" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent">
+                <Border x:Name="Frame" CornerRadius="2" BorderThickness="2" BorderBrush="Transparent">
                     <Grid>
-                        <Border x:Name="SelectedBg" CornerRadius="8"
+                        <Border x:Name="SelectedBg" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0">
                             <Border.Style>
                                 <Style TargetType="Border">
@@ -108,7 +108,7 @@
                                 </Border.Style>
                             </Border>
                             <Grid Grid.Row="1" Margin="6,0,6,6">
-                                <Border CornerRadius="4" Background="{DynamicResource Argos.Brush.Sunken}" />
+                                <Border CornerRadius="2" Background="{DynamicResource Argos.Brush.Sunken}" />
                                 <common:AsyncImage x:Name="Thumb" PhotoId="{Binding PhotoId}"
                                                    Loader="{Binding DataContext.Thumbs, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                    Stretch="Uniform" />
@@ -116,7 +116,7 @@
                                 <!-- Miniatura que no se puede generar. -->
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                             Visibility="{Binding HasError, ElementName=Thumb, Converter={StaticResource Argos.BoolToVisibility}}">
-                                    <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="24"
+                                    <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="20"
                                                Foreground="{DynamicResource Argos.Brush.TextTertiary}" HorizontalAlignment="Center" />
                                     <TextBlock Text="No se puede mostrar" FontSize="12"
                                                Foreground="{DynamicResource Argos.Brush.TextSecondary}" HorizontalAlignment="Center" />
@@ -167,7 +167,7 @@
                         <Border x:Name="PickBadge" Style="{StaticResource Argos.Badge}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="PickGlyph" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                <TextBlock x:Name="PickGlyph" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                            Foreground="{DynamicResource Argos.Brush.Overlay.Text}" VerticalAlignment="Center" />
                                 <Ellipse x:Name="ColorDot" Width="10" Height="10" Margin="4,0,0,0"
                                          Stroke="{DynamicResource Argos.Brush.Overlay.Ring}" StrokeThickness="1"
@@ -183,7 +183,7 @@
                             <Border Style="{StaticResource Argos.Badge}" Background="{DynamicResource Argos.Brush.Audio.BadgeBack}"
                                     Margin="0,0,4,0"
                                     Visibility="{Binding HasNote, Converter={StaticResource Argos.BoolToVisibility}}">
-                                <TextBlock Text="&#xE70B;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                <TextBlock Text="&#xE70B;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                            Foreground="{DynamicResource Argos.Brush.Overlay.Text}" VerticalAlignment="Center" />
                             </Border>
                             <Button Style="{StaticResource Argos.BadgeButton}" Background="{DynamicResource Argos.Brush.Audio.BadgeBack}"
@@ -191,7 +191,7 @@
                                     Visibility="{Binding HasAudio, Converter={StaticResource Argos.BoolToVisibility}}"
                                     ToolTip="Notas de audio" AutomationProperties.Name="Abrir las notas de audio de esta foto">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                    <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                                Foreground="{DynamicResource Argos.Brush.Audio.Accent}" VerticalAlignment="Center" />
                                     <TextBlock Text="{Binding AudioCountText}" Style="{StaticResource Argos.Text.CaptionStrong}"
                                                Foreground="{DynamicResource Argos.Brush.Audio.Accent}" Margin="3,0,0,0"
@@ -208,7 +208,7 @@
                         </Border>
                     </Grid>
                 </Border>
-                <Border x:Name="SelectedRing" CornerRadius="8" BorderThickness="2"
+                <Border x:Name="SelectedRing" CornerRadius="2" BorderThickness="2"
                         BorderBrush="{DynamicResource Argos.Brush.Accent}" Opacity="0" IsHitTestVisible="False">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -318,9 +318,13 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <ContentControl Grid.Row="0" x:Name="LeftHost"
-                            Content="{Binding LeftPane, RelativeSource={RelativeSource AncestorType=browser:PhotoWorkspace}}"
-                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            <DockPanel Grid.Row="0">
+                <!-- Letrero de la ventana principal, cuando esta lo aloja aquí. -->
+                <ContentControl x:Name="BrandSlot" DockPanel.Dock="Top" Focusable="False" />
+                <ContentControl x:Name="LeftHost"
+                                Content="{Binding LeftPane, RelativeSource={RelativeSource AncestorType=browser:PhotoWorkspace}}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </DockPanel>
 
             <GridSplitter Grid.Row="1" x:Name="DataSplitter" Height="{StaticResource Argos.Width.Splitter}"
                           HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
@@ -528,7 +532,7 @@
             </ScrollViewer>
 
             <!-- Cabecera plegable del panel de datos, siempre visible al pie. -->
-            <ToggleButton Grid.Row="3" x:Name="DataHeader" Focusable="True"
+            <ToggleButton Grid.Row="3" x:Name="DataHeader" Focusable="True" HorizontalAlignment="Stretch"
                           Height="{StaticResource Argos.Height.SectionHeader}"
                           IsChecked="{Binding Info.IsDataOpen, Mode=TwoWay}"
                           ToolTip="Mostrar u ocultar los datos de la foto (I)"
@@ -540,7 +544,7 @@
                             <Grid Margin="16,0,8,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock x:Name="Chev" Text="&#xE76C;" FontFamily="{StaticResource Argos.Font.Icons}"
-                                               FontSize="12" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                               FontSize="16" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                                VerticalAlignment="Center" />
                                     <TextBlock Text="Datos de la foto" Style="{StaticResource Argos.Text.CaptionStrong}"
                                                Foreground="{DynamicResource Argos.Brush.TextSecondary}"
@@ -566,7 +570,7 @@
         </Grid>
 
         <!-- Velo de la columna izquierda superpuesta en ventana estrecha. -->
-        <Border x:Name="LeftScrim" Grid.Column="2" Grid.ColumnSpan="3" Background="#66000000"
+        <Border x:Name="LeftScrim" Grid.Column="2" Grid.ColumnSpan="3" Background="{DynamicResource Argos.Brush.Veil}"
                 Panel.ZIndex="20" Visibility="Collapsed" MouseLeftButtonDown="OnLeftScrimClick" />
 
         <!-- Divisor redimensionable de la columna izquierda. -->
@@ -617,7 +621,7 @@
                 </Grid>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Menu de la columna izquierda: solo en ventana estrecha, abre la superposición (§11). -->
+                    <!-- Menu de la columna izquierda: solo en ventana estrecha, abre la superposición. -->
                     <Button x:Name="LeftMenuButton" Style="{StaticResource Argos.Button.Icon}"
                             Content="{StaticResource Argos.Glyph.Menu}" Click="OnLeftMenuClick"
                             ToolTip="Mostrar la columna" AutomationProperties.Name="Mostrar la columna"
@@ -637,7 +641,7 @@
                                            VerticalAlignment="Center" />
                                 <TextBlock Text="{Binding Grid.SortText}" Style="{StaticResource Argos.Text.BodyStrong}"
                                            Margin="4,0,4,0" VerticalAlignment="Center" />
-                                <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                            VerticalAlignment="Center" />
                             </StackPanel>
                             <TextBlock x:Name="SortIcon" Text="{StaticResource Argos.Glyph.Sort}"
@@ -893,10 +897,10 @@
                                 </Style>
                             </Button.Style>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="28"
+                                <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                                            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                            VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding Audio.Notes.Count}" Style="{StaticResource Argos.Text.CaptionStrong}" FontSize="22"
+                                <TextBlock Text="{Binding Audio.Notes.Count}" Style="{StaticResource Argos.Text.CaptionStrong}" FontSize="20"
                                            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                            Margin="6,0,0,0" VerticalAlignment="Center"
                                            Visibility="{Binding Audio.HasMultiple, Converter={StaticResource Argos.BoolToVisibility}}" />

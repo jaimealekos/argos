@@ -4,7 +4,7 @@
              xmlns:browser="clr-namespace:Argos.App.Browser"
              AutomationProperties.Name="Filtros">
     <UserControl.Resources>
-        <!-- Estrella (grupo 1, §4.3): sin barra; la forma llena es la señal. Al pasar el puntero por
+        <!-- Estrella (grupo 1): sin barra; la forma llena es la señal. Al pasar el puntero por
              la estrella k se previsualizan 1…k llenas en AccentText. -->
         <Style x:Key="Argos.FilterStar" TargetType="ToggleButton">
             <Setter Property="Width" Value="{StaticResource Argos.Filter.CellSeries}" />
@@ -72,7 +72,7 @@
             </Setter>
         </Style>
 
-        <!-- Escoger (§4.3): el glifo marcado toma el color de su decisión. -->
+        <!-- Escoger: el glifo marcado toma el color de su decisión. -->
         <Style x:Key="Argos.FilterPickRejected" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
             <Style.Triggers>
                 <Trigger Property="IsChecked" Value="True">
@@ -95,7 +95,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Punto de color (§4.3): 12 px (16 marcado) con contorno StrokeField y ✓ dentro. -->
+        <!-- Punto de color: 12 px (16 marcado) con contorno StrokeField y ✓ dentro. -->
         <Style x:Key="Argos.FilterDot" TargetType="Ellipse">
             <Setter Property="Width" Value="{StaticResource Argos.Filter.DotSize}" />
             <Setter Property="Height" Value="{StaticResource Argos.Filter.DotSize}" />
@@ -123,7 +123,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Marcas (§4.3): el glifo marcado va en AccentText con barra. -->
+        <!-- Marcas: el glifo marcado va en AccentText con barra. -->
         <Style x:Key="Argos.FilterMarksCell" TargetType="ToggleButton" BasedOn="{StaticResource Argos.FilterCell}">
             <Style.Triggers>
                 <Trigger Property="IsChecked" Value="True">
@@ -133,7 +133,7 @@
         </Style>
     </UserControl.Resources>
 
-    <!-- Fila de filtros fija (§3, §5): una línea o dos según el ancho; el panel Color + Marcas
+    <!-- Fila de filtros fija: una línea o dos según el ancho; el panel Color + Marcas
          cambia de fila en el código de la vista. -->
     <Grid x:Name="BarGrid">
         <Grid.ColumnDefinitions>

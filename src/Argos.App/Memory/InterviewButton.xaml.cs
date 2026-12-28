@@ -10,7 +10,7 @@ using System.Windows.Media.Animation;
 namespace Argos.App.Memory;
 
 /// <summary>
-/// Botón «Entrevista» de la barra superior: en reposo parece una pestaña; grabando, una placa
+/// Botón «Entrevista» de la barra superior: en reposo es un botón secundario; grabando, una placa
 /// roja animada con el nivel real del micrófono y el tiempo transcurrido.
 /// </summary>
 public partial class InterviewButton : UserControl
@@ -23,7 +23,6 @@ public partial class InterviewButton : UserControl
     private static readonly Brush SilentBar = new SolidColorBrush(Color.FromRgb(0xE0, 0xA1, 0x00));
     private static readonly Brush NormalBar = Brushes.White;
 
-    private readonly SolidColorBrush _normalBackground = Brushes.Transparent;
     private InterviewController? _controller;
     private TranslateTransform? _gradientShift;
     private DropShadowEffect? _halo;
@@ -82,7 +81,7 @@ public partial class InterviewButton : UserControl
         if (!recording)
         {
             StopAnimations();
-            Plate.Background = _normalBackground;
+            Plate.SetResourceReference(Border.BackgroundProperty, "Argos.Brush.CardSecondary");
             if (_halo is not null)
                 _halo.Opacity = 0;
             TimerText.Text = "0:00";

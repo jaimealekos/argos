@@ -601,7 +601,7 @@ public sealed class TileCacheWriteException : IOException
 {
     /// <summary>Crea el error con la ruta que no se pudo escribir y la tesela descargada.</summary>
     public TileCacheWriteException(string path, byte[] content, Exception inner)
-        : base($"No puedo guardar la tesela en '{path}'. Comprueba el espacio y los permisos de la caché.", inner)
+        : base($"No se pudo guardar la tesela en '{path}'. Comprueba el espacio y los permisos de la caché.", inner)
     {
         Content = content;
     }

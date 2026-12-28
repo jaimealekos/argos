@@ -63,10 +63,10 @@ public partial class FaceBoardViewModel : ObservableObject
     /// </summary>
     public ObservableCollection<BoardGroupItem> LooseItems { get; } = new();
 
-    /// <summary>Hay alguna sugerencia; si no, la sección enseña su línea de «vacío» (§15.5.2).</summary>
+    /// <summary>Hay alguna sugerencia; si no, la sección enseña su línea de «vacío».</summary>
     public bool HasSuggestions => Suggestions.Count > 0;
 
-    /// <summary>Hay algún grupo sin nombre o cara suelta (§15.5.2).</summary>
+    /// <summary>Hay algún grupo sin nombre o cara suelta.</summary>
     public bool HasUnnamedGroups => Clusters.Count > 0 || _loose is not null;
 
     /// <summary>Grupo elegido en la lista de la izquierda.</summary>
@@ -172,7 +172,7 @@ public partial class FaceBoardViewModel : ObservableObject
 
     /// <summary>Título del estado vacío: aún no se ha analizado o ya no quedan caras pendientes.</summary>
     public string EmptyTitle => _hasAnyFaces
-        ? "Todas las caras tienen nombre. ¡Buen trabajo!"
+        ? "Todas las caras tienen nombre"
         : "Argos aún no ha buscado caras en esta colección";
 
     /// <summary>Mensaje del estado vacío.</summary>
@@ -214,7 +214,7 @@ public partial class FaceBoardViewModel : ObservableObject
             message = SelectedGroup is { Kind: BoardGroupKind.Suggestion, PersonId: long personId }
                 ? $"{Caras(ids.Length)} asignadas a {NameOf(personId)}"
                 : $"{Caras(ids.Length)} asignadas";
-        }, "No puedo asignar las caras").ConfigureAwait(true);
+        }, "No se pudieron asignar las caras").ConfigureAwait(true);
         if (!ok)
             return;
 
@@ -243,7 +243,7 @@ public partial class FaceBoardViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo asignar las caras", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron asignar las caras", ex.Message);
             return;
         }
 
@@ -255,8 +255,8 @@ public partial class FaceBoardViewModel : ObservableObject
         string name = chosen.Trim();
         Person? person = FindPerson(people, name);
         bool ok = person is null
-            ? await TryWriteAsync(_ => _board.Name(ids, name), "No puedo crear la persona").ConfigureAwait(true)
-            : await TryWriteAsync(_ => _board.MergeIntoPerson(ids, person.Id), "No puedo asignar las caras").ConfigureAwait(true);
+            ? await TryWriteAsync(_ => _board.Name(ids, name), "No se pudo crear la persona").ConfigureAwait(true)
+            : await TryWriteAsync(_ => _board.MergeIntoPerson(ids, person.Id), "No se pudieron asignar las caras").ConfigureAwait(true);
         if (!ok)
             return;
 
@@ -276,7 +276,7 @@ public partial class FaceBoardViewModel : ObservableObject
         if (ids.Length == 0)
             return;
 
-        bool ok = await TryWriteAsync(_ => _board.Reject(ids), "No puedo quitar las caras")
+        bool ok = await TryWriteAsync(_ => _board.Reject(ids), "No se pudieron quitar las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -300,7 +300,7 @@ public partial class FaceBoardViewModel : ObservableObject
         if (ids.Length == 0)
             return;
 
-        bool ok = await TryWriteAsync(_ => _board.Ignore(ids), "No puedo ignorar las caras")
+        bool ok = await TryWriteAsync(_ => _board.Ignore(ids), "No se pudieron ignorar las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -319,7 +319,7 @@ public partial class FaceBoardViewModel : ObservableObject
             return;
 
         long[] ids = AllFaceIds();
-        bool ok = await TryWriteAsync(_ => _board.Ignore(ids), "No puedo ignorar las caras")
+        bool ok = await TryWriteAsync(_ => _board.Ignore(ids), "No se pudieron ignorar las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -335,7 +335,7 @@ public partial class FaceBoardViewModel : ObservableObject
             return;
 
         long[] ids = AllFaceIds();
-        bool ok = await TryWriteAsync(_ => _board.Reject(ids), "No puedo quitar las caras")
+        bool ok = await TryWriteAsync(_ => _board.Reject(ids), "No se pudieron quitar las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -370,7 +370,7 @@ public partial class FaceBoardViewModel : ObservableObject
         if (ids.Length == 0)
             return;
 
-        bool ok = await TryWriteAsync(_ => _board.Separate(ids), "No puedo separar las caras")
+        bool ok = await TryWriteAsync(_ => _board.Separate(ids), "No se pudieron separar las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -406,7 +406,7 @@ public partial class FaceBoardViewModel : ObservableObject
             return;
 
         long destination = target.Id;
-        bool ok = await TryWriteAsync(_ => _board.MergeIntoCluster(ids, destination), "No puedo unir las caras")
+        bool ok = await TryWriteAsync(_ => _board.MergeIntoCluster(ids, destination), "No se pudieron unir las caras")
             .ConfigureAwait(true);
         if (!ok)
             return;
@@ -432,7 +432,7 @@ public partial class FaceBoardViewModel : ObservableObject
         int count = 0;
         bool ok = await TryWriteAsync(
             _ => count = _board.ConfirmAllAbove(HighConfidence, FolderScope),
-            "No puedo asignar las caras").ConfigureAwait(true);
+            "No se pudieron asignar las caras").ConfigureAwait(true);
         if (!ok)
             return;
 
@@ -465,7 +465,7 @@ public partial class FaceBoardViewModel : ObservableObject
         if (!session.Db.Undo.CanUndo)
             return;
 
-        bool ok = await TryWriteAsync(s => s.Db.Undo.Undo(), "No puedo deshacer").ConfigureAwait(true);
+        bool ok = await TryWriteAsync(s => s.Db.Undo.Undo(), "No se pudo deshacer").ConfigureAwait(true);
         if (!ok)
             return;
 
@@ -482,7 +482,7 @@ public partial class FaceBoardViewModel : ObservableObject
         if (!session.Db.Undo.CanRedo)
             return;
 
-        bool ok = await TryWriteAsync(s => s.Db.Undo.Redo(), "No puedo rehacer").ConfigureAwait(true);
+        bool ok = await TryWriteAsync(s => s.Db.Undo.Redo(), "No se pudo rehacer").ConfigureAwait(true);
         if (!ok)
             return;
 
@@ -505,7 +505,7 @@ public partial class FaceBoardViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo reagrupar las caras", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron reagrupar las caras", ex.Message);
             return;
         }
 
@@ -530,7 +530,7 @@ public partial class FaceBoardViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo reagrupar las caras", ex.Message);
+            _services.Dialogs.ShowError("No se pudieron reagrupar las caras", ex.Message);
             return;
         }
 
@@ -550,7 +550,7 @@ public partial class FaceBoardViewModel : ObservableObject
     /// </summary>
     private Task ReloadAsync(bool keepShownOrder) => BackgroundTask.GuardAsync(
         () => ReloadCoreAsync(keepShownOrder), _services,
-        "No puedo mostrar las caras", "No he podido leer las caras de la colección");
+        "No se pudieron mostrar las caras", "No se han podido leer las caras de la colección");
 
     private async Task ReloadCoreAsync(bool keepShownOrder)
     {

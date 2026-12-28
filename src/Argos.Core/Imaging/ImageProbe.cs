@@ -24,7 +24,7 @@ public sealed class NotSupportedImageException : Exception
     }
 
     private static string Message(string fileName, string detail) =>
-        $"No puedo leer '{Path.GetFileName(fileName)}': formato no admitido o códec no instalado ({detail}).";
+        $"No se pudo leer '{Path.GetFileName(fileName)}': formato no admitido o códec no instalado ({detail}).";
 }
 
 /// <summary>Lee las cabeceras de una imagen sin decodificar píxeles.</summary>

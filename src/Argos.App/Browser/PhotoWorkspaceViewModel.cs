@@ -85,7 +85,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
         {
             if (AutoApplyOnFilterChange)
                 BackgroundTask.Run(ApplyAsync(), _services,
-                    "No puedo aplicar el filtro", "No se ha podido aplicar el filtro");
+                    "No se pudo aplicar el filtro", "No se ha podido aplicar el filtro");
         };
         // Cada cambio de filtro o búsqueda es un paso de navegación propio.
         Filter.FilterChanged += (_, _) => StateChanged?.Invoke(this, EventArgs.Empty);
@@ -100,10 +100,10 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
                 OnPropertyChanged(nameof(IsAudioVisible));
         };
         Info.ListenRequested += (_, photoId) => BackgroundTask.Run(OpenAudioAsync(photoId), _services,
-            "No puedo abrir las notas de audio", "El reproductor de notas no se ha podido abrir");
+            "No se pudieron abrir las notas de audio", "El reproductor de notas no se ha podido abrir");
         Grid.OpenViewerRequested += (_, _) => ViewerRequested?.Invoke(this, EventArgs.Empty);
         Grid.MoreLikeThisRequested += (_, photoId) => BackgroundTask.Run(MoreLikeThisAsync(photoId), _services,
-            "No puedo buscar fotos parecidas", "La búsqueda de parecidas ha fallado");
+            "No se pudieron buscar fotos parecidas", "La búsqueda de parecidas ha fallado");
     }
 
     /// <summary>Servicios de la colección abierta.</summary>
@@ -211,7 +211,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
         Preview.FolderRelPath is { Length: > 0 } folder &&
         (AlwaysShowFolderLink || !ShowsThatFolderAlone(folder));
 
-    /// <summary>La carpeta se pinta como texto, sin enlace, porque ya estamos dentro de ella (§14.5).</summary>
+    /// <summary>La carpeta se pinta como texto, sin enlace, porque ya estamos dentro de ella.</summary>
     public bool ShowSelectedFolderAsText => Preview.FolderName is not null && !CanOpenSelectedFolder;
 
     /// <summary>Aplica el filtro actual a la rejilla (con búsqueda por contenido si procede).</summary>
@@ -268,7 +268,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo aplicar el filtro", ex.Message);
+            _services.Dialogs.ShowError("No se pudo aplicar el filtro", ex.Message);
             Trace.TraceWarning($"No puedo aplicar el filtro: {ex.Message}");
         }
     }
@@ -368,7 +368,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
 
         bool play = IsAudioOpen && _services.Settings.PlayAudioWhenOpeningPhoto;
         BackgroundTask.Run(Audio.OpenPhoto(id, playFirst: play),
-            _services, "No puedo cargar las notas de audio", "Las notas de la foto no se han podido cargar");
+            _services, "No se pudieron cargar las notas de audio", "Las notas de la foto no se han podido cargar");
         OnPropertyChanged(nameof(IsAudioVisible));
     }
 
@@ -391,7 +391,7 @@ public partial class PhotoWorkspaceViewModel : ObservableObject, IDisposable
         }
 
         BackgroundTask.Run(Audio.OpenPhoto(ids[0], playFirst: _services.Settings.PlayAudioWhenOpeningPhoto),
-            _services, "No puedo cargar las notas de audio", "Las notas de la foto no se han podido cargar");
+            _services, "No se pudieron cargar las notas de audio", "Las notas de la foto no se han podido cargar");
         OnPropertyChanged(nameof(IsAudioVisible));
     }
 

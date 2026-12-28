@@ -8,7 +8,7 @@ namespace Argos.Core.Negatives;
 
 /// <summary>
 /// Escribe cámara, película, forzado y código de carrete en el espacio <c>XMP-argos</c> de las
-/// fotos de un carrete (propuesta 31), con respaldo previo y la misma exclusión que la cola de
+/// fotos de un carrete, con respaldo previo y la misma exclusión que la cola de
 /// metadatos. Devuelve un error por foto; una foto sin error se ha escrito y releído.
 /// </summary>
 public sealed class RollXmpWriter
@@ -45,7 +45,7 @@ public sealed class RollXmpWriter
             string absolute = RelPath.ToAbsolute(_session.RootPath, photo.RelPath);
             if (!File.Exists(absolute))
             {
-                errors.Add($"{photo.FileName}: no encuentro el fichero");
+                errors.Add($"{photo.FileName}: no se encuentra el fichero");
                 continue;
             }
 

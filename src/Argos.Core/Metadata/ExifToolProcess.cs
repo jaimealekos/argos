@@ -86,7 +86,7 @@ public sealed class ExifToolProcess : IExifTool
         {
             _configPath = Path.GetFullPath(configPath);
             if (!File.Exists(_configPath))
-                throw new FileNotFoundException($"No encuentro el fichero de configuración de ExifTool «{_configPath}».", _configPath);
+                throw new FileNotFoundException($"No se encuentra el fichero de configuración de ExifTool «{_configPath}».", _configPath);
         }
     }
 
@@ -267,7 +267,7 @@ public sealed class ExifToolProcess : IExifTool
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
             throw new ExifToolNotFoundException(
-                $"No puedo arrancar ExifTool en '{_exePath}': {ex.Message}. Indica su ruta en Ajustes " +
+                $"No se pudo arrancar ExifTool en '{_exePath}': {ex.Message}. Indica su ruta en Ajustes " +
                 "o instala digiKam (C:\\Program Files\\digiKam).");
         }
 

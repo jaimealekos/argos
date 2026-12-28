@@ -730,7 +730,7 @@ public sealed class ThumbnailLoader : IDisposable
         {
             Photo? photo = _session.Db.Catalog.GetPhoto(photoId);
             if (photo is null)
-                return (null, "No encuentro esta foto en la colección.");
+                return (null, "No se encuentra esta foto en la colección.");
             if (photo.Missing)
                 return (null, "No se encuentra el archivo de la foto.");
 

@@ -39,7 +39,7 @@ public class PreviewHeaderVisualTests
             var window = new Window
             {
                 Content = browser,
-                Width = 900,
+                Width = 760,
                 Height = 600,
                 ShowInTaskbar = false,
                 WindowStyle = WindowStyle.None,
@@ -57,7 +57,7 @@ public class PreviewHeaderVisualTests
                 new PreviewItem(1, "f.jpg") { FolderRelPath = "A", FolderName = "A", DateText = "11 de agosto de 1989" },
             });
 
-            window.Width = 900;
+            window.Width = 760;
             browser.UpdateLayout();
             _host.Dispatcher.Invoke(() => { }, DispatcherPriority.Loaded);
             narrow = dateGroup!.Visibility;

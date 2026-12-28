@@ -94,7 +94,7 @@ public class PhotoGridSpineTests
         BrowserTestSupport.WriteStandardCollection(tmp);
         AppServices services = await BrowserTestSupport.OpenAsync(tmp);
 
-        // El lomo apila «s.» y «f.»; el globo y el lector dicen «Sin fecha» entero (§15.3.3).
+        // El lomo apila «s.» y «f.»; el globo y el lector dicen «Sin fecha» entero.
         using var grid = new PhotoGridViewModel(services) { CellSize = 96 };
         grid.Sort = PhotoSort.DateAsc;
         await grid.ApplyAsync(new PhotoFilter { FolderRelPath = "Caja 2/ROL-010", IncludeSubfolders = true });

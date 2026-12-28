@@ -10,31 +10,14 @@ namespace Argos.App.Tests.Shell;
 /// </summary>
 public class InterviewTabMarkupTests
 {
-    private static readonly XNamespace Presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
-    private static readonly XNamespace Xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
     private static readonly XNamespace Memory = "clr-namespace:Argos.App.Memory";
 
     [Fact]
-    public void TabRow_AfterMap_HasDividerAndInterviewButton()
+    public void TopBar_HasASingleInterviewButtonBoundToTheController()
     {
         XDocument view = XDocument.Load(Path.Combine(AppSourceDirectory(), "Shell", "MainWindow.xaml"));
 
-        XElement map = Assert.Single(view.Descendants(),
-            e => (string?)e.Attribute(Xaml + "Name") == "TabMap");
-        // La pestaña Negativos se intercala solo en colecciones de negativos; el
-        // divisor y el botón de Entrevista siguen siendo los siguientes elementos fijos.
-        List<XElement> after = map.ElementsAfterSelf()
-            .Where(e => (string?)e.Attribute(Xaml + "Name") != "TabNegatives")
-            .ToList();
-
-        Assert.True(after.Count >= 2, "Tras la pestaña Mapa faltan el divisor y el botón.");
-
-        XElement divider = after[0];
-        Assert.Equal(Presentation + "Border", divider.Name);
-        Assert.Equal("1", (string?)divider.Attribute("Width"));
-
-        XElement button = after[1];
-        Assert.Equal(Memory + "InterviewButton", button.Name);
+        XElement button = Assert.Single(view.Descendants(Memory + "InterviewButton"));
         Assert.Equal("{Binding Interview}", (string?)button.Attribute("DataContext"));
     }
 

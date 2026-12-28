@@ -1,0 +1,125 @@
+<Window x:Class="Argos.App.Shell.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:Argos.App.Shell"
+        Title="Acerca de Argos" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        ShowInTaskbar="False" Background="{DynamicResource Argos.Brush.Veil}"
+        FontFamily="{StaticResource Argos.Font.Text}"
+        PreviewKeyDown="OnKeyDown" MouseLeftButtonDown="OnVeilClick">
+    <Window.Resources>
+        <!-- Los créditos son tres fotogramas de una tira de película. -->
+        <Style x:Key="Hole" TargetType="Border">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        </Style>
+        <Style x:Key="Frame" TargetType="Border">
+            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="6,0" />
+            <Setter Property="MinHeight" Value="132" />
+            <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        </Style>
+    </Window.Resources>
+    <Viewbox StretchDirection="DownOnly" Margin="24">
+        <Border x:Name="Panel" Width="860" CornerRadius="4" Background="{DynamicResource Argos.Brush.Card}"
+                MouseLeftButtonDown="OnPanelClick" AutomationProperties.Name="Acerca de Argos">
+            <Grid>
+                <StackPanel Margin="0,48,0,32">
+                    <StackPanel Orientation="Horizontal" Height="200" Margin="48,0" Background="Transparent"
+                                MouseEnter="OnHeroMouseEnter">
+                        <shell:BrandMark x:Name="Mark" Width="213" Height="194" VerticalAlignment="Top" />
+                        <Path Data="{StaticResource Argos.Wordmark}" Stretch="Uniform" Width="458"
+                              VerticalAlignment="Top" Margin="39,34,0,0"
+                              Fill="{DynamicResource Argos.Brush.TextPrimary}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,40,0,0">
+                        <StackPanel.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#5C636F" Offset="0" />
+                                <GradientStop Color="#3D434E" Offset="1" />
+                            </LinearGradientBrush>
+                        </StackPanel.Background>
+                        <UniformGrid Rows="1" Height="28">
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                        </UniformGrid>
+                        <Grid Margin="6,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.25*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.25*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource Frame}">
+                                <StackPanel>
+                                    <TextBlock Text="Versión" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,8" />
+                                    <TextBlock Text="{Binding NameAndVersion}" FontSize="14" LineHeight="20" FontWeight="Bold"
+                                               Foreground="{DynamicResource Argos.Brush.TextPrimary}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Frame}">
+                                <StackPanel>
+                                    <TextBlock Text="Créditos" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Jaime Alekos Miralles" FontSize="14" LineHeight="20" FontWeight="Bold"
+                                               Foreground="{DynamicResource Argos.Brush.TextPrimary}" />
+                                    <TextBlock Text="Idea, diseño y dirección" FontSize="14" LineHeight="20"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource Frame}">
+                                <StackPanel>
+                                    <TextBlock Text="Repositorio" Style="{StaticResource Argos.Text.CaptionStrong}"
+                                               Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,8" />
+                                    <TextBlock FontSize="14" LineHeight="20" TextWrapping="Wrap">
+                                        <Hyperlink NavigateUri="{Binding RepositoryUri, Mode=OneTime}" RequestNavigate="OnRequestNavigate"
+                                                   Foreground="{DynamicResource Argos.Brush.AccentText}"><Run Text="{x:Static shell:ProgramInfo.RepositoryUrl}" /></Hyperlink>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <UniformGrid Rows="1" Height="28">
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                            <Border Style="{StaticResource Hole}" />
+                        </UniformGrid>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button x:Name="CloseButton" Style="{StaticResource Argos.Button.Icon}" Content="{StaticResource Argos.Glyph.Close}"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0" Click="OnCloseClick"
+                        ToolTip="Cerrar (Esc)" AutomationProperties.Name="Cerrar" />
+            </Grid>
+        </Border>
+    </Viewbox>
+</Window>

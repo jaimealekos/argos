@@ -29,7 +29,7 @@ public partial class PhotoGridViewModel
 
     /// <summary>
     /// La casilla «Meses» activa o desactiva los lomos de mes; por defecto están activos y la
-    /// preferencia se guarda en el catálogo como <c>browser.monthSpines</c> (§15.7).
+    /// preferencia se guarda en el catálogo como <c>browser.monthSpines</c>.
     /// </summary>
     [ObservableProperty]
     private bool showMonthSpines = true;
@@ -187,7 +187,7 @@ public partial class PhotoGridViewModel
 
         _pendingMonthSpinesRefresh = RefreshMonthSpinesAsync();
         BackgroundTask.Run(_pendingMonthSpinesRefresh, _services,
-            "No puedo mostrar u ocultar los meses", "La rejilla no se ha podido actualizar");
+            "No se pudieron mostrar u ocultar los meses", "La rejilla no se ha podido actualizar");
     }
 
     private async Task RefreshMonthSpinesAsync()

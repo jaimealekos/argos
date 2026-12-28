@@ -23,12 +23,14 @@ public partial class ViewerWindow : Window
 {
     private const double RevealEdge = 120;
     private const double StripHideSeconds = 2;
+    private const double WrapNoticeSeconds = 1.5;
 
     private readonly AppServices _services;
     private readonly ViewerViewModel _viewModel;
     private readonly AudioStripViewModel _audio;
     private readonly DispatcherTimer _zoomTimer;
     private readonly DispatcherTimer _stripTimer;
+    private readonly DispatcherTimer _wrapTimer;
 
     /// <summary>Crea el visor sobre una lista de fotos.</summary>
     public ViewerWindow(AppServices services, ViewerViewModel viewModel, IReadOnlyList<long> photoIds,
@@ -66,6 +68,7 @@ public partial class ViewerWindow : Window
 
         Strip.PhotoActivated += (_, index) => _viewModel.Index = index;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _viewModel.WrappedAround += OnWrappedAround;
 
         Canvas.NavigateRequested += (_, direction) => Navigate(direction);
         Canvas.FullResolutionRequested += (_, _) => _viewModel.RequestFullResolution();
@@ -82,6 +85,13 @@ public partial class ViewerWindow : Window
         {
             _stripTimer.Stop();
             HideTransientControls();
+        };
+
+        _wrapTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(WrapNoticeSeconds) };
+        _wrapTimer.Tick += (_, _) =>
+        {
+            _wrapTimer.Stop();
+            WrapPill.Visibility = Visibility.Collapsed;
         };
 
         Strip.Visibility = Visibility.Collapsed;
@@ -105,8 +115,10 @@ public partial class ViewerWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        _viewModel.WrappedAround -= OnWrappedAround;
         _zoomTimer.Stop();
         _stripTimer.Stop();
+        _wrapTimer.Stop();
         _services.Playback.Stop();
         _audio.Dispose();
         _viewModel.Dispose();
@@ -163,6 +175,15 @@ public partial class ViewerWindow : Window
             command.Execute(null);
     }
 
+    /// <summary>Avisa en el centro de que la lista ha dado la vuelta.</summary>
+    private void OnWrappedAround(object? sender, bool toStart)
+    {
+        WrapText.Text = toStart ? "Vuelta al principio" : "Vuelta al final";
+        WrapPill.Visibility = Visibility.Visible;
+        _wrapTimer.Stop();
+        _wrapTimer.Start();
+    }
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
@@ -185,7 +206,7 @@ public partial class ViewerWindow : Window
     private void SyncAudio()
     {
         BackgroundTask.Run(LoadAudioAsync(), _services,
-            "No puedo cargar las notas de audio", "Las notas de la foto no se han podido cargar");
+            "No se pudieron cargar las notas de audio", "Las notas de la foto no se han podido cargar");
     }
 
     private async Task LoadAudioAsync()
@@ -210,7 +231,7 @@ public partial class ViewerWindow : Window
         if (AudioStripControl.Visibility == Visibility.Visible)
         {
             BackgroundTask.Run(LoadAudioAsync(), _services,
-                "No puedo cargar las notas de audio", "Las notas de la foto no se han podido cargar");
+                "No se pudieron cargar las notas de audio", "Las notas de la foto no se han podido cargar");
         }
         else
         {

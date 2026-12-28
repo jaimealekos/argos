@@ -33,7 +33,7 @@
                     <DataTemplate DataType="{x:Type browser:PreviewTile}">
                         <Grid>
                             <!-- Fondo Card solo mientras no hay nada que pintar. -->
-                            <Border CornerRadius="4" Background="{DynamicResource Argos.Brush.Card}"
+                            <Border CornerRadius="2" Background="{DynamicResource Argos.Brush.Card}"
                                     Visibility="{Binding HasImage, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
 
                             <!-- Imagen recortada con Clip de radio 4, en su rectángulo real. -->
@@ -55,17 +55,17 @@
                                                 ShowFaces="{Binding DataContext.ShowFaces, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CanEdit="False" IsHitTestVisible="False" />
 
-                            <!-- Error: ausencia o lectura imposible, textos §13. -->
+                            <!-- Error: ausencia o lectura imposible. -->
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                         Visibility="{Binding HasError, Converter={StaticResource Argos.BoolToVisibility}}">
                                 <TextBlock x:Name="ErrorGlyph" Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}"
-                                           FontSize="24" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                                           FontSize="20" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                                            HorizontalAlignment="Center" />
                                 <TextBlock x:Name="ErrorText" Text="No se puede mostrar" FontSize="12"
                                            Foreground="{DynamicResource Argos.Brush.TextSecondary}" HorizontalAlignment="Center" />
                             </StackPanel>
 
-                            <!-- Insignia del nombre, anclada a la imagen y solo en mosaico (§8.2.5, §14.1.2). -->
+                            <!-- Insignia del nombre, anclada a la imagen y solo en mosaico. -->
                             <Border x:Name="NamePill" Style="{StaticResource Argos.Badge}"
                                     HorizontalAlignment="Left" VerticalAlignment="Bottom"
                                     Margin="{Binding PillMargin}" MaxWidth="{Binding PillMaxWidth}"
@@ -162,13 +162,13 @@
             </Ellipse>
         </Grid>
 
-        <!-- Sin selección: estado vacío §13. -->
+        <!-- Sin selección: estado vacío. -->
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
                     Visibility="{Binding IsEmpty, Converter={StaticResource Argos.BoolToVisibility}}">
             <Border Width="96" Height="96" CornerRadius="{StaticResource Argos.Radius.Card}" HorizontalAlignment="Center"
                     Background="{DynamicResource Argos.Brush.Card}">
                 <TextBlock x:Name="EmptyGlyph" Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}"
-                           FontSize="40" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
+                           FontSize="32" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                            HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
             <TextBlock Text="Elige una foto para verla en grande" Style="{StaticResource Argos.Text.Subtitle}"

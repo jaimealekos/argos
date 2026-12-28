@@ -18,7 +18,7 @@ public sealed record PersonRow(long PersonId, string Name, long? FaceId);
 /// <summary>Una grabación de la foto, lista para la lista del panel de información.</summary>
 public sealed record RecordingRow(long Id, long PhotoId, string Title, string Subtitle, string Path);
 
-/// <summary>Datos del carrete al que pertenece la foto seleccionada (propuesta 27).</summary>
+/// <summary>Datos del carrete al que pertenece la foto seleccionada.</summary>
 public sealed record NegativeInfo(
     string Code, string StatusText, string? StatusColor, string? Camera, string? Film, string? Iso,
     string? Loaded, string? Finished, string? Developed, string? Lab, string? Archive, string? Notes,
@@ -381,7 +381,7 @@ public partial class InfoPanelViewModel : ObservableObject, IDisposable
             .ConfigureAwait(true);
         if (note is null)
         {
-            _services.Dialogs.ShowError("No puedo reproducir esta nota",
+            _services.Dialogs.ShowError("No se pudo reproducir esta nota",
                 "La nota ya no está en la colección. Actualiza la selección y vuelve a intentarlo.");
             return;
         }
@@ -392,7 +392,7 @@ public partial class InfoPanelViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo reproducir esta nota", ex.Message);
+            _services.Dialogs.ShowError("No se pudo reproducir esta nota", ex.Message);
         }
     }
 

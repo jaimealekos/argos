@@ -9,7 +9,7 @@ using Argos.Core.Storage;
 namespace Argos.App.Negatives;
 
 /// <summary>
-/// Acceso compartido a los carretes de una colección de negativos (propuestas 23–35). Se refresca
+/// Acceso compartido a los carretes de una colección de negativos. Se refresca
 /// al abrir la colección, tras cada lote del vigilante y tras cada escritura de <c>almendros.json</c>.
 /// </summary>
 public sealed class NegativesService

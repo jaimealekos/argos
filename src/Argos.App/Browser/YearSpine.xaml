@@ -56,7 +56,7 @@
             <Rectangle Width="1" Margin="0,4,1,4" HorizontalAlignment="Right"
                        Fill="{DynamicResource Argos.Brush.Spine.Shadow}" />
 
-            <!-- Nervios de cabeza: con un nervio van en y=5/9; con dos, en y=6/10/13 (§14.3.4). -->
+            <!-- Nervios de cabeza: con un nervio van en y=5/9; con dos, en y=6/10/13. -->
             <Rectangle Height="2" VerticalAlignment="Top"
                        Fill="{DynamicResource Argos.Brush.Spine.Band}">
                 <Rectangle.Style>

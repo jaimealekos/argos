@@ -116,7 +116,7 @@ internal static class ExportSupport
 
         string full = Path.GetFullPath(destination);
         if (IsUnder(full, session.RootPath) && !IsUnder(full, session.ArgosDir))
-            throw new ArgumentException("No exporto dentro de la colección fuera de _argos; elige otra carpeta.");
+            throw new ArgumentException("No se puede exportar dentro de la colección fuera de _argos; elige otra carpeta.");
     }
 
     private static bool IsUnder(string path, string directory)

@@ -182,7 +182,7 @@ internal static class PrintWindow
             caps = Printing.Read(queue);
             if (caps is null)
             {
-                status.Text = $"No puedo leer lo que {queue} puede hacer. ¿Está encendida?";
+                status.Text = $"No se pudo leer lo que admite {queue}. Comprueba que está encendida.";
                 foreach (ComboBox combo in new[] { media, types, quality, bins, colour })
                     combo.IsEnabled = false;
                 return;

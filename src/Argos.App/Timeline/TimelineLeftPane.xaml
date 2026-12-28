@@ -17,12 +17,12 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Cabecera de la columna (§5.1): elegirla quita el filtro de año o década. -->
+        <!-- Cabecera de la columna: elegirla quita el filtro de año o década. -->
         <Grid Grid.Row="0" x:Name="AllYearsRow" Height="44" Margin="8,4,8,0" Background="Transparent"
               Cursor="Hand" MouseLeftButtonDown="OnAllYearsMouseDown"
               AutomationProperties.Name="Todos los años">
             <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                <Border x:Name="AllSelectionLayer" CornerRadius="4"
+                <Border x:Name="AllSelectionLayer" CornerRadius="2"
                         Background="{DynamicResource Argos.Brush.SelectionFill}">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -35,7 +35,7 @@
                         </Style>
                     </Border.Style>
                 </Border>
-                <Border x:Name="AllHoverLayer" CornerRadius="4">
+                <Border x:Name="AllHoverLayer" CornerRadius="2">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Background" Value="{DynamicResource Argos.Brush.FillSubtleHover}" />
@@ -95,13 +95,13 @@
             </ListBox.ItemsPanel>
         </ListBox>
 
-        <!-- Ninguna foto fechada pero con fotos sin fecha (§11). -->
+        <!-- Ninguna foto fechada pero con fotos sin fecha. -->
         <TextBlock Grid.Row="1" Margin="16" Text="Ninguna foto tiene fecha todavía"
                    Style="{StaticResource Argos.Text.Body}" Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                    TextWrapping="Wrap"
                    Visibility="{Binding ShowNoDatesMessage, Converter={StaticResource Argos.BoolToVisibility}}" />
 
-        <!-- «Sin fecha», fija al pie de la lista (§5.5). -->
+        <!-- «Sin fecha», fija al pie de la lista. -->
         <ContentControl Grid.Row="2" Content="{Binding UndatedRow}"
                         ContentTemplate="{StaticResource Argos.Timeline.UndatedFooter}"
                         Visibility="{Binding UndatedRow, Converter={StaticResource Argos.NullToVisibility}}"

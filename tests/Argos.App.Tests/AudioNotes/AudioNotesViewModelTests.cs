@@ -47,6 +47,34 @@ public class AudioNotesViewModelTests
     }
 
     [Fact]
+    public async Task OpenInBrowser_AsksForThePhotoFolderWithThePhotoSelected_AndTheTreeFollows()
+    {
+        using var tmp = new TempCollection();
+        tmp.WriteJpeg("A/1.jpg");
+        tmp.WriteJpeg("B/2.jpg");
+        var services = await BrowserTestSupport.OpenAsync(tmp);
+        var catalog = services.Session!.Db.Catalog;
+        long photoId = catalog.GetPhotos().Single(photo => photo.FileName == "2.jpg").Id;
+        catalog.AddRecording(photoId, "nota.mp3", 5_000, 1_000);
+        var viewModel = new AudioNotesViewModel(services, new AudioPlayback(services, new FakeAudioBackend()));
+        await viewModel.ReloadAsync();
+        var browser = new BrowserViewModel(services);
+        browser.Tree.SelectPath("A");
+
+        viewModel.OpenInBrowser(viewModel.Notes.Single());
+
+        BrowserNavigation? request = services.Navigation.TakePendingBrowser();
+        Assert.NotNull(request);
+        Assert.Equal(photoId, request!.SelectPhotoId);
+        browser.ApplyNavigationFilter(request.Filter);
+        Assert.Equal("B", browser.Tree.Selected?.RelPath);
+        Assert.Equal("B", browser.Filter.Filter.FolderRelPath);
+        Assert.False(browser.Filter.Filter.IncludeSubfolders);
+        browser.Dispose();
+        services.CloseCollection();
+    }
+
+    [Fact]
     public async Task ShortFilterKeepsOnlyUnderThreeSecondsAndCombinesWithOrder()
     {
         using var tmp = new TempCollection();

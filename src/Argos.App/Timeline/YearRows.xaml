@@ -8,9 +8,9 @@
         <Grid x:Name="Row" Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
               AutomationProperties.Name="{Binding AccessibleName}">
             <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
-                <Border x:Name="PressedLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
+                <Border x:Name="SelectionLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                <Border x:Name="HoverLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                <Border x:Name="PressedLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
                 <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
                         HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
             </Grid>
@@ -56,7 +56,7 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Cabecera de década (§5.3). También pinta «Todos los años» en la ficha de persona. -->
+    <!-- Cabecera de década. También pinta «Todos los años» en la ficha de persona. -->
     <DataTemplate x:Key="Argos.Timeline.DecadeRow" DataType="{x:Type timeline:TimelineRow}">
         <Grid Height="Auto" Background="Transparent" AutomationProperties.Name="{Binding AccessibleName}">
             <Grid.RowDefinitions>
@@ -67,9 +67,9 @@
                     Visibility="{Binding TopGap, Converter={StaticResource Argos.BoolToVisibility}}" />
             <Grid x:Name="Row" Grid.Row="1" Height="{StaticResource Argos.Height.DecadeRow}" Background="Transparent">
                 <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                    <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                    <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
-                    <Border x:Name="PressedLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
+                    <Border x:Name="SelectionLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                    <Border x:Name="HoverLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                    <Border x:Name="PressedLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
                     <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
                             HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
                 </Grid>
@@ -93,7 +93,7 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Año sin fotos (§5.4). -->
+    <!-- Año sin fotos. -->
     <DataTemplate x:Key="Argos.Timeline.EmptyYearRow" DataType="{x:Type timeline:TimelineRow}">
         <Grid Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
               AutomationProperties.Name="{Binding AccessibleName}">
@@ -102,7 +102,7 @@
         </Grid>
     </DataTemplate>
 
-    <!-- Hueco plegado (§5.4). -->
+    <!-- Hueco plegado. -->
     <DataTemplate x:Key="Argos.Timeline.GapRow" DataType="{x:Type timeline:TimelineRow}">
         <Grid Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
               AutomationProperties.Name="{Binding AccessibleName}">
@@ -112,7 +112,7 @@
         </Grid>
     </DataTemplate>
 
-    <!-- Década sin fotos (§5.4). -->
+    <!-- Década sin fotos. -->
     <DataTemplate x:Key="Argos.Timeline.EmptyDecadeRow" DataType="{x:Type timeline:TimelineRow}">
         <Grid Height="Auto" Background="Transparent" AutomationProperties.Name="{Binding AccessibleName}">
             <Grid.RowDefinitions>
@@ -140,8 +140,8 @@ El contendor decide dónde colocarla. -->
             <Grid x:Name="Row" Grid.Row="1" Height="{StaticResource Argos.Height.YearRow}" Background="Transparent"
                   AutomationProperties.Name="{Binding AccessibleName}">
                 <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                    <Border x:Name="SelectionLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                    <Border x:Name="HoverLayer" CornerRadius="4" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
+                    <Border x:Name="SelectionLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
+                    <Border x:Name="HoverLayer" CornerRadius="2" Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
                     <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="{StaticResource Argos.Radius.Indicator}"
                             HorizontalAlignment="Left" Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
                 </Grid>

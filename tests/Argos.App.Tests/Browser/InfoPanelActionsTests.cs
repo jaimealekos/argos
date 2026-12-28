@@ -88,11 +88,11 @@ public class InfoPanelActionsTests
         var panel = new InfoPanelViewModel(services);
         panel.Show(new[] { first });
 
-        panel.SetImageError(second, "No puedo leer esta imagen: dañada");
+        panel.SetImageError(second, "No se pudo leer esta imagen: dañada");
         Assert.Null(panel.ImageError);
 
-        panel.SetImageError(first, "No puedo leer esta imagen: dañada");
-        Assert.Equal("No puedo leer esta imagen: dañada", panel.ImageError);
+        panel.SetImageError(first, "No se pudo leer esta imagen: dañada");
+        Assert.Equal("No se pudo leer esta imagen: dañada", panel.ImageError);
 
         // Al cambiar de selección el error se limpia.
         panel.Show(new[] { second });

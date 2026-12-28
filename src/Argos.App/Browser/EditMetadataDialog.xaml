@@ -72,12 +72,12 @@
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0"
                         Visibility="{Binding ValidationMessage, Converter={StaticResource Argos.NullToVisibility}}">
                 <TextBlock Text="{StaticResource Argos.Glyph.Error}" FontFamily="{StaticResource Argos.Font.Icons}"
-                           FontSize="12" Foreground="{DynamicResource Argos.Brush.Danger}" VerticalAlignment="Center" />
+                           FontSize="16" Foreground="{DynamicResource Argos.Brush.Danger}" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding ValidationMessage}" Style="{StaticResource Argos.Text.Caption}"
                            Foreground="{DynamicResource Argos.Brush.Danger}" TextWrapping="Wrap" Margin="4,0,0,0" />
             </StackPanel>
 
-            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="4"
                     Background="{DynamicResource Argos.Brush.DangerSubtle}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                     Visibility="{Binding HasSaveError, Converter={StaticResource Argos.BoolToVisibility}}">
@@ -85,7 +85,7 @@
                            Foreground="{DynamicResource Argos.Brush.TextPrimary}" TextWrapping="Wrap" />
             </Border>
 
-            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="4"
                     Background="{DynamicResource Argos.Brush.WarningSubtle}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                     Visibility="{Binding HasWarning, Converter={StaticResource Argos.BoolToVisibility}}">
@@ -132,7 +132,7 @@
                        Margin="0,8,0,0"
                        Visibility="{Binding HasEraseLoadError, Converter={StaticResource Argos.BoolToVisibility}}" />
 
-            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="8"
+            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="4"
                     Background="{DynamicResource Argos.Brush.DangerSubtle}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                     Visibility="{Binding IsSecondConfirmation, Converter={StaticResource Argos.BoolToVisibility}}">

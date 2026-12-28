@@ -78,7 +78,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private FolderNode? selected;
 
-    /// <summary>Fila con el foco de teclado (Ctrl+flechas mueve solo esto, §14.2.4).</summary>
+    /// <summary>Fila con el foco de teclado (Ctrl+flechas mueve solo esto).</summary>
     [ObservableProperty]
     private FolderNode? focused;
 
@@ -131,7 +131,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         HeaderTitle = BuildHeaderTitle();
     }
 
-    /// <summary>Título de la cabecera: la carpeta, o «N carpetas · M fotos» con varias (§14.2.3).</summary>
+    /// <summary>Título de la cabecera: la carpeta, o «N carpetas · M fotos» con varias.</summary>
     private string BuildHeaderTitle()
     {
         IReadOnlyList<FolderNode> folders = TopSelectedNodes();
@@ -159,19 +159,19 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
     private string SelectionKey() =>
         string.Join('\n', _selection.Select(node => node.RelPath).OrderBy(path => path, StringComparer.Ordinal));
 
-    /// <summary>Clic en el nombre: solo esa carpeta; pasa a ser el ancla (§14.2.4).</summary>
+    /// <summary>Clic en el nombre: solo esa carpeta; pasa a ser el ancla.</summary>
     public void SelectSingle(FolderNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
         ApplySelection(new[] { node }, node, node);
     }
 
-    /// <summary>Ctrl+clic: añade o quita esa carpeta; el ancla pasa a ella (§14.2.4).</summary>
+    /// <summary>Ctrl+clic: añade o quita esa carpeta; el ancla pasa a ella.</summary>
     public void ToggleSelection(FolderNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        // «Toda la colección» es exclusiva: Ctrl+clic sobre ella equivale a clic (§14.2.3).
+        // «Toda la colección» es exclusiva: Ctrl+clic sobre ella equivale a clic.
         if (node.IsRoot)
         {
             SelectSingle(Root);
@@ -194,14 +194,14 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         ApplySelection(nodes, primary, node, node);
     }
 
-    /// <summary>Mayús+clic: intervalo visible desde el ancla (sustituye la selección) (§14.2.4).</summary>
+    /// <summary>Mayús+clic: intervalo visible desde el ancla (sustituye la selección).</summary>
     public void ExtendSelection(FolderNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
         ApplySelection(RangeWithoutRoot(_anchor ?? node, node), node, _anchor ?? node);
     }
 
-    /// <summary>Ctrl+Mayús+clic: añade a la selección el intervalo visible desde el ancla (§14.2.4).</summary>
+    /// <summary>Ctrl+Mayús+clic: añade a la selección el intervalo visible desde el ancla.</summary>
     public void AddRange(FolderNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
@@ -236,7 +236,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         return range.Where(node => !node.IsRoot).ToArray();
     }
 
-    /// <summary>↑↓ mueve foco y selección; Mayús+↑↓ amplía el intervalo desde el ancla (§14.2.4).</summary>
+    /// <summary>↑↓ mueve foco y selección; Mayús+↑↓ amplía el intervalo desde el ancla.</summary>
     public void MoveFocus(int delta, bool extend)
     {
         IReadOnlyList<FolderNode> rows = VisibleRows();
@@ -250,7 +250,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
             SelectSingle(node);
     }
 
-    /// <summary>Ctrl+↑↓ mueve solo el foco, sin cambiar la selección (§14.2.4).</summary>
+    /// <summary>Ctrl+↑↓ mueve solo el foco, sin cambiar la selección.</summary>
     public void MoveFocusOnly(int delta)
     {
         IReadOnlyList<FolderNode> rows = VisibleRows();
@@ -260,12 +260,12 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         Focused = rows[MoveIndex(rows, delta)];
     }
 
-    /// <summary>Ctrl+Espacio: añade o quita la fila con el foco (§14.2.4).</summary>
+    /// <summary>Ctrl+Espacio: añade o quita la fila con el foco.</summary>
     public void ToggleFocused() => ToggleSelection(Focused ?? Selected ?? Root);
 
     /// <summary>
     /// Carpetas seleccionadas sin repetir: si una contiene a otra, solo cuenta la de arriba. La lista
-    /// vacía significa toda la colección (raíz seleccionada o nada) (§§14.2.3-14.2.4).
+    /// vacía significa toda la colección (raíz seleccionada o nada).
     /// </summary>
     public IReadOnlyList<string> SelectedFolderPaths() =>
         TopSelectedNodes().Select(node => node.RelPath).ToArray();
@@ -304,7 +304,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
     /// <summary>
     /// Instala una selección de varias filas y avisa a la rejilla. <paramref name="primary"/> es la
     /// fila que sale en la cabecera y <paramref name="focus"/> la que queda con el anillo de teclado
-    /// (la pulsada, aunque se haya quitado de la selección, §14.2.4).
+    /// (la pulsada, aunque se haya quitado de la selección).
     /// </summary>
     private void ApplySelection(IReadOnlyList<FolderNode> nodes, FolderNode primary, FolderNode anchor,
         FolderNode? focus = null)
@@ -345,7 +345,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         AnnounceSelectionChanged();
     }
 
-    /// <summary>Filas del árbol que se ven ahora: la raíz y las carpetas desplegadas (§14.2.4).</summary>
+    /// <summary>Filas del árbol que se ven ahora: la raíz y las carpetas desplegadas.</summary>
     private IReadOnlyList<FolderNode> VisibleRows()
     {
         var rows = new List<FolderNode>();
@@ -444,7 +444,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         }
 
         // Las rutas que ya no están en el árbol se ignoran; «Toda la colección» solo si no queda
-        // ninguna carpeta (es exclusiva, §14.2.3).
+        // ninguna carpeta (es exclusiva).
         if (nodes.Count == 0)
         {
             SelectPath(null);
@@ -564,7 +564,7 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo abrir la carpeta", ex.Message);
+            _services.Dialogs.ShowError("No se pudo abrir la carpeta", ex.Message);
         }
     }
 
@@ -798,6 +798,38 @@ public partial class FolderTreeViewModel : ObservableObject, IDisposable
 
         foreach (FolderNode child in node.Children)
             OrderChildren(child);
+    }
+
+    /// <summary>Despliega las carpetas que contienen la seleccionada, para que su fila exista.</summary>
+    public void ExpandToSelected()
+    {
+        foreach (FolderNode ancestor in AncestorsOfSelected())
+            ancestor.IsExpanded = true;
+    }
+
+    /// <summary>Carpetas que contienen la seleccionada, de la raíz hacia dentro; vacía si es la raíz.</summary>
+    internal IReadOnlyList<FolderNode> AncestorsOfSelected()
+    {
+        var path = new List<FolderNode>();
+        if (Selected is { } selected)
+            CollectAncestors(Root, selected, path);
+        return path;
+    }
+
+    private static bool CollectAncestors(FolderNode node, FolderNode target, List<FolderNode> path)
+    {
+        if (ReferenceEquals(node, target))
+            return true;
+
+        path.Add(node);
+        foreach (FolderNode child in node.Children)
+        {
+            if (CollectAncestors(child, target, path))
+                return true;
+        }
+
+        path.RemoveAt(path.Count - 1);
+        return false;
     }
 
     private static FolderNode? Find(FolderNode node, string relPath)

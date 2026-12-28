@@ -12,8 +12,8 @@ using Xunit;
 namespace Argos.App.Tests.Timeline;
 
 /// <summary>
-/// Construcción de filas, teclado (§7),
-/// selección de la primera foto al elegir periodo (§1.5) e historial (§10) de la Línea temporal.
+/// Construcción de filas, teclado,
+/// selección de la primera foto al elegir periodo e historial de la Línea temporal.
 /// </summary>
 public class TimelineViewModelTests
 {
@@ -338,7 +338,7 @@ public class TimelineViewModelTests
         try
         {
             await timeline.ReloadAsync();
-            Assert.Contains(dialogs.Errors, error => error.Title == "No puedo actualizar la línea temporal");
+            Assert.Contains(dialogs.Errors, error => error.Title == "No se pudo actualizar la línea temporal");
         }
         finally
         {

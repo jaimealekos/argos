@@ -17,7 +17,7 @@ public sealed class MetadataSyncHost : IDisposable
 {
     /// <summary>Aviso único cuando no hay ExifTool disponible.</summary>
     public const string MissingExifToolWarning =
-        "No encuentro ExifTool: los cambios se guardan en Argos pero no en las fotos. Indica su ruta en Ajustes.";
+        "No se encuentra ExifTool: los cambios se guardan en Argos pero no en las fotos. Indica su ruta en Ajustes.";
 
     private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan ForceStopTimeout = TimeSpan.FromSeconds(2);
@@ -215,7 +215,7 @@ public sealed class MetadataSyncHost : IDisposable
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo leer el GPS de las fotos: {ex.Message}");
-            SetStatus(new MetadataStatus("No puedo leer la ubicación de las fotos", null, ex.Message));
+            SetStatus(new MetadataStatus("No se pudo leer la ubicación de las fotos", null, ex.Message));
             return 0;
         }
     }
@@ -468,7 +468,7 @@ public sealed class MetadataSyncHost : IDisposable
     private void ReportUnexpected(Exception exception)
     {
         Trace.TraceWarning($"Fallo al escribir los metadatos: {exception.Message}");
-        SetStatus(new MetadataStatus("No puedo guardar los datos en las fotos", null, exception.Message));
+        SetStatus(new MetadataStatus("No se pudieron guardar los datos en las fotos", null, exception.Message));
     }
 
     private void SetStatus(MetadataStatus? status)

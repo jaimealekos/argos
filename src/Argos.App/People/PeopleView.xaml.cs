@@ -32,7 +32,10 @@ public partial class PeopleView : UserControl, IDisposable
     public void ShowList() => CloseDetail();
 
     /// <summary>Ficha abierta, si la hay; la ventana principal lee de ella la foto con el foco.</summary>
-    internal PersonDetailViewModel? Detail => (DetailRegion.Content as PersonDetailView)?.ViewModel;
+    internal PersonDetailViewModel? Detail => DetailView?.ViewModel;
+
+    /// <summary>Ficha abierta, si la hay.</summary>
+    internal PersonDetailView? DetailView => DetailRegion.Content as PersonDetailView;
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {

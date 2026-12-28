@@ -317,7 +317,7 @@ public sealed class CollectionSession : IDisposable
         }
         catch (SqliteException ex)
         {
-            throw new InvalidOperationException($"No puedo abrir la base de datos de '{root}' en solo lectura.", ex);
+            throw new InvalidOperationException($"No se pudo abrir la base de datos de '{root}' en solo lectura.", ex);
         }
     }
 

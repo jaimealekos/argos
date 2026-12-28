@@ -46,15 +46,13 @@ public class Tarea118PrintVisualTests
             Assert.Equal("\uE81C", log.Content);
             Assert.Equal("Preparar e imprimir (Ctrl+P)", prepare.ToolTip);
             Assert.Equal("Registro de impresión (Ctrl+Mayús+P)", log.ToolTip);
-            Assert.Equal(HorizontalAlignment.Right, search.HorizontalAlignment);
 
             // Imprimir y Registro comparten panel: el orden es el de sus hijos.
             var buttons = (Panel)prepare.Parent;
             Assert.Same(buttons, log.Parent);
             Assert.True(buttons.Children.IndexOf(prepare) < buttons.Children.IndexOf(log),
                 "Imprimir debe quedar a la izquierda del Registro.");
-            Assert.True(Grid.GetColumn(buttons) < Grid.GetColumn(search),
-                "Registro debe quedar pegado a la izquierda de la búsqueda.");
+            Assert.Equal(Grid.GetColumn(buttons) + 1, Grid.GetColumn(search));
         });
     }
 

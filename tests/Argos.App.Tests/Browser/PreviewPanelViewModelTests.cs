@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Argos.App.Tests.Browser;
 
-/// <summary>Selección, tope, resolución de decodificación y cancelación de la vista previa (§8.2.5).</summary>
+/// <summary>Selección, tope, resolución de decodificación y cancelación de la vista previa.</summary>
 public class PreviewPanelViewModelTests
 {
     private static AppServices NewServices(TempCollection tmp) =>

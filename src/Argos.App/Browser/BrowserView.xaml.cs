@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using Argos.App.Shell;
 
 namespace Argos.App.Browser;
@@ -62,7 +63,11 @@ public partial class BrowserView : UserControl, IScreenActivation, IDisposable
     {
         BrowserNavigation? request = _services.Navigation.TakePendingBrowser();
         if (request is not null)
-            _viewModel.Filter.Apply(request.Filter);
+        {
+            _viewModel.ApplyNavigationFilter(request.Filter);
+            // Las filas recién desplegadas no existen hasta la siguiente pasada de maquetación.
+            _ = Dispatcher.InvokeAsync(LeftPane.ScrollToSelected, DispatcherPriority.Loaded);
+        }
 
         await _viewModel.ApplyCurrentAsync();
 

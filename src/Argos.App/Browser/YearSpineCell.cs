@@ -11,7 +11,7 @@ namespace Argos.App.Browser;
 /// </summary>
 public sealed partial class YearSpineCell : GridItem
 {
-    /// <summary>Marco de la celda por arriba y por abajo: el lomo ocupa el hueco de imagen (§15.3.1).</summary>
+    /// <summary>Marco de la celda por arriba y por abajo: el lomo ocupa el hueco de imagen.</summary>
     private const double CellFrameInset = 16;
 
     /// <summary>Texto apilado de las fotos sin fecha: «s.» y «f.» en dos líneas.</summary>
@@ -51,7 +51,7 @@ public sealed partial class YearSpineCell : GridItem
     /// <summary>Texto completo del lomo: «1989» o «Sin fecha» (globo y lector de pantalla).</summary>
     public string YearText => Year is int year ? year.ToString(CultureInfo.InvariantCulture) : "Sin fecha";
 
-    /// <summary>Cifras del año una por línea, o «s.» y «f.» sin fecha (§15.3.3).</summary>
+    /// <summary>Cifras del año una por línea, o «s.» y «f.» sin fecha.</summary>
     public string StackedText => Year is int
         ? string.Join('\n', YearText.ToCharArray())
         : UndatedStackedText;
@@ -69,7 +69,7 @@ public sealed partial class YearSpineCell : GridItem
     [ObservableProperty]
     private double spineWidth;
 
-    /// <summary>Alto del lomo: lado de la celda − 16, el hueco de imagen (§15.3.1).</summary>
+    /// <summary>Alto del lomo: lado de la celda − 16, el hueco de imagen.</summary>
     [ObservableProperty]
     private double spineHeight;
 

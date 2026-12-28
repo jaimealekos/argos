@@ -89,8 +89,8 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// Secuencia que pinta la rejilla: las celdas con un lomo de año antes de la primera foto de
-    /// cada año y, con la casilla «Meses», un lomo de mes en cada cambio de mes
-    /// §14.3.2 y §15.7). La selección, el teclado y el contador usan solo <see cref="Cells"/>.
+    /// cada año y, con la casilla «Meses», un lomo de mes en cada cambio de mes.
+    /// La selección, el teclado y el contador usan solo <see cref="Cells"/>.
     /// </summary>
     public IReadOnlyList<GridItem> Items => _items;
 
@@ -353,8 +353,8 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         Current = null;
         ClearSelectionCore();
         EmptyHasFilters = false;
-        EmptyTitle = "Todavía no he analizado el contenido de las fotos";
-        EmptyMessage = "Argos todavía no ha mirado lo que sale en las fotos. " +
+        EmptyTitle = "El contenido de las fotos está sin analizar";
+        EmptyMessage =
             "Analízalas para poder buscar por lo que aparece en ellas.";
         OnPropertyChanged(nameof(Cells));
         OnPropertyChanged(nameof(Items));
@@ -549,7 +549,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo abrir la foto", ex.Message);
+            _services.Dialogs.ShowError("No se pudo abrir la foto", ex.Message);
         }
     }
 
@@ -571,7 +571,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo mostrar la foto", ex.Message);
+            _services.Dialogs.ShowError("No se pudo mostrar la foto", ex.Message);
         }
     }
 
@@ -673,7 +673,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         _reorderDebounce?.Cancel();
         Interlocked.Increment(ref _reorderVersion);
         _pendingSortRefresh = ApplyAsync(_lastFilter, null);
-        BackgroundTask.Run(_pendingSortRefresh, _services, "No puedo cambiar el orden",
+        BackgroundTask.Run(_pendingSortRefresh, _services, "No se pudo cambiar el orden",
             "La rejilla no se ha podido reordenar");
     }
 
@@ -742,7 +742,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
             return;
         }
 
-        // El lomo y el marbete cambian de fila de la tabla a la vez que la miniatura (§14.3.3).
+        // El lomo y el marbete cambian de fila de la tabla a la vez que la miniatura.
         RefreshLabelMetrics();
         RefreshSpineMetrics();
 
@@ -811,7 +811,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         else
         {
             _pendingRefresh = RefreshAttributesAsync(ids, version);
-            BackgroundTask.Run(_pendingRefresh, _services, "No puedo actualizar las celdas",
+            BackgroundTask.Run(_pendingRefresh, _services, "No se pudieron actualizar las celdas",
                 "Los cambios de las fotos no se han podido mostrar");
         }
 
@@ -883,7 +883,7 @@ public partial class PhotoGridViewModel : ObservableObject, IDisposable
         var cts = new CancellationTokenSource();
         _reorderDebounce = cts;
         _pendingPhotosReorder = ReorderAfterDelayAsync(version, cts.Token);
-        BackgroundTask.Run(_pendingPhotosReorder, _services, "No puedo reordenar la rejilla",
+        BackgroundTask.Run(_pendingPhotosReorder, _services, "No se pudo reordenar la rejilla",
             "La rejilla no se ha podido reordenar con los datos nuevos");
     }
 

@@ -36,7 +36,7 @@ public class BrowserContentTests
 
         Assert.True(browser.ContentIndexEmpty);
         Assert.True(browser.Grid.IsEmpty);
-        Assert.Contains("analizado", browser.Grid.EmptyTitle);
+        Assert.Contains("sin analizar", browser.Grid.EmptyTitle);
         services.CloseCollection();
     }
 

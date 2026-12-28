@@ -17,11 +17,11 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Grid Background="Transparent">
-                            <Border x:Name="Hover" Margin="4,0" CornerRadius="4"
+                            <Border x:Name="Hover" Margin="4,0" CornerRadius="2"
                                     Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
-                            <Border x:Name="Selected" Margin="4,0" CornerRadius="4"
+                            <Border x:Name="Selected" Margin="4,0" CornerRadius="2"
                                     Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                            <Border x:Name="Indicator" Width="3" Height="18" CornerRadius="1.5"
+                            <Border x:Name="Indicator" Width="3" Height="18" CornerRadius="0"
                                     HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,0,0"
                                     Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
                             <ContentPresenter Margin="12,0" VerticalAlignment="Center" />
@@ -95,8 +95,8 @@
                             </Style.Triggers>
                         </Style>
                     </Grid.Style>
-                    <Border CornerRadius="8" Background="{DynamicResource Argos.Brush.Sunken}" />
-                    <Border CornerRadius="8">
+                    <Border CornerRadius="2" Background="{DynamicResource Argos.Brush.Sunken}" />
+                    <Border CornerRadius="2">
                         <Border.Background>
                             <ImageBrush ImageSource="{Binding Crop}" Stretch="UniformToFill" />
                         </Border.Background>
@@ -104,7 +104,7 @@
                 </Grid>
 
                 <!-- Seleccionada: solo aro, la cara a la vista. -->
-                <Border x:Name="SelectedRing" Grid.Row="0" CornerRadius="8" BorderThickness="4"
+                <Border x:Name="SelectedRing" Grid.Row="0" CornerRadius="2" BorderThickness="4"
                         BorderBrush="{DynamicResource Argos.Brush.Accent}" Opacity="0" IsHitTestVisible="False">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -128,7 +128,7 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <Border CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.Face.Halo}" />
+                    <Border CornerRadius="2" BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.Face.Halo}" />
                 </Border>
 
                 <!-- Cursor de teclado: va por fuera del recorte. -->
@@ -174,7 +174,7 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                Foreground="{DynamicResource Argos.Brush.OnAccent}"
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
@@ -243,10 +243,12 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Margin="16,16,16,0">
+            <StackPanel Grid.Row="0">
+                <!-- Letrero de la ventana principal. -->
+                <ContentControl x:Name="BrandSlot" Focusable="False" />
                 <TextBlock Text="Carpeta" Style="{StaticResource Argos.Text.CaptionStrong}"
-                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,0,0,4" />
-                <ComboBox x:Name="FolderSelector" Height="36" IsEnabled="{Binding CanEdit}" />
+                           Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="16,16,16,4" />
+                <ComboBox x:Name="FolderSelector" Height="36" Margin="16,0" IsEnabled="{Binding CanEdit}" />
             </StackPanel>
 
             <Button x:Name="AnalyzeButton" Grid.Row="1" Content="Analizar…" Margin="16,12,16,16"
@@ -603,7 +605,7 @@
                 <Grid x:Name="SizeHost" Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
                     <StackPanel x:Name="SizeFull" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{StaticResource Argos.Glyph.Picture}" FontFamily="{StaticResource Argos.Font.Icons}"
-                                   FontSize="12" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                                   FontSize="16" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                    IsHitTestVisible="False" VerticalAlignment="Center" />
                         <Slider x:Name="SizeSlider" Width="{StaticResource Argos.Faces.SliderWidth}" Margin="8,0"
                                 Minimum="96" Maximum="200" TickFrequency="8"
@@ -657,7 +659,7 @@
 
         <Popup x:Name="SizePopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
                PopupAnimation="Fade">
-            <Border Background="{DynamicResource Argos.Brush.Card}" CornerRadius="8" BorderThickness="1"
+            <Border Background="{DynamicResource Argos.Brush.Card}" CornerRadius="2" BorderThickness="1"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}"
                     Effect="{DynamicResource Argos.Shadow.Flyout}"
                     Padding="12" Width="{StaticResource Argos.Faces.SizeFlyoutWidth}">

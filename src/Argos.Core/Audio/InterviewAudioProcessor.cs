@@ -54,9 +54,9 @@ public sealed class InterviewAudioProcessor
         ArgumentNullException.ThrowIfNull(wavPath);
         ArgumentNullException.ThrowIfNull(journalPath);
         if (!File.Exists(wavPath))
-            throw new FileNotFoundException("No encuentro el WAV de la grabación.", wavPath);
+            throw new FileNotFoundException("No se encuentra el WAV de la grabación.", wavPath);
         if (!File.Exists(journalPath))
-            throw new FileNotFoundException("No encuentro el diario de la grabación.", journalPath);
+            throw new FileNotFoundException("No se encuentra el diario de la grabación.", journalPath);
 
         string grabbingDir = Path.GetDirectoryName(wavPath) ?? string.Empty;
         var parts = new List<(Segment Segment, string FinalPath, string PartPath)>();

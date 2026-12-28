@@ -51,7 +51,7 @@ public class TimelineVisualTests
                     StaPump.PumpUntil(_host.Dispatcher, () => viewModel.HasSelection, TimeSpan.FromSeconds(20));
                     WaitForContent(viewModel);
 
-                    // §15.1: la década con más fotos (1980, con 3) y la primera foto en la vista previa.
+                    // La década con más fotos (1980, con 3) y la primera foto en la vista previa.
                     selectedDecade = viewModel.SelectedDecade ?? -1;
                     previewPainted = !viewModel.Preview.IsEmpty && viewModel.Preview.Title != "Vista previa";
 
@@ -109,7 +109,7 @@ public class TimelineVisualTests
 
                     _host.App.Resources.MergedDictionaries[0] = dark;
 
-                    // §15.3: a 220 px la pista de las barras nunca baja de 92 px (§3).
+                    // A 220 px la pista de las barras nunca baja de 92 px.
                     var list = (ListBox)((TimelineLeftPane)view.WorkspaceControl.LeftPane!).FindName("YearsList")!;
                     Border? track = FindByName<Border>(list, "Track");
                     Assert.True(track is not null && track.ActualWidth >= 92,
@@ -157,7 +157,7 @@ public class TimelineVisualTests
                     var viewModel = (TimelineViewModel)view.DataContext;
                     StaPump.PumpUntil(_host.Dispatcher, () => viewModel.Rows.Count > 0, TimeSpan.FromSeconds(20));
 
-                    // §15.2: 1968 es una década de un solo año: la lista no inventa filas antes ni
+                    // 1968 es una década de un solo año: la lista no inventa filas antes ni
                     // después de la única foto (solo «Años 60» y «1968»).
                     singleYearDecade = viewModel.ScrollRows.Count == 2
                         && viewModel.Rows[0].Kind == TimelineRowKind.Decade
@@ -171,7 +171,7 @@ public class TimelineVisualTests
                     _host.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
                     Save(view, "tarea38-timeline-1968-dark.png");
 
-                    // §15.5: ← desde un año elige su década.
+                    // ← desde un año elige su década.
                     _ = viewModel.MoveToDecadeAsync();
                     StaPump.PumpUntil(_host.Dispatcher, () => viewModel.SelectedDecade == 1960, TimeSpan.FromSeconds(10));
                     decadeSelectedFromLeft = viewModel.SelectedDecade == 1960 && viewModel.SelectedYear is null;
@@ -179,7 +179,7 @@ public class TimelineVisualTests
                     _host.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
                     Save(view, "tarea38-timeline-decada-dark.png");
 
-                    // §15.6: «Sin fecha» fija al pie, sin barra.
+                    // «Sin fecha» fija al pie, sin barra.
                     _ = viewModel.SelectUndatedAsync();
                     StaPump.PumpUntil(_host.Dispatcher, () => viewModel.UndatedSelected, TimeSpan.FromSeconds(10));
                     WaitForContent(viewModel);

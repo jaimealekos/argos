@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Copia literal de Almendros; no se modifica. -->
+    <!-- Versión de Argos de Almendros. -->
     <Content Include="Negatives\almendros\index.html">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <TargetPath>Negatives\almendros\index.html</TargetPath>
@@ -29,6 +29,14 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <TargetPath>exiftool\argos.config</TargetPath>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+    <!-- La página de Negativos es HTML y no lee los recursos de WPF: lleva su copia al lado. Va como None y no
+         como Content: con Content, WPF busca la letra en un fichero Fonts\ junto al exe, no en el recurso. -->
+    <None Include="Fonts\Geist-*.ttf" Link="Negatives\almendros\fuentes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Fonts\*-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

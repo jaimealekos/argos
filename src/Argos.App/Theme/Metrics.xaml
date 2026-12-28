@@ -25,17 +25,17 @@
     <!-- Tarjeta de la portada: foto, datos y, al pie, la casilla «Solo lectura». -->
     <sys:Double x:Key="Argos.Home.CardHeight">352</sys:Double>
 
-    <sys:Double x:Key="Argos.Height.Control">40</sys:Double>
+    <sys:Double x:Key="Argos.Height.Control">36</sys:Double>
     <sys:Double x:Key="Argos.Height.Chip">32</sys:Double>
     <sys:Double x:Key="Argos.Height.Row">48</sys:Double>
     <sys:Double x:Key="Argos.Height.TreeRow">18</sys:Double>
-    <sys:Double x:Key="Argos.Height.IconButton">44</sys:Double>
-    <sys:Double x:Key="Argos.Height.TopBar">56</sys:Double>
+    <sys:Double x:Key="Argos.Height.IconButton">36</sys:Double>
     <sys:Double x:Key="Argos.Height.FilterBar">52</sys:Double>
     <sys:Double x:Key="Argos.Height.StatusBar">32</sys:Double>
     <sys:Double x:Key="Argos.Height.DetailHeader">52</sys:Double>
     <sys:Double x:Key="Argos.Height.SectionHeader">40</sys:Double>
     <sys:Double x:Key="Argos.Height.TreeMin">160</sys:Double>
+    <sys:Double x:Key="Argos.Height.TopBar">56</sys:Double>
     <sys:Double x:Key="Argos.Height.DataPanelMin">160</sys:Double>
 
     <!-- Monitor de la entrevista en la vista previa: cabecera 28 + dibujo 96. -->
@@ -88,7 +88,7 @@
     <win:GridLength x:Key="Argos.Years.LabelColumn">36</win:GridLength>
     <sys:Double x:Key="Argos.Years.BarHeight">12</sys:Double>
     <sys:Double x:Key="Argos.Years.BarMin">2</sys:Double>
-    <win:CornerRadius x:Key="Argos.Years.BarRadius">0,2,2,0</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Years.BarRadius">0</win:CornerRadius>
     <!-- Degradado de recorte del nombre de carpeta del árbol. -->
     <sys:Double x:Key="Argos.Width.FadeTrim">24</sys:Double>
     <sys:Double x:Key="Argos.Width.MenuMin">200</sys:Double>
@@ -100,8 +100,8 @@
     <sys:Int32 x:Key="Argos.Preview.MosaicMax">16</sys:Int32>
     <sys:Double x:Key="Argos.Preview.ReferenceAspect">1.5</sys:Double>
     <sys:Double x:Key="Argos.Preview.NameMinCell">120</sys:Double>
-    <!-- Cabecera de la vista previa: por debajo de este ancho de texto se oculta la fecha (§14.5). -->
-    <sys:Double x:Key="Argos.Preview.HeaderDateMinWidth">200</sys:Double>
+    <!-- Cabecera de la vista previa: por debajo de este ancho de texto se oculta la fecha. -->
+    <sys:Double x:Key="Argos.Preview.HeaderDateMinWidth">240</sys:Double>
     <core:Duration x:Key="Argos.Duration.PreviewSettle">0:0:0.150</core:Duration>
     <core:Duration x:Key="Argos.Duration.PreviewBusy">0:0:0.500</core:Duration>
 
@@ -114,8 +114,10 @@
     <sys:Double x:Key="Argos.Filter.CellHeight">30</sys:Double>
     <sys:Double x:Key="Argos.Filter.DotSize">12</sys:Double>
     <sys:Double x:Key="Argos.Filter.DotSizeChecked">16</sys:Double>
-    <sys:Double x:Key="Argos.Filter.HeaderFullMin">560</sys:Double>
-    <sys:Double x:Key="Argos.Filter.HeaderCompactMin">400</sys:Double>
+    <sys:Double x:Key="Argos.Filter.HeaderFullMin">760</sys:Double>
+    <sys:Double x:Key="Argos.Filter.HeaderCompactMin">640</sys:Double>
+    <!-- Con menos ancho se esconde el deslizador de tamaño (queda Ctrl + rueda) y cabe el título. -->
+    <sys:Double x:Key="Argos.Filter.HeaderSliderMin">340</sys:Double>
     <sys:Double x:Key="Argos.Filter.SliderCompact">96</sys:Double>
 
     <!-- Lomo de mes: mitad de ancho que el de año, letra más pequeña y tenue.
@@ -162,32 +164,32 @@
     <sys:Double x:Key="Argos.Faces.LegendMin">720</sys:Double>
 
     <!-- Recortes redondeados de los retratos 3:4. -->
-    <RectangleGeometry x:Key="Argos.Clip.Portrait" Rect="0,0,144,192" RadiusX="8" RadiusY="8" />
-    <RectangleGeometry x:Key="Argos.Clip.PortraitCard" Rect="0,0,144,192" RadiusX="12" RadiusY="12" />
-    <RectangleGeometry x:Key="Argos.Clip.PortraitSmall" Rect="0,0,72,96" RadiusX="8" RadiusY="8" />
-    <RectangleGeometry x:Key="Argos.Clip.PortraitMedium" Rect="0,0,96,128" RadiusX="8" RadiusY="8" />
+    <RectangleGeometry x:Key="Argos.Clip.Portrait" Rect="0,0,144,192" RadiusX="2" RadiusY="2" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitCard" Rect="0,0,144,192" RadiusX="2" RadiusY="2" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitSmall" Rect="0,0,72,96" RadiusX="2" RadiusY="2" />
+    <RectangleGeometry x:Key="Argos.Clip.PortraitMedium" Rect="0,0,96,128" RadiusX="2" RadiusY="2" />
 
-    <win:CornerRadius x:Key="Argos.Radius.Indicator">1.5</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Indicator">0</win:CornerRadius>
     <win:CornerRadius x:Key="Argos.Radius.Nested">2</win:CornerRadius>
-    <win:CornerRadius x:Key="Argos.Radius.Small">4</win:CornerRadius>
-    <win:CornerRadius x:Key="Argos.Radius.Control">4</win:CornerRadius>
-    <win:CornerRadius x:Key="Argos.Radius.Overlay">8</win:CornerRadius>
-    <win:CornerRadius x:Key="Argos.Radius.Card">12</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Small">2</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Control">2</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Overlay">4</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.Card">2</win:CornerRadius>
     <!-- Anillo del cursor de teclado de Caras: radio 8 del recorte + 3 de margen (exterior) y + 2 (interior). -->
-    <win:CornerRadius x:Key="Argos.Radius.FaceCursorOuter">11</win:CornerRadius>
-    <win:CornerRadius x:Key="Argos.Radius.FaceCursorInner">10</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.FaceCursorOuter">5</win:CornerRadius>
+    <win:CornerRadius x:Key="Argos.Radius.FaceCursorInner">4</win:CornerRadius>
 
     <win:Thickness x:Key="Argos.Focus.Margin">-3</win:Thickness>
 
-    <core:Duration x:Key="Argos.Duration.Faster">0:0:0.083</core:Duration>
-    <core:Duration x:Key="Argos.Duration.Instant">0:0:0.120</core:Duration>
-    <core:Duration x:Key="Argos.Duration.Fast">0:0:0.167</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Faster">0:0:0.100</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Instant">0:0:0.100</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Fast">0:0:0.100</core:Duration>
     <core:Duration x:Key="Argos.Duration.Normal">0:0:0.200</core:Duration>
-    <core:Duration x:Key="Argos.Duration.Slow">0:0:0.240</core:Duration>
+    <core:Duration x:Key="Argos.Duration.Slow">0:0:0.200</core:Duration>
 
-    <media:KeySpline x:Key="Argos.Spline.Decelerate">0,0 0,1</media:KeySpline>
+    <media:KeySpline x:Key="Argos.Spline.Decelerate">0.2,0.7 0.2,1</media:KeySpline>
     <media:KeySpline x:Key="Argos.Spline.Accelerate">1,0 1,1</media:KeySpline>
-    <media:KeySpline x:Key="Argos.Spline.Standard">0.8,0 0.2,1</media:KeySpline>
+    <media:KeySpline x:Key="Argos.Spline.Standard">0.2,0.7 0.2,1</media:KeySpline>
     <!-- Mapa. -->
     <sys:Double x:Key="Argos.Width.MapMin">360</sys:Double>
     <sys:Double x:Key="Argos.Height.MapMin">320</sys:Double>

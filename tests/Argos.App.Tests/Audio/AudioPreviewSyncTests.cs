@@ -43,7 +43,7 @@ public class AudioPreviewSyncTests
     }
 
     /// <summary>
-    /// El troceado de la entrevista avisa de las notas nuevas; si la foto de la
+    /// Tareas 158 y 159: el troceado de la entrevista avisa de las notas nuevas; si la foto de la
     /// vista previa no tenía ninguna, el reproductor se despliega solo. Con notas previas no.
     /// </summary>
     [Fact]
@@ -58,14 +58,21 @@ public class AudioPreviewSyncTests
         await browser.Grid.ApplyAsync(new PhotoFilter());
         long photoId = browser.Grid.Cells[0].PhotoId;
 
+        // La carga inicial (sin notas) tiene que haber terminado: si no, recogería ella la nota nueva.
+        var loaded = new TaskCompletionSource();
+        browser.Workspace.Audio.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AudioStripViewModel.HasNotes))
+                loaded.TrySetResult();
+        };
         browser.Grid.SelectSingle(browser.Grid.Cells[0]);
-        await Task.Delay(100);
+        await loaded.Task.WaitAsync(Timeout);
         Assert.False(browser.Workspace.Audio.HasNotes);
 
         services.Session!.Db.Catalog.AddRecording(photoId, "voz.wav", 5000);
         services.AudioNotes!.NotifyAdded(new[] { photoId });
-        await WaitUntil(() => browser.Workspace.Audio.HasNotes);
-        Assert.True(browser.Workspace.IsAudioOpen);
+        await WaitUntil(() => browser.Workspace.IsAudioOpen);
+        Assert.True(browser.Workspace.Audio.HasNotes);
 
         browser.Workspace.IsAudioOpen = false;
         services.Session.Db.Catalog.AddRecording(photoId, "voz2.wav", 5000);
@@ -75,7 +82,7 @@ public class AudioPreviewSyncTests
         services.CloseCollection();
     }
 
-    /// <summary>Borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
+    /// <summary>Tarea 165: borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
     [Fact]
     public async Task DeletingTheLastNote_ClearsTheThumbnailMicrophone()
     {
@@ -101,7 +108,7 @@ public class AudioPreviewSyncTests
     }
 
     /// <summary>
-    /// El modo de notas sigue activado al cambiar de foto; el reproductor sale en las
+    /// Tarea 166: el modo de notas sigue activado al cambiar de foto; el reproductor sale en las
     /// fotos con notas y no en las que no tienen. No se activa en una foto sin notas; el
     /// micrófono lo apaga para todas.
     /// </summary>

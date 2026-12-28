@@ -32,9 +32,6 @@ public partial class HomeView : UserControl
         PreviewKeyDown += OnPreviewKeyDown;
     }
 
-    /// <summary>La vista pide abrir los ajustes.</summary>
-    public event EventHandler? SettingsRequested;
-
     private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         if (_viewModel is not null)
@@ -461,7 +458,4 @@ public partial class HomeView : UserControl
 
     /// <summary>La casilla «Solo lectura» no debe abrir la colección: el clic se queda en la tarjeta.</summary>
     private void OnReadOnlyChipClick(object sender, MouseButtonEventArgs e) => e.Handled = true;
-
-    private void OnSettingsClick(object sender, RoutedEventArgs e) =>
-        SettingsRequested?.Invoke(this, EventArgs.Empty);
 }

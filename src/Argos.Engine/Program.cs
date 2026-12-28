@@ -57,7 +57,7 @@ public static class Program
 
         if (!useFake && !File.Exists(Path.Combine(modelsDir!, "active.json")))
         {
-            Console.Error.WriteLine($"No encuentro los modelos en '{modelsDir}' (falta active.json). Reinstala Argos.");
+            Console.Error.WriteLine($"No se encuentran los modelos en '{modelsDir}' (falta active.json). Reinstala Argos.");
             return 2;
         }
 

@@ -59,7 +59,7 @@
                 <DataTrigger Binding="{Binding IsMouseOver, ElementName=CardButton}" Value="True">
                     <Setter TargetName="PortraitStroke" Property="Visibility" Value="Visible" />
                 </DataTrigger>
-                <!-- El recorte llega después de la ficha: fundido 0→1 al aparecer (§8.4). -->
+                <!-- El recorte llega después de la ficha: fundido 0→1 al aparecer. -->
                 <DataTrigger Binding="{Binding Portrait}" Value="{x:Null}">
                     <Setter TargetName="PortraitImage" Property="Opacity" Value="0" />
                     <DataTrigger.ExitActions>
@@ -90,7 +90,7 @@
                             CornerRadius="{StaticResource Argos.Radius.Overlay}"
                             Background="{DynamicResource Argos.Brush.Sunken}">
                         <TextBlock Text="{StaticResource Argos.Glyph.Faces}"
-                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                                    Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -174,7 +174,7 @@
                                    VerticalAlignment="Center" />
                         <TextBlock Text="{Binding OrderText}" Style="{StaticResource Argos.Text.BodyStrong}"
                                    VerticalAlignment="Center" />
-                        <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                        <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                    Margin="4,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                     <Button.ContextMenu>
@@ -204,7 +204,7 @@
 
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420"
                             Visibility="{Binding ShowEmpty, Converter={StaticResource Argos.BoolToVisibility}}">
-                    <TextBlock Text="&#xE716;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                    <TextBlock Text="&#xE716;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                                Foreground="{DynamicResource Argos.Brush.TextTertiary}" HorizontalAlignment="Center" />
                     <TextBlock Text="{Binding EmptyTitle}" Style="{StaticResource Argos.Text.Subtitle}"
                                TextAlignment="Center" TextWrapping="Wrap" Margin="0,16,0,0" />

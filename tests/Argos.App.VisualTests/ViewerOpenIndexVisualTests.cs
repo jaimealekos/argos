@@ -141,6 +141,63 @@ public class ViewerOpenIndexVisualTests
         Assert.Equal(expected, photoId);
     }
 
+    /// <summary>Flecha derecha en la última foto: primera foto y aviso centrado que se retira solo.</summary>
+    [Fact]
+    public async Task RightArrowAtTheLastPhoto_WrapsAndShowsATemporaryNotice()
+    {
+        using var tmp = new TempCollection();
+        for (int i = 1; i <= 3; i++)
+            tmp.WriteJpeg($"1990.05.05 Tres/1990-{i}.jpg");
+        AppServices services = await BrowserTestSupport.OpenAsync(tmp);
+
+        try
+        {
+            _host.Run(() =>
+            {
+                long[] ids = services.Session!.Db.Catalog.GetPhotos().Select(photo => photo.Id).ToArray();
+                ViewerHarness harness = ShowViewer(services, ids, 2);
+                try
+                {
+                    var pill = (FrameworkElement)harness.Window.FindName("WrapPill")!;
+                    var text = (TextBlock)harness.Window.FindName("WrapText")!;
+                    Assert.Equal(Visibility.Collapsed, pill.Visibility);
+
+                    PressKey(harness.Window, Key.Right);
+                    harness.Window.UpdateLayout();
+                    Assert.Equal(0, harness.ViewModel.Index);
+                    Assert.Equal(Visibility.Visible, pill.Visibility);
+                    Assert.Equal("Vuelta al principio", text.Text);
+                    var root = (FrameworkElement)pill.Parent;
+                    Point center = pill.TranslatePoint(new Point(pill.ActualWidth / 2, pill.ActualHeight / 2), root);
+                    Assert.Equal(root.ActualWidth / 2, center.X, 1.0);
+                    Assert.Equal(root.ActualHeight / 2, center.Y, 1.0);
+
+                    PressKey(harness.Window, Key.Left);
+                    Assert.Equal(2, harness.ViewModel.Index);
+                    Assert.Equal("Vuelta al final", text.Text);
+
+                    StaPump.PumpUntil(_host.Dispatcher,
+                        () => pill.Visibility == Visibility.Collapsed, TimeSpan.FromSeconds(10));
+                    Assert.Equal(Visibility.Collapsed, pill.Visibility);
+                }
+                finally
+                {
+                    harness.Window.Close();
+                }
+            });
+        }
+        finally
+        {
+            services.CloseCollection();
+        }
+    }
+
+    private static void PressKey(Window window, Key key) =>
+        window.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(window)!, 0, key)
+        {
+            RoutedEvent = Keyboard.PreviewKeyDownEvent,
+        });
+
     [Fact]
     public async Task Filmstrip_FollowsThePhotoWhenMovingWithTheArrows()
     {

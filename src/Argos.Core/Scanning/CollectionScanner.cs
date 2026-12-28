@@ -74,7 +74,7 @@ public sealed class CollectionScanner
         if (oldPath.Equals(newPath, StringComparison.Ordinal))
             return false;
         if (IsUnder(newPath, oldPath) || IsUnder(oldPath, newPath))
-            throw new ArgumentException($"No puedo renombrar '{oldPath}' como '{newPath}': una está dentro de la otra.");
+            throw new ArgumentException($"No se pudo renombrar '{oldPath}' como '{newPath}': una está dentro de la otra.");
 
         var changedIds = new List<long>();
         lock (CatalogGate.Lock)
@@ -152,7 +152,7 @@ public sealed class CollectionScanner
                     if (!catalog.TryDeleteFolderIfEmpty(merged.Id))
                     {
                         throw new InvalidOperationException(
-                            $"No puedo fusionar la carpeta '{merged.RelPath}': todavía tiene fotos o subcarpetas.");
+                            $"No se pudo fusionar la carpeta '{merged.RelPath}': todavía tiene fotos o subcarpetas.");
                     }
                 }
             });
@@ -594,7 +594,7 @@ public sealed class CollectionScanner
                 // Si la raíz del recorrido no es accesible, el escaneo falla sin marcar nada:
                 // una unidad de red caída no debe convertirse en una colección de bajas.
                 if (string.Equals(folder, scope, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException($"No puedo recorrer la carpeta '{absolute}': {ex.Message}", ex);
+                    throw new InvalidOperationException($"No se pudo recorrer la carpeta '{absolute}': {ex.Message}", ex);
 
                 failed++;
                 AddError(errors, folder, ex.Message);

@@ -40,7 +40,7 @@
                                 <Border Background="Transparent" Width="{StaticResource Argos.Tree.Chevron}"
                                         Height="{StaticResource Argos.Height.TreeRow}">
                                     <TextBlock x:Name="Chevron" Text="&#xE76C;"
-                                               FontFamily="{StaticResource Argos.Font.Icons}" FontSize="10"
+                                               FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                                Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
@@ -57,7 +57,7 @@
                         </ToggleButton.Template>
                     </ToggleButton>
                     <TextBlock x:Name="RootGlyph" Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}"
-                               FontSize="12" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
+                               FontSize="16" Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
                 </Grid>
 
@@ -73,7 +73,7 @@
                                       FadeWidth="{StaticResource Argos.Width.FadeTrim}" />
 
                 <TextBlock x:Name="NoteGlyph" Grid.Column="2" Text="&#xE70B;"
-                           FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                           FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                            Foreground="{DynamicResource Argos.Brush.TextTertiary}" Margin="6,0,0,0"
                            VerticalAlignment="Center"
                            Visibility="{Binding HasNote, Converter={StaticResource Argos.BoolToVisibility}}" />
@@ -136,13 +136,13 @@
                                     </EventTrigger>
                                 </Grid.Triggers>
                                 <Grid Margin="{StaticResource Argos.Tree.Plate}">
-                                    <Border x:Name="SelectionLayer" CornerRadius="4" IsHitTestVisible="False"
+                                    <Border x:Name="SelectionLayer" CornerRadius="2" IsHitTestVisible="False"
                                             Background="{DynamicResource Argos.Brush.SelectionFill}" Opacity="0" />
-                                    <Border x:Name="HoverLayer" CornerRadius="4" IsHitTestVisible="False"
+                                    <Border x:Name="HoverLayer" CornerRadius="2" IsHitTestVisible="False"
                                             Background="{DynamicResource Argos.Brush.FillSubtleHover}" Opacity="0" />
-                                    <Border x:Name="PressedLayer" CornerRadius="4" IsHitTestVisible="False"
+                                    <Border x:Name="PressedLayer" CornerRadius="2" IsHitTestVisible="False"
                                             Background="{DynamicResource Argos.Brush.FillSubtlePressed}" Opacity="0" />
-                                    <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="1.5"
+                                    <Border x:Name="Indicator" Width="3" Height="12" CornerRadius="0"
                                             IsHitTestVisible="False"
                                             HorizontalAlignment="Left" VerticalAlignment="Center"
                                             Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />

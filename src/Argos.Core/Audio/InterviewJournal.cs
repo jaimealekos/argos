@@ -67,7 +67,7 @@ public static class InterviewJournal
         if (path is null)
             throw new ArgumentNullException(nameof(path));
         if (!File.Exists(path))
-            throw new FileNotFoundException("No encuentro el diario de la grabación.", path);
+            throw new FileNotFoundException("No se encuentra el diario de la grabación.", path);
 
         long? stopMs = null;
         var photos = new List<InterviewPhotoEvent>();

@@ -16,7 +16,7 @@ namespace Argos.App.Browser;
 
 /// <summary>
 /// Una foto seleccionada para la vista previa: identificador, nombre visible y los datos que
-/// pinta la cabecera (§14.5): carpeta y fecha efectiva.
+/// pinta la cabecera: carpeta y fecha efectiva.
 /// </summary>
 public sealed record PreviewItem(long PhotoId, string FileName)
 {
@@ -134,7 +134,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string title = "Vista previa";
 
-    /// <summary>Fecha efectiva de la cabecera; solo con una foto y si se conoce (§14.5).</summary>
+    /// <summary>Fecha efectiva de la cabecera; solo con una foto y si se conoce.</summary>
     [ObservableProperty]
     private string? headerDate;
 
@@ -146,7 +146,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string? folderName;
 
-    /// <summary>Descripción emergente del nombre: el título y, si la hay, la fecha (§14.5).</summary>
+    /// <summary>Descripción emergente del nombre: el título y, si la hay, la fecha.</summary>
     [ObservableProperty]
     private string? headerToolTip;
 
@@ -154,7 +154,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool isEmpty = true;
 
-    /// <summary>La carga tarda más de 500 ms: se pinta el indicador de progreso (§8.2.5).</summary>
+    /// <summary>La carga tarda más de 500 ms: se pinta el indicador de progreso.</summary>
     [ObservableProperty]
     private bool isBusy;
 
@@ -196,7 +196,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     /// <summary>Hay más de una foto seleccionada.</summary>
     public bool IsMultiple => Total > 1;
 
-    /// <summary>Nombre accesible del lienzo para el lector de pantalla (§8.2.5).</summary>
+    /// <summary>Nombre accesible del lienzo para el lector de pantalla.</summary>
     public string AutomationName
     {
         get
@@ -351,7 +351,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
         IsFaceLabelOpen = true;
         _pendingPeople = LoadPeopleAsync();
         BackgroundTask.Run(_pendingPeople, _services,
-            "No puedo leer las personas", "Los nombres para el autocompletado no se han podido cargar");
+            "No se pudieron leer las personas", "Los nombres para el autocompletado no se han podido cargar");
         return true;
     }
 
@@ -430,7 +430,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
             }
             else
             {
-                _services.Dialogs.ShowError("No puedo añadir la cara",
+                _services.Dialogs.ShowError("No se pudo añadir la cara",
                     "La colección está cerrada o se está cerrando. Vuelve a abrirla y dibuja la cara de nuevo.");
             }
 
@@ -438,8 +438,8 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            Trace.TraceWarning($"No puedo añadir la cara de la vista previa: {ex.Message}");
-            _services.Dialogs.ShowError("No puedo añadir la cara",
+            Trace.TraceWarning($"No se pudo añadir la cara de la vista previa: {ex.Message}");
+            _services.Dialogs.ShowError("No se pudo añadir la cara",
                 $"La cara no se ha podido guardar: {ex.Message}");
             return false;
         }
@@ -581,7 +581,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
 
         _pendingFaceCommit = CommitOrCancelOnFocusLostAsync();
         BackgroundTask.Run(_pendingFaceCommit, _services,
-            "No puedo añadir la cara", "La cara de la vista previa no se ha podido guardar");
+            "No se pudo añadir la cara", "La cara de la vista previa no se ha podido guardar");
     }
 
     /// <summary>Espera a que termine la lectura de nombres para el autocompletado; lo usan las pruebas.</summary>
@@ -595,7 +595,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
     {
         _pendingFaces = LoadFacesAsync();
         BackgroundTask.Run(_pendingFaces, _services,
-            "No puedo leer las caras", "Las caras de la vista previa no se han podido mostrar");
+            "No se pudieron leer las caras", "Las caras de la vista previa no se han podido mostrar");
     }
 
     /// <summary>
@@ -674,7 +674,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
 
         int version = Interlocked.Increment(ref _headerVersion);
         _pendingHeader = RefreshHeaderAsync(version);
-        BackgroundTask.Run(_pendingHeader, _services, "No puedo actualizar la vista previa",
+        BackgroundTask.Run(_pendingHeader, _services, "No se pudo actualizar la vista previa",
             "La fecha de la vista previa no se ha podido actualizar");
     }
 
@@ -723,7 +723,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(AutomationName));
     }
 
-    /// <summary>Fecha común a todas las fotos, o null si alguna difiere o no se conoce (§14.5).</summary>
+    /// <summary>Fecha común a todas las fotos, o null si alguna difiere o no se conoce.</summary>
     private static string? SharedDate(IReadOnlyList<PreviewItem> photos)
     {
         string? date = photos[0].DateText;
@@ -834,7 +834,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
             if (thumbnail is not null && !token.IsCancellationRequested)
                 ApplyImage(tile, thumbnail, sharp: false);
 
-            // Si la celda cabe en la caché y ya hay miniatura, no se decodifica nada (§8.2.5).
+            // Si la celda cabe en la caché y ya hay miniatura, no se decodifica nada.
             bool needsDecode = DecodeHook is not null || thumbnail is null || targetPixels > ThumbnailMaxEdge;
             if (!needsDecode)
                 return;
@@ -918,7 +918,7 @@ public partial class PreviewPanelViewModel : ObservableObject, IDisposable
         RunOnUi(Update);
     }
 
-    /// <summary>Enciende el indicador solo si la carga sigue pendiente pasados 500 ms (§8.2.5).</summary>
+    /// <summary>Enciende el indicador solo si la carga sigue pendiente pasados 500 ms.</summary>
     private async Task ShowBusyAfterDelayAsync(CancellationToken token)
     {
         try

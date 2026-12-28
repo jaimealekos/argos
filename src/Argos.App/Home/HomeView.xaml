@@ -20,7 +20,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="12" ClipToBounds="True"
+                                CornerRadius="2" ClipToBounds="True"
                                 Effect="{DynamicResource Argos.Shadow.Card}">
                             <Border.RenderTransform>
                                 <TranslateTransform x:Name="Shift" Y="0" />
@@ -67,7 +67,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Grid>
-                            <Rectangle x:Name="Outline" RadiusX="12" RadiusY="12" StrokeThickness="2"
+                            <Rectangle x:Name="Outline" RadiusX="2" RadiusY="2" StrokeThickness="1"
                                        Stroke="{DynamicResource Argos.Brush.StrokeField}"
                                        StrokeDashArray="4 4" Fill="Transparent" />
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -121,7 +121,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                    <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                                Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="{Binding HasCovers, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
@@ -143,7 +143,7 @@
 
                 <Grid Grid.Row="1" Margin="16,16,16,4">
                     <StackPanel VerticalAlignment="Top">
-                        <TextBlock Text="{Binding Name}" Style="{StaticResource Argos.Text.Subtitle}"
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource Argos.Text.Subtitle}" Margin="0,0,32,0"
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{Binding PhotosText}" Style="{StaticResource Argos.Text.Body}"
                                    Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,4,0,0" />
@@ -151,7 +151,7 @@
                                    TextTrimming="CharacterEllipsis" Margin="0,4,0,0" ToolTip="{Binding Path}" />
                         <TextBlock Text="{Binding LastOpenedText}" Style="{StaticResource Argos.Text.Caption}"
                                    Margin="0,4,0,0" />
-                        <TextBlock Text="No se encuentra la carpeta. ¿Está conectado el disco?"
+                        <TextBlock Text="No se encuentra la carpeta. Comprueba que el disco está conectado."
                                    Style="{StaticResource Argos.Text.Caption}" Foreground="{DynamicResource Argos.Brush.Warning}"
                                    TextWrapping="Wrap" Margin="0,4,0,0"
                                    Visibility="{Binding Available, Converter={StaticResource Argos.BoolToVisibilityInverted}}" />
@@ -170,26 +170,16 @@
 
     <Grid Background="{DynamicResource Argos.Brush.Window}">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel MaxWidth="1120" HorizontalAlignment="Center" Margin="32,48,32,32">
-                <Grid>
-                    <StackPanel>
-                        <TextBlock Text="Argos" Style="{StaticResource Argos.Text.TitleLarge}" />
-                        <TextBlock Text="Tus colecciones de fotos" Style="{StaticResource Argos.Text.BodyLarge}"
-                                   Foreground="{DynamicResource Argos.Brush.TextSecondary}" Margin="0,4,0,0" />
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                        <ToggleButton x:Name="OrderButton" Style="{StaticResource Argos.Button.IconToggle}"
-                                      Content="{StaticResource Argos.Glyph.Sort}"
-                                      IsChecked="{Binding IsOrdering}"
-                                      ToolTip="Ordenar colecciones" AutomationProperties.Name="Ordenar colecciones"
-                                      Margin="0,0,8,0" />
-                        <Button x:Name="SettingsButton" Click="OnSettingsClick"
-                                Style="{StaticResource Argos.Button.Icon}" Content="&#xE713;"
-                                ToolTip="Ajustes" AutomationProperties.Name="Ajustes" />
-                    </StackPanel>
-                </Grid>
+            <StackPanel MaxWidth="1440" HorizontalAlignment="Left" Margin="24">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Colecciones" Style="{StaticResource Argos.Text.Title}" VerticalAlignment="Center" />
+                    <ToggleButton x:Name="OrderButton" Style="{StaticResource Argos.Button.IconToggle}"
+                                  Content="{StaticResource Argos.Glyph.Sort}" Margin="8,0,0,0"
+                                  IsChecked="{Binding IsOrdering}"
+                                  ToolTip="Ordenar colecciones" AutomationProperties.Name="Ordenar colecciones" />
+                </StackPanel>
 
-                <WrapPanel x:Name="CardsPanel" Margin="0,32,0,0" />
+                <WrapPanel x:Name="CardsPanel" Margin="0,16,0,0" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

@@ -35,7 +35,7 @@ public static class CollectionProbe
         if (backupFile is null)
             throw new ArgumentNullException(nameof(backupFile));
         if (!File.Exists(backupFile))
-            throw new FileNotFoundException("No encuentro la copia de seguridad que se quiere restaurar.", backupFile);
+            throw new FileNotFoundException("No se encuentra la copia de seguridad que se quiere restaurar.", backupFile);
 
         string argosDir = Path.Combine(rootPath, "_argos");
         string dbPath = Path.Combine(argosDir, "argos.db");

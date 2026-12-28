@@ -87,7 +87,7 @@ public sealed partial class PhotoCell : GridItem
     [ObservableProperty]
     private bool isFolderStart;
 
-    /// <summary>Fotos de su carpeta en la vista actual; lo muestra el contador del marbete (§14.3.5).</summary>
+    /// <summary>Fotos de su carpeta en la vista actual; lo muestra el contador del marbete.</summary>
     [ObservableProperty]
     private int folderCount;
 

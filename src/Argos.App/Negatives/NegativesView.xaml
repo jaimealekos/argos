@@ -9,7 +9,7 @@
                 Background="{DynamicResource Argos.Brush.Window}">
             <Border Background="{DynamicResource Argos.Brush.Card}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
-                    CornerRadius="12" Padding="28" MaxWidth="660"
+                    CornerRadius="2" Padding="28" MaxWidth="660"
                     HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Importar los carretes de Almendros"

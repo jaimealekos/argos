@@ -43,7 +43,7 @@ public sealed class MClipEmbedder : IImageTextEmbedder
         {
             if (!File.Exists(path))
             {
-                throw new ModelLoadException($"No encuentro el modelo '{manifest.Id}' en '{path}'.");
+                throw new ModelLoadException($"No se encuentra el modelo '{manifest.Id}' en '{path}'.");
             }
         }
 

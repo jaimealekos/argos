@@ -10,7 +10,7 @@ using Argos.Core.Negatives;
 namespace Argos.App.Printing;
 
 /// <summary>
-/// Hoja de contactos de un carrete (propuesta 32): A4 vertical con cabecera y una rejilla de
+/// Hoja de contactos de un carrete: A4 vertical con cabecera y una rejilla de
 /// miniaturas numeradas a seis columnas. Tantos pliegos como hagan falta.
 /// </summary>
 public static class ContactSheet

@@ -83,7 +83,7 @@
         </Rectangle>
 
         <Border Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="40,36,40,32"
-                CornerRadius="12" Background="{DynamicResource Argos.Brush.Card}"
+                CornerRadius="4" Background="{DynamicResource Argos.Brush.Card}"
                 BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="48" ShadowDepth="10" Direction="270" Opacity="0.28" Color="#000000" />
@@ -134,9 +134,9 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource Argos.Font.Display}"
-                               FontSize="44" Foreground="{DynamicResource Argos.Brush.TextPrimary}"
+                               FontSize="32" Foreground="{DynamicResource Argos.Brush.TextPrimary}"
                                MinWidth="100">
-                        <Run Text="{Binding Percent, Mode=OneWay}" /><Run Text=" %" FontSize="22"
+                        <Run Text="{Binding Percent, Mode=OneWay}" /><Run Text=" %" FontSize="20"
                              Foreground="{DynamicResource Argos.Brush.TextSecondary}" />
                     </TextBlock>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
@@ -164,7 +164,7 @@
                                 <Rectangle x:Name="Dot" Width="10" Height="10" HorizontalAlignment="Left" RadiusX="2" RadiusY="2"
                                          Fill="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
                                 <TextBlock x:Name="Check" Text="&#xE73E;" FontFamily="{StaticResource Argos.Font.Icons}"
-                                           FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                           FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center"
                                            Foreground="{DynamicResource Argos.Brush.Success}" Visibility="Collapsed" />
                                 <TextBlock x:Name="Label" Grid.Column="1" Text="{Binding Label}"
                                            Style="{StaticResource Argos.Text.Body}"
@@ -180,7 +180,7 @@
                                     <Setter TargetName="Ring" Property="Visibility" Value="Collapsed" />
                                     <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
                                     <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
-                                    <Setter TargetName="Label" Property="FontWeight" Value="SemiBold" />
+                                    <Setter TargetName="Label" Property="FontWeight" Value="Medium" />
                                     <DataTrigger.EnterActions>
                                         <BeginStoryboard x:Name="DotPulse">
                                             <Storyboard RepeatBehavior="Forever" AutoReverse="True">

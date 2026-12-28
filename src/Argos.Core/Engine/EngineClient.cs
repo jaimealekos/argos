@@ -311,7 +311,7 @@ public sealed class EngineClient : IAsyncDisposable
         catch (Win32Exception ex)
         {
             throw new EngineUnavailableException(BuildMessage(
-                $"no encuentro el ejecutable '{_options.ExecutablePath}' ({ex.Message})"));
+                $"no se encuentra el ejecutable '{_options.ExecutablePath}' ({ex.Message})"));
         }
     }
 

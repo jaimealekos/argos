@@ -13,7 +13,7 @@ public class NegativesTabTests
     private static readonly XNamespace Xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
 
     [Fact]
-    public void TabNegatives_ComesAfterMapAndBeforeTheInterviewDivider()
+    public void TabNegatives_ComesAfterMapAndBeforeAudioNotes()
     {
         XDocument view = XDocument.Load(Path.Combine(AppSourceDirectory(), "Shell", "MainWindow.xaml"));
 
@@ -29,9 +29,7 @@ public class NegativesTabTests
             (string?)negatives.Attribute("Visibility"));
         Assert.Equal("{x:Static shell:Screen.Negatives}", (string?)negatives.Attribute("CommandParameter"));
 
-        List<XElement> after = negatives.ElementsAfterSelf().ToList();
-        Assert.Equal(Presentation + "Border", after[0].Name);
-        Assert.Equal("1", (string?)after[0].Attribute("Width"));
+        Assert.Equal("TabAudioNotes", (string?)negatives.ElementsAfterSelf(Presentation + "RadioButton").First().Attribute(Xaml + "Name"));
     }
 
     [Fact]

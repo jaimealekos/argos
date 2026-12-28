@@ -73,7 +73,7 @@ public partial class BrowserViewModel : ObservableObject, IDisposable, INavigati
         Workspace.AnalyzeRequested += (_, _) => AnalyzeRequested?.Invoke(this, Tree.Root);
         Workspace.ViewerRequested += (_, _) => ViewerRequested?.Invoke(this, EventArgs.Empty);
         Workspace.Grid.FolderCoverChanged += (_, _) => BackgroundTask.Run(Tree.ReloadAsync(), services,
-            "No puedo actualizar el árbol", "El árbol de carpetas no se ha podido recargar");
+            "No se pudo actualizar el árbol", "El árbol de carpetas no se ha podido recargar");
 
         if (services.Negatives is { } negatives)
         {
@@ -84,7 +84,7 @@ public partial class BrowserViewModel : ObservableObject, IDisposable, INavigati
 
         Tree.SelectedChanged += OnTreeSelectedChanged;
         Tree.FolderChanged += (_, _) => BackgroundTask.Run(Tree.ReloadAsync(), services,
-            "No puedo actualizar el árbol", "El árbol de carpetas no se ha podido recargar");
+            "No se pudo actualizar el árbol", "El árbol de carpetas no se ha podido recargar");
         Tree.AnalyzeRequested += (_, node) => AnalyzeRequested?.Invoke(this, node);
 
         // La cabecera del contenido la forman el árbol (título) y la rejilla (recuento).
@@ -249,7 +249,7 @@ public partial class BrowserViewModel : ObservableObject, IDisposable, INavigati
     /// <summary>Se puede saltar a la carpeta de la selección.</summary>
     public bool CanOpenSelectedFolder => Workspace.CanOpenSelectedFolder;
 
-    /// <summary>La carpeta se pinta como texto, sin enlace, porque ya estamos dentro de ella (§14.5).</summary>
+    /// <summary>La carpeta se pinta como texto, sin enlace, porque ya estamos dentro de ella.</summary>
     public bool ShowSelectedFolderAsText => Workspace.ShowSelectedFolderAsText;
 
     /// <summary>Salta a la carpeta de la foto seleccionada.</summary>
@@ -266,6 +266,17 @@ public partial class BrowserViewModel : ObservableObject, IDisposable, INavigati
 
     /// <summary>Aplica el filtro actual a la rejilla (con búsqueda por contenido si procede).</summary>
     public Task ApplyCurrentAsync() => Workspace.ApplyAsync();
+
+    /// <summary>
+    /// Pone el filtro pedido desde otra pantalla y deja resaltada en el árbol su carpeta, con las que
+    /// la contienen desplegadas, para que no siga marcada la que estaba abierta antes.
+    /// </summary>
+    internal void ApplyNavigationFilter(PhotoFilter filter)
+    {
+        Filter.Apply(filter);
+        SyncTree(FolderPathsOf(filter));
+        Tree.ExpandToSelected();
+    }
 
     /// <summary>Vuelve a mostrar la selección actual en la vista previa (al reabrir la columna).</summary>
     public void RefreshPreview() => Workspace.RefreshPreview();

@@ -31,7 +31,7 @@ public static partial class AlmendrosImport
         string source = Path.GetFullPath(sourcePath);
         string root = Path.GetFullPath(collectionRoot);
         if (!File.Exists(source))
-            throw new AlmendrosDataException($"No encuentro el fichero «{source}». Elige otro o empieza vacío.");
+            throw new AlmendrosDataException($"No se encuentra el fichero «{source}». Elige otro o empieza vacío.");
 
         // Se lee una sola vez y nunca se abre para escritura: el origen queda idéntico.
         byte[] bytes;
@@ -42,7 +42,7 @@ public static partial class AlmendrosImport
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             throw new AlmendrosDataException(
-                $"No puedo leer «{source}»: {ex.Message}. Comprueba que el archivo existe y que " +
+                $"No se pudo leer «{source}»: {ex.Message}. Comprueba que el archivo existe y que " +
                 "tienes permiso para leerlo.", ex);
         }
 

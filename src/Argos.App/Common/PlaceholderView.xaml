@@ -7,7 +7,7 @@
             <Border Width="96" Height="96" CornerRadius="{StaticResource Argos.Radius.Card}" Background="{DynamicResource Argos.Brush.Sunken}"
                     HorizontalAlignment="Center">
                 <TextBlock Text="{Binding Glyph, RelativeSource={RelativeSource AncestorType=local:PlaceholderView}}"
-                           FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+                           FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                            Foreground="{DynamicResource Argos.Brush.TextTertiary}"
                            HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>

@@ -34,7 +34,7 @@ internal sealed class WavPcmFile
         if (path is null)
             throw new ArgumentNullException(nameof(path));
         if (!File.Exists(path))
-            throw new FileNotFoundException("No encuentro el WAV de la grabación.", path);
+            throw new FileNotFoundException("No se encuentra el WAV de la grabación.", path);
 
         using var stream = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
         if (stream.Length < 44)

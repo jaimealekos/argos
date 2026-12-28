@@ -93,7 +93,7 @@ public class ReadOnlyScanTests
         await services.ScanTask.WaitAsync(Timeout);
 
         Assert.Contains(dialogs.Errors, error =>
-            error.Title == "No puedo actualizar la colección" &&
+            error.Title == "No se pudo actualizar la colección" &&
             error.Message.Contains("para escribir", StringComparison.Ordinal) &&
             error.Message.Contains("OTRO-EQUIPO", StringComparison.Ordinal));
         Assert.Equal(1, services.Session!.Db.Catalog.CountPhotos());
@@ -152,7 +152,7 @@ public class ReadOnlyScanTests
 
         (string Title, string Message, string ConfirmText, string CancelText, bool Danger) confirm =
             Assert.Single(dialogs.Confirms);
-        Assert.Equal("Hay 2 fotos nuevas y 1 cambiada. ¿Las añado a la colección? Solo se actualiza " +
+        Assert.Equal("Hay 2 fotos nuevas y 1 cambiada. ¿Añadirlas a la colección? Solo se actualiza " +
                      "el catálogo de Argos (_argos); las fotos no se tocan.", confirm.Message);
         Assert.DoesNotContain(" 0 ", confirm.Message);
         await services.CloseCollectionAsync().WaitAsync(Timeout);

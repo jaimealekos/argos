@@ -1,5 +1,7 @@
 # Argos
 
+Organiza fotos familiares y negativos, reconoce caras y guarda sus relatos
+
 Gestor de colecciones fotográficas para Windows 11, pensado para archivos familiares extensos: negativos escaneados, diapositivas y fotos digitales de varias décadas. Organiza por carpetas y por fecha, reconoce caras, sitúa las fotos en un mapa y permite grabar y transcribir el relato oral asociado a cada imagen. Todo el procesamiento es local.
 
 ## Principios
@@ -24,6 +26,8 @@ Gestor de colecciones fotográficas para Windows 11, pensado para archivos famil
 Formatos: JPEG, HEIC/HEIF, PNG, TIFF, WebP, GIF, BMP y RAW (DNG, ARW, CR2, CR3, NEF, RAF, ORF, RW2).
 
 ## Capturas
+
+Son de la versión 0.1: en la 0.2 cambian los colores, la letra, los iconos y la barra superior.
 
 ![Colecciones](docs/capturas/1-colecciones.webp)
 *Pantalla de inicio con las colecciones.*
@@ -69,7 +73,7 @@ Los modelos ONNX de caras y búsqueda no están en el repositorio: se copian a `
 
 ## Estado
 
-Versión 0.1, primera publicación. La interfaz está en castellano.
+Versión 0.2. La interfaz está en castellano.
 
 ## Licencia
 
@@ -77,4 +81,4 @@ El código de Argos se publica con licencia MIT (ver `LICENSE`). Los componentes
 
 ## Licencias de terceros
 
-Whisper (MIT), whisper.cpp (MIT), ONNX Runtime (MIT), ExifTool (Perl Artistic / GPL), modelos de InsightFace (SCRFD, ArcFace: uso no comercial), M-CLIP (MIT). Ver las licencias de cada proyecto.
+Whisper (MIT), whisper.cpp (MIT), ONNX Runtime (MIT), ExifTool (Perl Artistic / GPL), modelos de InsightFace (SCRFD, ArcFace: uso no comercial), M-CLIP (MIT), tipografía Geist (SIL OFL 1.1), iconos de Lucide (ISC). Ver las licencias de cada proyecto.

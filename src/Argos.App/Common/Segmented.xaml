@@ -11,7 +11,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="3">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -28,7 +28,7 @@
         </Style>
     </UserControl.Resources>
 
-    <Border Height="48" CornerRadius="4"
+    <Border Height="48" CornerRadius="2"
             Background="{DynamicResource Argos.Brush.Card}"
             BorderBrush="{DynamicResource Argos.Brush.StrokeControl}" BorderThickness="1">
         <Grid x:Name="Root">

@@ -10,8 +10,8 @@ namespace Argos.App.VisualTests;
 /// El lenguaje de resalte de la aplicación es rectangular. Estas
 /// pruebas recorren los XAML de Argos.App y comprueban que no queda ninguna píldora (radio 999 o el
 /// token `Argos.Radius.Pill`) ni anillo de foco circular; que cada `<Ellipse>` que queda es un objeto
-/// redondo de verdad de §14.1.7 y está admitido por su `x:Name`; y que todo `CornerRadius` es un
-/// token o un valor de la escala de §4.4, salvo las excepciones redondas de §14.1.7.
+/// redondo de verdad y está admitido por su `x:Name`; y que todo `CornerRadius` es un
+/// token o un valor de la escala, salvo las excepciones redondas.
 /// </summary>
 public class HighlightLanguageMarkupTests
 {
@@ -28,10 +28,10 @@ public class HighlightLanguageMarkupTests
         "Argos.Radius.FaceCursorOuter", "Argos.Radius.FaceCursorInner", // anillo del cursor de Caras, por fuera del recorte de 8
     };
 
-    /// <summary>Estilos cuyos radios son derivados documentados (§4.7 foco = radio + 3; §14.1.5 segmentado = 3).</summary>
+    /// <summary>Estilos cuyos radios son derivados documentados (foco = radio + 3; segmentado = 3).</summary>
     private static readonly string[] DerivedRadiusStyleKeys = { "Argos.FocusVisual", "Argos.Segment", "Argos.Segmented.Compact" };
 
-    /// <summary>Objetos redondos de verdad admitidos, por fichero + `x:Name` (§14.1.7).</summary>
+    /// <summary>Objetos redondos de verdad admitidos, por fichero + `x:Name`.</summary>
     private static readonly HashSet<string> AllowedEllipses = new()
     {
         "PhotoWorkspace.xaml#ColorDot",       // punto de color de etiqueta
@@ -42,15 +42,14 @@ public class HighlightLanguageMarkupTests
         "FilterBar.xaml#ColorDotRed", "FilterBar.xaml#ColorDotOrange", "FilterBar.xaml#ColorDotYellow",
         "FilterBar.xaml#ColorDotGreen", "FilterBar.xaml#ColorDotBlue", "FilterBar.xaml#ColorDotMagenta",
         "FilterBar.xaml#ColorDotGray", "FilterBar.xaml#ColorDotBlack", "FilterBar.xaml#ColorDotWhite",
-        // Punto del color de estado de un carrete (negativos, propuestas 23, 27-29): es un punto de color como el de etiqueta.
+        // Punto del color de estado de un carrete (negativos): es un punto de color como el de etiqueta.
         "BrowserLeftPane.xaml#RollStatusDot", "PhotoWorkspace.xaml#RollPillDot", "PhotoWorkspace.xaml#NegativeStatusDot",
         "SearchBox.xaml#RollStatusDot",
-        "AudioStrip.xaml#UnlistenedDot", // punto ámbar de nota sin escuchar (notas de audio §7)
-        "AudioStrip.xaml#RecordingNowDot", // piloto rojo de «Grabando ahora» (notas de audio §6)
-        "MainWindow.xaml#CassetteReelLeft", "MainWindow.xaml#CassetteReelRight", // bobinas del icono de casete (notas-pantalla §1)
+        "AudioStrip.xaml#UnlistenedDot", // punto ámbar de nota sin escuchar
+        "AudioStrip.xaml#RecordingNowDot", // piloto rojo de «Grabando ahora»
     };
 
-    /// <summary>Radios redondos de verdad admitidos, por fichero + valor (§14.1.7).</summary>
+    /// <summary>Radios redondos de verdad admitidos, por fichero + valor.</summary>
     private static readonly Dictionary<string, string> AllowedRoundRadii = new()
     {
         ["FacesView.xaml"] = "20",       // retrato de 40 de la lista de la mesa de caras
@@ -91,7 +90,7 @@ public class HighlightLanguageMarkupTests
         }
 
         Assert.True(offenders.Count == 0,
-            "Círculos fuera de §14.1.7 o sin x:Name que los identifique: " + string.Join(", ", offenders));
+            "Círculos no admitidos o sin x:Name que los identifique: " + string.Join(", ", offenders));
     }
 
     [Fact]
@@ -116,7 +115,7 @@ public class HighlightLanguageMarkupTests
         }
 
         Assert.True(offenders.Count == 0,
-            "CornerRadius fuera de §4.4 (§14.1.7 es lo único redondo): " + string.Join(", ", offenders));
+            "CornerRadius fuera de la escala: " + string.Join(", ", offenders));
     }
 
     private static void CheckRadius(string file, XElement element, string attributeName, List<string> offenders)
@@ -181,7 +180,7 @@ public class HighlightLanguageMarkupTests
 }
 
 /// <summary>
-/// Los tokens y estilos que sostienen el lenguaje de resalte de §14.1 existen en los recursos de la
+/// Los tokens y estilos que sostienen el lenguaje de resalte existen en los recursos de la
 /// aplicación, y los que se retiran (`Radius.Pill`, `FocusVisual.Circle`) ya no están.
 /// </summary>
 [Collection(VisualTestCollection.Name)]

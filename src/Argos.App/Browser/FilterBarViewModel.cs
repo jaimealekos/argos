@@ -764,7 +764,7 @@ public partial class FilterBarViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo aplicar el filtro guardado", ex.Message);
+            _services.Dialogs.ShowError("No se pudo aplicar el filtro guardado", ex.Message);
         }
     }
 
@@ -792,7 +792,7 @@ public partial class FilterBarViewModel : ObservableObject
     private void ReportReadOnly(string action)
     {
         string reason = _services.Session?.ReadOnlyReason ?? "la colección está en solo lectura";
-        _services.Dialogs.ShowError($"No puedo {action}",
+        _services.Dialogs.ShowError($"No fue posible {action}",
             $"La colección no admite cambios ahora mismo ({reason}). " +
             "Vuelve a abrirla cuando puedas escribir en ella.");
     }
@@ -800,7 +800,7 @@ public partial class FilterBarViewModel : ObservableObject
     partial void OnSearchTextChanged(string value)
     {
         // En la pantalla Negativos cada pulsación va a la página, sin el retardo de sugerencias
-        // (propuesta 25). Al salir de Negativos la ventana manda el texto vacío.
+        //. Al salir de Negativos la ventana manda el texto vacío.
         if (_services.ActiveScreen == Screen.Negatives && _services.Negatives is not null)
             _services.Negatives.SendSearch(value ?? string.Empty);
 
@@ -870,7 +870,7 @@ public partial class FilterBarViewModel : ObservableObject
 
         int version = ++_suggestionVersion;
         BackgroundTask.Run(BuildSuggestionsAsync(text, version), _services,
-            "No puedo buscar sugerencias", "Las sugerencias no se han podido calcular");
+            "No se pudieron buscar sugerencias", "Las sugerencias no se han podido calcular");
     }
 
     private async Task BuildSuggestionsAsync(string text, int version)

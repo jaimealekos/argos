@@ -32,7 +32,7 @@ public static class PrintModule
         Photo? photo = services.TryWithDatabase(session => session.Db.Catalog.GetPhoto(photoId.Value));
         if (photo is null || photo.Missing)
         {
-            services.Dialogs.ShowError("No puedo preparar la impresión",
+            services.Dialogs.ShowError("No se pudo preparar la impresión",
                 "La foto actual no está disponible. Comprueba que el disco está conectado.");
             return;
         }
@@ -40,8 +40,8 @@ public static class PrintModule
         string absolute = RelPath.ToAbsolute(services.Session.RootPath, photo.RelPath);
         if (!File.Exists(absolute))
         {
-            services.Dialogs.ShowError("No puedo preparar la impresión",
-                $"No encuentro «{photo.RelPath}». Puede que se haya movido o que el disco no esté conectado.");
+            services.Dialogs.ShowError("No se pudo preparar la impresión",
+                $"No se encuentra «{photo.RelPath}». Puede que se haya movido o que el disco no esté conectado.");
             return;
         }
 
@@ -56,8 +56,8 @@ public static class PrintModule
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             Trace.TraceWarning($"No puedo cargar la foto para imprimir: {ex.Message}");
-            services.Dialogs.ShowError("No puedo preparar la impresión",
-                $"No puedo cargar la foto: {ex.Message}. Las fotos no se han tocado.");
+            services.Dialogs.ShowError("No se pudo preparar la impresión",
+                $"No se pudo cargar la foto: {ex.Message}. Las fotos no se han tocado.");
             return;
         }
         finally
@@ -81,8 +81,8 @@ public static class PrintModule
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                Trace.TraceWarning($"No puedo preparar el papel: {ex.Message}");
-                services.Dialogs.ShowError("No puedo preparar el papel",
+                Trace.TraceWarning($"No se pudo preparar el papel: {ex.Message}");
+                services.Dialogs.ShowError("No se pudo preparar el papel",
                     $"El recorte o el remuestreo falló: {ex.Message}. Prueba con otro tamaño o encuadre.");
                 return;
             }
@@ -129,8 +129,8 @@ public static class PrintModule
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                Trace.TraceWarning($"No puedo imprimir «{title}»: {ex.Message}");
-                services.Dialogs.ShowError("No puedo imprimir",
+                Trace.TraceWarning($"No se pudo imprimir «{title}»: {ex.Message}");
+                services.Dialogs.ShowError("No se pudo imprimir",
                     $"{ex.Message} Comprueba que la impresora está encendida y disponible.");
             }
         };

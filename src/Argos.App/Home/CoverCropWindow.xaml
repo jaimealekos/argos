@@ -24,7 +24,7 @@
         </StackPanel>
 
         <Border x:Name="PreviewHost" Grid.Row="1" Margin="24,16,24,0"
-                CornerRadius="8" Background="{DynamicResource Argos.Brush.Sunken}"
+                CornerRadius="4" Background="{DynamicResource Argos.Brush.Sunken}"
                 ClipToBounds="True" HorizontalAlignment="Center"
                 Cursor="SizeAll"
                 MouseWheel="OnPreviewMouseWheel"

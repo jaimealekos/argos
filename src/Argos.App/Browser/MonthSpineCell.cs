@@ -12,7 +12,7 @@ namespace Argos.App.Browser;
 /// </summary>
 public sealed partial class MonthSpineCell : GridItem
 {
-    /// <summary>Marco de la celda por arriba y por abajo: el lomo ocupa el hueco de imagen (§15.3.1).</summary>
+    /// <summary>Marco de la celda por arriba y por abajo: el lomo ocupa el hueco de imagen.</summary>
     private const double CellFrameInset = 16;
 
     /// <summary>Valores de reserva si aún no hay recursos de tema cargados (pruebas sin Application).</summary>
@@ -52,7 +52,7 @@ public sealed partial class MonthSpineCell : GridItem
     public string MonthText =>
         $"{Month.ToString("00", CultureInfo.InvariantCulture)}.{Year.ToString("0000", CultureInfo.InvariantCulture)}";
 
-    /// <summary>Etiqueta una letra por línea, como las cifras del lomo de año (§15.3.3).</summary>
+    /// <summary>Etiqueta una letra por línea, como las cifras del lomo de año.</summary>
     public string StackedText => string.Join('\n', MonthText.ToCharArray());
 
     /// <summary>Descripción para el lector de pantalla: «Mes 01.2025».</summary>
@@ -65,7 +65,7 @@ public sealed partial class MonthSpineCell : GridItem
     [ObservableProperty]
     private double spineWidth;
 
-    /// <summary>Alto del lomo: lado de la celda − 16, el hueco de imagen (§15.3.1).</summary>
+    /// <summary>Alto del lomo: lado de la celda − 16, el hueco de imagen.</summary>
     [ObservableProperty]
     private double spineHeight;
 

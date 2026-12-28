@@ -90,7 +90,7 @@ public class EngineHostFakeTests
         var responses = engine.Receive(3);
 
         var error = Assert.IsType<ErrorResponse>(responses[1]);
-        Assert.Contains("No puedo leer la imagen", error.Message);
+        Assert.Contains("No se pudo leer la imagen", error.Message);
         Assert.False(error.Ok);
         Assert.IsType<InfoResponse>(responses[2]);
         Assert.IsType<ShutdownResponse>(responses[3]);

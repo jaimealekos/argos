@@ -11,10 +11,10 @@ namespace Argos.App.Browser;
 /// </summary>
 public partial class PhotoGridViewModel
 {
-    /// <summary>Margen del marbete respecto al borde superior de la celda (§8.2.3, §14.3.5).</summary>
+    /// <summary>Margen del marbete respecto al borde superior de la celda.</summary>
     private const double LabelTop = 6;
 
-    /// <summary>Aire entre el marbete y el área de la imagen, 4 px (§14.3.5.3).</summary>
+    /// <summary>Aire entre el marbete y el área de la imagen, 4 px.</summary>
     private const double LabelGap = 4;
 
     /// <summary>
@@ -51,7 +51,7 @@ public partial class PhotoGridViewModel
     [ObservableProperty]
     private bool labelHasCounter;
 
-    /// <summary>Alto de la franja del marbete: margen superior + Hm + aire (§14.3.5.3).</summary>
+    /// <summary>Alto de la franja del marbete: margen superior + Hm + aire.</summary>
     public double LabelLaneHeight => LabelTop + LabelHeight + LabelGap;
 
     /// <summary>Contador del marbete con `Argos.Text.Counter` (S = 200).</summary>

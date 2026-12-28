@@ -313,7 +313,7 @@ public class FaceBoardViewModelTests
         services.Session.Db.Catalog.AssignFaces(new[] { faceId }, ana);
 
         await board.ReloadAsync();
-        Assert.Contains("Buen trabajo", board.EmptyTitle);
+        Assert.Equal("Todas las caras tienen nombre", board.EmptyTitle);
 
         services.CloseCollection();
     }
@@ -423,7 +423,7 @@ public class FaceBoardViewModelTests
         {
             await board.ReloadAsync();
 
-            Assert.Contains(dialogs.Errors, error => error.Title == "No puedo mostrar las caras");
+            Assert.Contains(dialogs.Errors, error => error.Title == "No se pudieron mostrar las caras");
         }
         finally
         {

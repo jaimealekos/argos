@@ -39,7 +39,7 @@ internal static class AlmendrosDocument
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new AlmendrosDataException($"No puedo leer «{path}»: {ex.Message}", ex);
+            throw new AlmendrosDataException($"No se pudo leer «{path}»: {ex.Message}", ex);
         }
 
         try
@@ -273,7 +273,7 @@ internal static class AlmendrosDocument
                     System.Diagnostics.Trace.TraceWarning($"No puedo borrar el temporal «{temp}»: {cleanup.Message}");
                 }
 
-                throw new AlmendrosDataException($"No puedo escribir «{path}»: {ex.Message}", ex);
+                throw new AlmendrosDataException($"No se pudo escribir «{path}»: {ex.Message}", ex);
             }
         });
     }
@@ -298,7 +298,7 @@ internal static class AlmendrosDocument
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             throw new AlmendrosDataException(
-                $"No puedo guardar la copia diaria en «{backup}»: {ex.Message}. No se ha tocado almendros.json.", ex);
+                $"No se pudo guardar la copia diaria en «{backup}»: {ex.Message}. No se ha tocado almendros.json.", ex);
         }
     }
 
@@ -328,7 +328,7 @@ internal static class AlmendrosDocument
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             throw new AlmendrosDataException(
-                $"No puedo leer las carpetas de «{collectionRoot}»: {ex.Message}. " +
+                $"No se pudieron leer las carpetas de «{collectionRoot}»: {ex.Message}. " +
                 "Comprueba que el disco o la unidad de red están conectados.", ex);
         }
     }

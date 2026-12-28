@@ -301,13 +301,17 @@ public sealed class NegativesHost
     public static JsonObject EventoAbreFicha(string id) =>
         new() { ["evento"] = "abre-ficha", ["id"] = id };
 
+    /// <summary>Color de WPF en notación CSS: la opacidad va al final y solo si no es opaco.</summary>
+    public static string CssColor(System.Windows.Media.Color color) =>
+        $"#{color.R:X2}{color.G:X2}{color.B:X2}" + (color.A == byte.MaxValue ? "" : $"{color.A:X2}");
+
     /// <summary>
     /// Variables CSS de la página a partir de los recursos de tema de Argos. <paramref name="color"/>
     /// devuelve el color de un recurso (<c>#rrggbb</c>) y <paramref name="bodyFont"/> la familia del
     /// texto. Los recursos que no existan caen en el valor de Almendros del tema.
     /// </summary>
     public static IReadOnlyDictionary<string, string> ThemeVariables(
-        bool dark, Func<string, string?> color, string bodyFont)
+        bool dark, Func<string, string?> color)
     {
         ArgumentNullException.ThrowIfNull(color);
 
@@ -316,19 +320,22 @@ public sealed class NegativesHost
 
         return new Dictionary<string, string>
         {
-            ["--negro"] = Pick("Argos.Brush.Window", Default("#16130F", "#FBFAF8")),
+            ["--negro"] = Pick("Argos.Brush.Window", Default("#0A0C12", "#F2F0E9")),
             // No hay Argos.Brush.FillSubtle: el segundo fondo es Surface.
-            ["--carbon"] = Pick("Argos.Brush.Surface", Default("#1C1814", "#F2F0EC")),
-            ["--panel"] = Pick("Argos.Brush.Card", Default("#262019", "#FFFFFF")),
-            ["--linea"] = Pick("Argos.Brush.StrokeSubtle", Default("#3A332A", "#DCD8D1")),
+            ["--carbon"] = Pick("Argos.Brush.Surface", Default("#0A0C12", "#F2F0E9")),
+            ["--panel"] = Pick("Argos.Brush.Card", Default("#12151D", "#FBFAF6")),
+            ["--linea"] = Pick("Argos.Brush.StrokeSubtle", Default("#FFFFFF12", "#D9D5C8")),
             // No hay Argos.Brush.Stroke: el trazo fuerte es StrokeControl.
-            ["--linea2"] = Pick("Argos.Brush.StrokeControl", Default("#4A4238", "#B3ACA1")),
-            ["--texto"] = Pick("Argos.Brush.TextPrimary", Default("#F2EDE4", "#14161A")),
-            ["--texto2"] = Pick("Argos.Brush.TextSecondary", Default("#C4BCAF", "#5D646A")),
-            ["--texto3"] = Pick("Argos.Brush.TextTertiary", Default("#9C9488", "#8B9299")),
-            ["--naranja"] = Pick("Argos.Brush.Accent", Default("#E5A24A", "#E64500")),
-            ["--aviso"] = Pick("Argos.Brush.Warning", Default("#e0a030", "#9a6200")),
-            ["--f-prosa"] = bodyFont,
+            ["--linea2"] = Pick("Argos.Brush.StrokeControl", Default("#FFFFFF29", "#12151D38")),
+            ["--texto"] = Pick("Argos.Brush.TextPrimary", Default("#F2F0E9", "#12151D")),
+            ["--texto2"] = Pick("Argos.Brush.TextSecondary", Default("#B9B7AD", "#4F4D46")),
+            ["--texto3"] = Pick("Argos.Brush.TextTertiary", Default("#8A887F", "#66645C")),
+            ["--naranja"] = Pick("Argos.Brush.Accent", Default("#E8C268", "#A8730A")),
+            ["--naranja2"] = Pick("Argos.Brush.Accent", Default("#E8C268", "#A8730A")),
+            // El acento de relleno no contrasta lo bastante como texto en modo día.
+            ["--naranja-texto"] = Pick("Argos.Brush.AccentText", Default("#E8C268", "#7A5A10")),
+            ["--aviso"] = Pick("Argos.Brush.Warning", Default("#F0B48A", "#8A3F08")),
+            ["--sobre-naranja"] = Pick("Argos.Brush.OnAccent", "#0A0C12"),
         };
     }
 

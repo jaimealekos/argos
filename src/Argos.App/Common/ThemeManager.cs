@@ -19,6 +19,9 @@ public static class ThemeManager
     private static Application? _watchedApplication;
     private static ThemeChoice _watchedChoice = ThemeChoice.System;
 
+    /// <summary>El tema aplicado cambió: por elección o porque lo cambió Windows.</summary>
+    public static event EventHandler? Changed;
+
     /// <summary>Aplica el tema elegido; «Según Windows» lee la preferencia del sistema.</summary>
     public static void Apply(Application application, ThemeChoice choice)
     {
@@ -34,6 +37,7 @@ public static class ThemeManager
             ReplaceColorsDictionary(dictionaries, HighContrastDictionary);
             application.ThemeMode = ThemeMode.System;
             Watch(application, choice);
+            Changed?.Invoke(null, EventArgs.Empty);
             return;
         }
 
@@ -47,6 +51,7 @@ public static class ThemeManager
         ReplaceColorsDictionary(dictionaries, dark ? DarkDictionary : LightDictionary);
         application.ThemeMode = dark ? ThemeMode.Dark : ThemeMode.Light;
         Watch(application, choice);
+        Changed?.Invoke(null, EventArgs.Empty);
     }
 
     /// <summary>Indica si Windows está configurado en tema oscuro para aplicaciones.</summary>

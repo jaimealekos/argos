@@ -103,7 +103,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
     /// <summary>Texto de la tarjeta de caras sin nombre («12 caras sin nombre»).</summary>
     public string UnnamedFacesText => UnnamedFaces == 1 ? "1 cara sin nombre" : $"{UnnamedFaces} caras sin nombre";
 
-    /// <summary>Nombre de la ficha «Caras sin nombre» (§8.4).</summary>
+    /// <summary>Nombre de la ficha «Caras sin nombre».</summary>
     public string UnnamedFacesName => "Caras sin nombre";
 
     /// <summary>Cifra de la ficha «Caras sin nombre» («6.000 caras»).</summary>
@@ -285,7 +285,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
         }
         catch (DuplicateNameException ex)
         {
-            _services.Dialogs.ShowError("No puedo crear la persona", ex.Message);
+            _services.Dialogs.ShowError("No se pudo crear la persona", ex.Message);
             return;
         }
         catch (ReadOnlyCatalogException)
@@ -320,7 +320,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
                     return;
                 Apply(snapshot);
             },
-            _services, "No puedo mostrar las personas", "No he podido leer las personas de la colección");
+            _services, "No se pudieron mostrar las personas", "No se han podido leer las personas de la colección");
     }
 
     /// <summary>
@@ -346,7 +346,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
                 await ReloadAsync().ConfigureAwait(true);
             });
             _pendingReload = _photosCoalescer.Pending;
-            BackgroundTask.Run(_pendingReload, _services, "No puedo actualizar las personas",
+            BackgroundTask.Run(_pendingReload, _services, "No se pudieron actualizar las personas",
                 "Las personas no se han podido actualizar con los datos nuevos");
         });
 
@@ -354,7 +354,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
     {
         _photosDirty = false;
         _pendingReload = ReloadAsync();
-        BackgroundTask.Run(_pendingReload, _services, "No puedo actualizar las personas",
+        BackgroundTask.Run(_pendingReload, _services, "No se pudieron actualizar las personas",
             "Las personas no se han podido actualizar con los datos nuevos");
     }
 
@@ -416,7 +416,7 @@ public partial class PeopleViewModel : ObservableObject, INavigationStateSource,
     private void ReportReadOnly(string action)
     {
         string reason = _services.Session?.ReadOnlyReason ?? "la colección está en solo lectura";
-        _services.Dialogs.ShowError($"No puedo {action}",
+        _services.Dialogs.ShowError($"No fue posible {action}",
             $"La colección no admite cambios ahora mismo ({reason}). " +
             "Vuelve a abrirla cuando puedas escribir en ella.");
     }

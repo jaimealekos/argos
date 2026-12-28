@@ -29,7 +29,7 @@
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                 <Border x:Name="RecordingDot" Width="8" Height="8" Margin="0,0,6,0"
-                        CornerRadius="4" Background="{DynamicResource Argos.Brush.Record}"
+                        CornerRadius="2" Background="{DynamicResource Argos.Brush.Record}"
                         VerticalAlignment="Center">
                     <Border.Triggers>
                         <EventTrigger RoutedEvent="Loaded">
@@ -54,9 +54,9 @@
                            Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                            VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" />
 
-                <Border x:Name="SignalPill" Margin="12,0,0,0" Padding="8,2" CornerRadius="8"
+                <Border x:Name="SignalPill" Margin="12,0,0,0" Padding="8,2" CornerRadius="2"
                         Background="{DynamicResource Argos.Brush.CardSecondary}" VerticalAlignment="Center">
-                    <TextBlock x:Name="SignalText" Text="Comprobando…" FontSize="11"
+                    <TextBlock x:Name="SignalText" Text="Comprobando…" FontSize="12"
                                Foreground="{DynamicResource Argos.Brush.TextSecondary}" VerticalAlignment="Center" />
                 </Border>
             </StackPanel>

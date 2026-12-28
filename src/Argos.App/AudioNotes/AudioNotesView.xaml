@@ -10,7 +10,7 @@
     <UserControl.Resources>
         <!-- Fila de nota: 56 px con miniatura, título, foto, onda, duración y personas. -->
         <DataTemplate x:Key="AudioNoteRowTemplate">
-            <Border x:Name="RowBorder" Height="56" Cursor="Hand" Padding="8,4" CornerRadius="4"
+            <Border x:Name="RowBorder" Height="56" Cursor="Hand" Padding="8,4" CornerRadius="2"
                     Tag="{Binding}" MouseLeftButtonDown="OnRowMouseDown"
                     MouseRightButtonUp="OnRowRightClick">
                 <Border.Style>
@@ -32,16 +32,21 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <common:AsyncImage Grid.Column="0" Width="48" Height="48" Stretch="UniformToFill"
-                                       PhotoId="{Binding PhotoId}"
-                                       Loader="{Binding DataContext.Thumbs,
-                                                RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    <!-- Fondo transparente: el doble clic vale también antes de cargar la miniatura. -->
+                    <Border Grid.Column="0" Background="Transparent" Tag="{Binding}"
+                            MouseLeftButtonDown="OnThumbnailMouseDown"
+                            ToolTip="Doble clic: abrir la foto en Carpetas">
+                        <common:AsyncImage Width="48" Height="48" Stretch="UniformToFill"
+                                           PhotoId="{Binding PhotoId}"
+                                           Loader="{Binding DataContext.Thumbs,
+                                                    RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    </Border>
 
                     <StackPanel Grid.Column="1" Margin="10,0,12,0" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding Title}" Style="{StaticResource Argos.Text.BodyStrong}"
                                        TextTrimming="CharacterEllipsis" />
-                            <Border Width="8" Height="8" CornerRadius="4" Margin="6,0,0,0"
+                            <Border Width="8" Height="8" CornerRadius="2" Margin="6,0,0,0"
                                     Background="{DynamicResource Argos.Brush.Warning}"
                                     Visibility="{Binding IsUnlistened, Converter={StaticResource Argos.BoolToVisibility}}" />
                             <TextBlock Text="{Binding TranscriptText}" Style="{StaticResource Argos.Text.Caption}"
@@ -58,16 +63,16 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="18" Height="18" CornerRadius="4" Margin="0,0,3,0"
+                                        <Border Width="18" Height="18" CornerRadius="2" Margin="0,0,3,0"
                                                 Background="{DynamicResource Argos.Brush.FillSubtle}">
-                                            <TextBlock Text="{Binding}" FontSize="9" HorizontalAlignment="Center"
+                                            <TextBlock Text="{Binding}" FontSize="12" HorizontalAlignment="Center"
                                                        VerticalAlignment="Center" />
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                        <common:HighlightText Source="{Binding Snippet}" FontSize="11"
+                        <common:HighlightText Source="{Binding Snippet}" FontSize="12"
                                               Foreground="{DynamicResource Argos.Brush.AccentText}"
                                               TextTrimming="CharacterEllipsis"
                                               Visibility="{Binding Snippet, Converter={StaticResource Argos.NullToVisibility}}" />
@@ -208,8 +213,10 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Margin="8,10,8,6">
-                <Border Margin="0,0,0,8" Padding="10,8" CornerRadius="8"
+            <StackPanel Grid.Row="0" Margin="8,0,8,6">
+                <!-- Letrero de la ventana principal; el margen compensa los de la columna. -->
+                <ContentControl x:Name="BrandSlot" Focusable="False" Margin="-16,0,-8,10" />
+                <Border Margin="0,0,0,8" Padding="10,8" CornerRadius="2"
                         Background="{DynamicResource Argos.Brush.WarningSubtle}"
                         BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                         Visibility="{Binding ShowMissingModelNotice,
@@ -340,7 +347,7 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <Border Grid.Row="0" Background="{DynamicResource Argos.Brush.Surface}" CornerRadius="8"
+            <Border Grid.Row="0" Background="{DynamicResource Argos.Brush.Surface}" CornerRadius="2"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1">
                 <common:AsyncImage Stretch="Uniform" Margin="8"
                                    PhotoId="{Binding SelectedRow.PhotoId}"

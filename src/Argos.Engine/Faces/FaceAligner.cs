@@ -40,7 +40,7 @@ public static class FaceAligner
         var det = a * d - b * c;
         if (Math.Abs(det) < 1e-12)
         {
-            throw new InvalidOperationException("No puedo alinear la cara: la transformación es degenerada.");
+            throw new InvalidOperationException("No se pudo alinear la cara: la transformación es degenerada.");
         }
 
         var invA = d / det;
@@ -128,7 +128,7 @@ public static class FaceAligner
 
         if (sumP2 <= 1e-12)
         {
-            throw new InvalidOperationException("No puedo alinear la cara: los puntos de origen son degenerados.");
+            throw new InvalidOperationException("No se pudo alinear la cara: los puntos de origen son degenerados.");
         }
 
         var cx = sumReal / sumP2;

@@ -152,7 +152,7 @@ public class PeopleViewModelTests
         {
             await people.ReloadAsync();
 
-            Assert.Contains(dialogs.Errors, error => error.Title == "No puedo mostrar las personas");
+            Assert.Contains(dialogs.Errors, error => error.Title == "No se pudieron mostrar las personas");
         }
         finally
         {

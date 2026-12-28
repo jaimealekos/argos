@@ -29,7 +29,7 @@
                        Foreground="{DynamicResource Argos.Brush.TextSecondary}" TextWrapping="Wrap"
                        Text="Elige la persona que se queda. Las fotos y caras pasarán a ella y la actual dejará de estar en la lista. Se puede deshacer." />
 
-            <Border Grid.Row="2" Margin="0,16,0,0" Padding="12,16" CornerRadius="8"
+            <Border Grid.Row="2" Margin="0,16,0,0" Padding="12,16" CornerRadius="4"
                     Background="{DynamicResource Argos.Brush.DangerSubtle}"
                     BorderBrush="{DynamicResource Argos.Brush.StrokeSubtle}" BorderThickness="1"
                     AutomationProperties.LiveSetting="Assertive"

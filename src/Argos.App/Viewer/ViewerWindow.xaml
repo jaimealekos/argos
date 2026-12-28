@@ -26,7 +26,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -60,10 +60,10 @@
         <!-- Estado de error de imagen. -->
         <StackPanel x:Name="ErrorPanel" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Visibility="Collapsed" MaxWidth="420">
-            <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="40"
+            <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="32"
                        Foreground="#C4BCAF" HorizontalAlignment="Center" />
             <TextBlock x:Name="ErrorText" Text="No se puede mostrar esta foto" Foreground="#F2EDE4"
-                       FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,0"
+                       FontSize="20" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,16,0,0"
                        TextWrapping="Wrap" TextAlignment="Center" />
             <Button x:Name="ErrorOpenButton" Content="Abrir en editor externo" Margin="0,24,0,0"
                     Style="{StaticResource Argos.Button.Secondary}" HorizontalAlignment="Center"
@@ -88,7 +88,7 @@
                     </Style.Triggers>
                 </Style>
             </Button.Style>
-            <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="14"
+            <TextBlock Text="&#xE720;" FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                        VerticalAlignment="Center" />
         </Button>
@@ -112,7 +112,7 @@
                             Command="{Binding CloseCommand}" ToolTip="Volver (Esc)"
                             AutomationProperties.Name="Volver" />
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Title}" Foreground="#F2EDE4" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding Title}" Foreground="#F2EDE4" FontWeight="Medium"
                                    FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="560">
                             <TextBlock.Effect>
                                 <DropShadowEffect BlurRadius="6" Opacity="0.6" Color="Black"
@@ -179,6 +179,14 @@
                        Foreground="White" VerticalAlignment="Center" />
         </Border>
 
+        <!-- Aviso de vuelta a la lista. -->
+        <Border x:Name="WrapPill" Style="{StaticResource Argos.Badge.Large}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="WrapText" Style="{StaticResource Argos.Text.BodyStrong}"
+                       Foreground="White" VerticalAlignment="Center" />
+        </Border>
+
         <!-- Panel de información. -->
         <Border x:Name="InfoPane" Width="352" HorizontalAlignment="Right"
                 Background="{DynamicResource Argos.Brush.Interview.Panel}"
@@ -189,7 +197,7 @@
                     <TextBlock Text="Información" Style="{StaticResource Argos.Text.Subtitle}"
                                Foreground="#F2EDE4" />
 
-                    <TextBlock Text="{Binding FileName}" Foreground="#F2EDE4" FontSize="14" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding FileName}" Foreground="#F2EDE4" FontSize="14" FontWeight="Medium"
                                Margin="0,16,0,0" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Subtitle}" Foreground="#C4BCAF" FontSize="12" Margin="0,8,0,0"
                                TextWrapping="Wrap" />

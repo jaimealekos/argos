@@ -38,7 +38,7 @@
                                 <Grid Width="88" Height="64">
                                     <ContentPresenter />
                                     <Border x:Name="Ring" BorderBrush="White" BorderThickness="2"
-                                            CornerRadius="4" IsHitTestVisible="False"
+                                            CornerRadius="2" IsHitTestVisible="False"
                                             Visibility="Collapsed" />
                                 </Grid>
                                 <ControlTemplate.Triggers>

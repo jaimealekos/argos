@@ -107,6 +107,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         InitializeComponent();
         Loaded += OnLoaded;
         _services.SettingsChanged += OnSettingsChanged;
+        ThemeManager.Changed += OnSettingsChanged;
         _services.CurrentScanChanged += OnCurrentScanChanged;
         _services.FolderChangesApplied += OnFolderChangesApplied;
     }
@@ -136,7 +137,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            ShowFailure("No puedo abrir la pestaña Negativos", ex);
+            ShowFailure("No se pudo abrir la pestaña Negativos", ex);
         }
     }
 
@@ -155,10 +156,10 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         ImportPanel.Visibility = Visibility.Visible;
         ProposedPath.Text = File.Exists(DefaultImportPath)
             ? $"Ruta propuesta: {DefaultImportPath}"
-            : $"No encuentro {DefaultImportPath}. Elige el fichero de Almendros que quieras copiar.";
+            : $"No se encuentra {DefaultImportPath}. Elige el fichero de Almendros que quieras copiar.";
     }
 
-    /// <summary>Al volver a la pestaña: sincroniza los carretes y recarga la página (§3).</summary>
+    /// <summary>Al volver a la pestaña: sincroniza los carretes y recarga la página.</summary>
     public void OnActivated() => _ = RefreshOnActivationAsync();
 
     private async Task RefreshOnActivationAsync()
@@ -195,7 +196,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            ShowFailure("No puedo actualizar los negativos", ex);
+            ShowFailure("No se pudieron actualizar los negativos", ex);
         }
     }
 
@@ -224,7 +225,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            ShowFailure("No puedo abrir la pestaña Negativos", ex);
+            ShowFailure("No se pudo abrir la pestaña Negativos", ex);
         }
     }
 
@@ -243,7 +244,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            ShowFailure("No puedo importar los carretes", ex);
+            ShowFailure("No se pudieron importar los carretes", ex);
         }
     }
 
@@ -496,7 +497,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         if (_services.Negatives is { } service)
         {
             BackgroundTask.Run(service.RefreshAsync(), _services,
-                "No puedo actualizar los negativos", "El enlace de los carretes no se ha actualizado");
+                "No se pudieron actualizar los negativos", "El enlace de los carretes no se ha actualizado");
         }
     }
 
@@ -656,7 +657,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         if (!_services.TryWithDatabase(session => session.Db.Catalog.SetTaken(ids, taken)))
         {
             throw new InvalidOperationException(
-                "No puedo cambiar la fecha: la colección no está disponible o se está cerrando.");
+                "No se pudo cambiar la fecha: la colección no está disponible o se está cerrando.");
         }
 
         _services.Metadata?.NotifyPendingChanged();
@@ -683,7 +684,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
         if (exe is null)
         {
             throw new InvalidOperationException(
-                "No encuentro ExifTool. Indica su ruta en Ajustes y vuelve a intentarlo.");
+                "No se encuentra ExifTool. Indica su ruta en Ajustes y vuelve a intentarlo.");
         }
 
         string config = Path.Combine(AppContext.BaseDirectory, "exiftool", RollXmp.ConfigFileName);
@@ -791,12 +792,10 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
     {
         string? Brush(string key) =>
             Application.Current?.Resources[key] is SolidColorBrush solid
-                ? $"#{solid.Color.R:X2}{solid.Color.G:X2}{solid.Color.B:X2}"
+                ? NegativesHost.CssColor(solid.Color)
                 : null;
 
-        string font = (Application.Current?.Resources["Argos.Font.Text"] as FontFamily)?.Source
-            ?? "Segoe UI";
-        return NegativesHost.ThemeVariables(IsDarkTheme(), Brush, font);
+        return NegativesHost.ThemeVariables(IsDarkTheme(), Brush);
     }
 
     /// <summary>Script que inyecta la configuración de Argos antes de cargar la página.</summary>
@@ -873,6 +872,7 @@ public partial class NegativesView : UserControl, IScreenActivation, IDisposable
 
         _disposed = true;
         _services.SettingsChanged -= OnSettingsChanged;
+        ThemeManager.Changed -= OnSettingsChanged;
         _services.CurrentScanChanged -= OnCurrentScanChanged;
         _services.FolderChangesApplied -= OnFolderChangesApplied;
         Loaded -= OnLoaded;

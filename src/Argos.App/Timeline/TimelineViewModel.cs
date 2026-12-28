@@ -38,7 +38,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
     public const double MaxYearsWidth = 480;
     public const double DefaultYearsWidth = 320;
 
-    /// <summary>Años seguidos sin fotos a partir de los cuales se pliegan en un hueco (§4).</summary>
+    /// <summary>Años seguidos sin fotos a partir de los cuales se pliegan en un hueco.</summary>
     private const int CollapseRun = 3;
 
     private const string YearsWidthKey = "timeline.yearsWidth";
@@ -97,7 +97,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
                 return;
             _pendingPeriod = ReloadInternalAsync(null);
             BackgroundTask.Run(_pendingPeriod, _services,
-                "No puedo aplicar el filtro", "No se ha podido filtrar la línea temporal");
+                "No se pudo aplicar el filtro", "No se ha podido filtrar la línea temporal");
         };
 
         // La lista de años se lee al activar la pantalla (ReloadAsync); sin ventana la cargan las pruebas.
@@ -203,7 +203,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         }
     }
 
-    /// <summary>Hay fotos sin fecha pero ninguna fechada: el estado vacío de la columna (§11).</summary>
+    /// <summary>Hay fotos sin fecha pero ninguna fechada: el estado vacío de la columna.</summary>
     public bool ShowNoDatesMessage => Years.Count == 0 && Undated > 0;
 
     /// <summary>Ancho de la columna de años; se guarda al soltar el divisor (220–480).</summary>
@@ -280,7 +280,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         RefreshSelectionMarks();
         _pendingPeriod = ReloadInternalAsync(state.PhotoId);
         BackgroundTask.Run(_pendingPeriod, _services,
-            "No puedo mostrar el periodo", "No se han podido cargar las fotos del periodo");
+            "No se pudo mostrar el periodo", "No se han podido cargar las fotos del periodo");
     }
 
     /// <summary>Recalcula años y décadas leyendo la base (lo llama la vista).</summary>
@@ -309,7 +309,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
                     return;
                 await ApplySnapshotAsync(snapshot, selectPhotoId).ConfigureAwait(true);
             },
-            _services, "No puedo actualizar la línea temporal", "No he podido leer las fechas de las fotos");
+            _services, "No se pudo actualizar la línea temporal", "No se han podido leer las fechas de las fotos");
     }
 
     private void Refresh(bool keepPeriod)
@@ -359,7 +359,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
     private static PhotoFilter ChipsFilterOf(PhotoFilter filter) =>
         filter with { YearFrom = null, YearTo = null, Undated = false };
 
-    /// <summary>Carga las fotos del periodo elegido y selecciona la primera (§1.5).</summary>
+    /// <summary>Carga las fotos del periodo elegido y selecciona la primera.</summary>
     private async Task ApplyPeriodAsync(long? selectPhotoId = null)
     {
         OnPropertyChanged(nameof(HeaderTitle));
@@ -374,7 +374,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
 
         await Workspace.ApplyAsync(PeriodFilter(), selectPhotoId).ConfigureAwait(true);
 
-        // La primera foto del periodo queda además seleccionada (marco), no solo actual (§1.5).
+        // La primera foto del periodo queda además seleccionada (marco), no solo actual.
         if (selectPhotoId is null && Grid.Selection.Count == 0 && Grid.Cells.Count > 0)
             Grid.SelectSingle(Grid.Cells[0]);
 
@@ -557,7 +557,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
         RefreshSelectionMarks();
     }
 
-    // ------------------------------------------------------------------ Teclado (§7)
+    // ------------------------------------------------------------------ Teclado
 
     /// <summary>↓: año con fotos siguiente (o «Sin fecha» desde el último); salta huecos y cabeceras.</summary>
     public Task MoveToNextYearAsync()
@@ -687,7 +687,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
             IReadOnlyList<YearBucket> buckets = timeline.Years(chips);
             int undated = timeline.Undated(chips);
             int dated = buckets.Sum(bucket => bucket.Count);
-            // Recuentos del periodo sin chips: el «N» de «· x de N fotos» de la cabecera (§8).
+            // Recuentos del periodo sin chips: el «N» de «· x de N fotos» de la cabecera.
             bool hasChips = !chips.IsEmpty;
             IReadOnlyList<YearBucket> all = hasChips ? timeline.Years(new PhotoFilter()) : buckets;
             int undatedAll = hasChips ? timeline.Undated(new PhotoFilter()) : undated;
@@ -868,7 +868,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
     private static string PhotosText(int count) =>
         count == 1 ? "1 foto" : $"{count.ToString("N0", Spanish)} fotos";
 
-    /// <summary>«412 fotos · de 1962 a 1969» o «46 fotos · en 1968» si la década tiene un solo año (§8).</summary>
+    /// <summary>«412 fotos · de 1962 a 1969» o «46 fotos · en 1968» si la década tiene un solo año.</summary>
     private string DecadePhotosText(int decade, int total)
     {
         DecadeLabel? label = DecadeLabels.FirstOrDefault(item => item.Decade == decade);
@@ -900,7 +900,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
 
         _photosDirty = false;
         _pendingPeriod = ReloadAsync(keepPeriod: true);
-        BackgroundTask.Run(_pendingPeriod, _services, "No puedo actualizar la línea temporal",
+        BackgroundTask.Run(_pendingPeriod, _services, "No se pudo actualizar la línea temporal",
             "No se han podido releer las fechas de las fotos");
         return true;
     }
@@ -931,7 +931,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
                 await _pendingPeriod.ConfigureAwait(true);
             });
             _pendingPeriod = _photosCoalescer.Pending;
-            BackgroundTask.Run(_pendingPeriod, _services, "No puedo actualizar la línea temporal",
+            BackgroundTask.Run(_pendingPeriod, _services, "No se pudo actualizar la línea temporal",
                 "No se han podido releer las fechas de las fotos");
         });
 
@@ -946,7 +946,7 @@ public partial class TimelineViewModel : ObservableObject, INavigationStateSourc
                     return;
                 await ApplySnapshotAsync(snapshot, applyGrid: false).ConfigureAwait(true);
             },
-            _services, "No puedo actualizar la línea temporal", "No he podido leer las fechas de las fotos");
+            _services, "No se pudo actualizar la línea temporal", "No se han podido leer las fechas de las fotos");
     }
 
     /// <summary>Estado recién leído de la base, listo para aplicar en el hilo de interfaz.</summary>

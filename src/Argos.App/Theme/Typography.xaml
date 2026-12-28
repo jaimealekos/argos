@@ -3,19 +3,19 @@
 
     <!-- Familias y estilos de texto. -->
 
-    <FontFamily x:Key="Argos.Font.Small">Segoe UI Variable Small, Segoe UI</FontFamily>
-    <FontFamily x:Key="Argos.Font.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
-    <FontFamily x:Key="Argos.Font.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
-    <FontFamily x:Key="Argos.Font.Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
-    <!-- Cambria primero: sus cifras tienen altura uniforme y apiladas forman una columna limpia; las de Georgia bailan (§15.3.3). Solo el lomo. -->
+    <FontFamily x:Key="Argos.Font.Small">/Argos;component/Fonts/#Geist, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="Argos.Font.Text">/Argos;component/Fonts/#Geist, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="Argos.Font.Display">/Argos;component/Fonts/#Geist, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="Argos.Font.Icons">/Argos;component/Fonts/#Argos Icons, Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <!-- Cambria primero: sus cifras tienen altura uniforme y apiladas forman una columna limpia; las de Georgia bailan. Solo el lomo. -->
     <FontFamily x:Key="Argos.Font.Spine">Cambria, Georgia, Times New Roman</FontFamily>
 
     <!-- Contador de fotos de las filas del árbol. -->
     <Style x:Key="Argos.Text.Counter" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
-        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="LineHeight" Value="14" />
+        <Setter Property="LineHeight" Value="16" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextCounter}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
@@ -48,7 +48,7 @@
     <Style x:Key="Argos.Text.CaptionStrong" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="LineHeight" Value="16" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
@@ -66,7 +66,7 @@
     <Style x:Key="Argos.Text.BodyStrong" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="LineHeight" Value="20" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
@@ -74,7 +74,7 @@
 
     <Style x:Key="Argos.Text.BodyLarge" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
-        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontSize" Value="16" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="LineHeight" Value="24" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
@@ -84,7 +84,7 @@
     <Style x:Key="Argos.Text.Subtitle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Display}" />
         <Setter Property="FontSize" Value="20" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="LineHeight" Value="28" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
@@ -97,7 +97,7 @@
     </Style>
     <Style x:Key="Argos.Text.HeaderCount" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="LineHeight" Value="28" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
@@ -108,18 +108,18 @@
 
     <Style x:Key="Argos.Text.Title" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Display}" />
-        <Setter Property="FontSize" Value="28" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="LineHeight" Value="36" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="LineHeight" Value="28" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
     </Style>
 
     <Style x:Key="Argos.Text.TitleLarge" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Display}" />
-        <Setter Property="FontSize" Value="40" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="LineHeight" Value="52" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="LineHeight" Value="36" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
     </Style>
@@ -135,8 +135,8 @@
 
     <Style x:Key="Argos.Text.Interview.Name" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Display}" />
-        <Setter Property="FontSize" Value="28" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="LineHeight" Value="36" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
@@ -145,8 +145,8 @@
     <Style x:Key="Argos.Text.Interview.Timer" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Display}" />
         <Setter Property="FontSize" Value="32" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="LineHeight" Value="40" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="LineHeight" Value="36" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
     </Style>
@@ -162,7 +162,7 @@
     <Style x:Key="Argos.Text.Keycap" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="LineHeight" Value="16" />
         <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />

@@ -26,9 +26,9 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
-                            CornerRadius="7" Margin="-3">
+                            CornerRadius="4" Margin="-3">
                         <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
-                                CornerRadius="6" Margin="-1" />
+                                CornerRadius="2" Margin="-1" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -55,9 +55,9 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
-                            CornerRadius="15" Margin="-3">
+                            CornerRadius="4" Margin="-3">
                         <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
-                                CornerRadius="14" Margin="-1" />
+                                CornerRadius="2" Margin="-1" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -70,9 +70,9 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
-                            CornerRadius="7" Margin="-3,-1">
+                            CornerRadius="4" Margin="-3,-1">
                         <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
-                                CornerRadius="6" Margin="-1" />
+                                CornerRadius="2" Margin="-1" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -85,9 +85,9 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
-                            CornerRadius="11" Margin="-3" SnapsToDevicePixels="True">
+                            CornerRadius="4" Margin="-3" SnapsToDevicePixels="True">
                         <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
-                                CornerRadius="10" />
+                                CornerRadius="2" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -100,7 +100,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border BorderThickness="2" BorderBrush="{DynamicResource Argos.Brush.FocusOuter}"
-                            CornerRadius="4" Margin="1" SnapsToDevicePixels="True">
+                            CornerRadius="2" Margin="1" SnapsToDevicePixels="True">
                         <Border BorderThickness="1" BorderBrush="{DynamicResource Argos.Brush.FocusInner}"
                                 CornerRadius="2" />
                     </Border>
@@ -162,18 +162,18 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Cursor" Value="Arrow" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2" />
                         <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.AccentHover}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.AccentPressed}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
                                           VerticalAlignment="Center" />
                     </Grid>
@@ -233,18 +233,18 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Cursor" Value="Arrow" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2" />
                         <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.DangerHover}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.DangerPressed}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
                                           VerticalAlignment="Center" />
                     </Grid>
@@ -305,20 +305,20 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Cursor" Value="Arrow" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}" />
                         <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.ControlHover}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.ControlPressed}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center"
                                           VerticalAlignment="Center" />
                     </Grid>
@@ -384,11 +384,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2" />
                         <Border x:Name="HoverLayer" Background="{DynamicResource Argos.Brush.FillSubtleHover}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="PressedLayer" Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
-                                CornerRadius="4" Opacity="0" IsHitTestVisible="False" />
+                                CornerRadius="2" Opacity="0" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="Center" />
@@ -568,7 +568,7 @@
     <Style x:Key="Argos.Button.Link.Small" TargetType="Button" BasedOn="{StaticResource Argos.Button.Link}">
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Height" Value="32" />
         <Setter Property="Padding" Value="4,0" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -597,14 +597,14 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
-                        <Border x:Name="Bd" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="Bd" Width="36" Height="36" CornerRadius="2"
                                 Background="{TemplateBinding Background}"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.FillSubtleHover}"
                                 Opacity="0" IsHitTestVisible="False"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
                                 Opacity="0" IsHitTestVisible="False"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -675,15 +675,15 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <Grid Background="Transparent">
-                        <Border x:Name="SelectionLayer" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="SelectionLayer" Width="36" Height="36" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.SelectionFill}"
                                 Opacity="0" IsHitTestVisible="False"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="HoverLayer" Width="36" Height="36" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.FillSubtleHover}"
                                 Opacity="0" IsHitTestVisible="False"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="4"
+                        <Border x:Name="PressedLayer" Width="36" Height="36" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.FillSubtlePressed}"
                                 Opacity="0" IsHitTestVisible="False"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -948,7 +948,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="Center" />
@@ -1008,26 +1008,25 @@ Los estados los pinta el contenedor. -->
 
     <!-- Contenedor de la búsqueda: pone fondo, borde y todos los estados.
          El foco y el deshabilitado del campo se leen por Tag (la vista fija Tag = SearchInput), porque
-         un ElementName no cruza el diccionario. Alto 40, radio 4; relleno 1 en reposo / 0 con foco,
-         para que al engordar el borde a 2 px el contenido no se desplace. -->
+         un ElementName no cruza el diccionario. Solo filete inferior; relleno 1 en reposo / 0 con foco,
+         para que al engordar el filete a 2 px el contenido no se desplace. -->
     <Style x:Key="Argos.SearchContainer" TargetType="Border">
         <Setter Property="Height" Value="{StaticResource Argos.Height.Control}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
-        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="1" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeField}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="0,0,0,1" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeField}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.TextSecondary}" />
             </Trigger>
             <DataTrigger Binding="{Binding Tag.IsKeyboardFocusWithin, RelativeSource={RelativeSource Self}}" Value="True">
                 <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.Accent}" />
-                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderThickness" Value="0,0,0,2" />
                 <Setter Property="Padding" Value="0" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Tag.IsEnabled, RelativeSource={RelativeSource Self}}" Value="False">
-                <Setter Property="Background" Value="{DynamicResource Argos.Brush.FillDisabled}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeSubtle}" />
             </DataTrigger>
         </Style.Triggers>
@@ -1082,7 +1081,7 @@ Los estados los pinta el contenedor. -->
                                             <ColumnDefinition Width="36" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="1" Text="{StaticResource Argos.Glyph.ChevronDown}"
-                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                                    Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
@@ -1156,7 +1155,7 @@ Los estados los pinta el contenedor. -->
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="2"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -1200,7 +1199,7 @@ Los estados los pinta el contenedor. -->
                                 BorderBrush="{DynamicResource Argos.Brush.StrokeField}"
                                 VerticalAlignment="Center" SnapsToDevicePixels="True">
                             <TextBlock x:Name="Mark" Text="{StaticResource Argos.Glyph.Check}"
-                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                        Foreground="{DynamicResource Argos.Brush.OnAccent}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                        Visibility="Collapsed" />
@@ -1234,7 +1233,7 @@ Los estados los pinta el contenedor. -->
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Small}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Expander">
@@ -1261,7 +1260,7 @@ Los estados los pinta el contenedor. -->
                                                           RecognizesAccessKey="True" />
                                         <TextBlock x:Name="Chevron" Grid.Column="1" Margin="8,0,0,0"
                                                    Text="{StaticResource Argos.Glyph.ChevronRight}"
-                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                                   FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                                    Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"
                                                    VerticalAlignment="Center" />
                                     </Grid>
@@ -1290,111 +1289,44 @@ Los estados los pinta el contenedor. -->
         </Setter>
     </Style>
 
+    <!-- Pestaña de la barra superior. En un panel con Tag «Compact» se queda en su icono. -->
     <Style x:Key="Argos.Tab" TargetType="RadioButton">
-        <Setter Property="Height" Value="44" />
         <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
         <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="ToolTipService.IsEnabled" Value="False" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Grid Background="Transparent">
-                        <Border x:Name="HoverLayer" CornerRadius="4" Margin="2,6"
-                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
-                                Opacity="0" IsHitTestVisible="False" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                    Margin="12,0">
-                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}"
-                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
-                                       Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0" />
-                            <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}" />
+                    <Grid x:Name="Back" Background="Transparent">
+                        <StackPanel x:Name="Row" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}" FontSize="16" FontWeight="Normal"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}" />
+                            <ContentPresenter x:Name="Label" Margin="6,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
-                        <Border x:Name="Indicator" Height="3" Width="16" CornerRadius="{StaticResource Argos.Radius.Indicator}"
-                                Background="{DynamicResource Argos.Brush.Accent}"
-                                HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                                Margin="0,0,0,2" Visibility="Collapsed" />
+                        <Border x:Name="Indicator" Height="3" VerticalAlignment="Bottom"
+                                Background="{DynamicResource Argos.Brush.Accent}" Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
-                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
-                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.ExitActions>
                             <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Back" Property="Background" Value="{DynamicResource Argos.Brush.FillSubtlePressed}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
-                            <Setter Property="FontWeight" Value="SemiBold" />
                             <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
                             <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
                         </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <!-- Acción con el aspecto de una pestaña pero sin estado marcado (botón «Entrevista»). -->
-    <Style x:Key="Argos.TabAction" TargetType="Button">
-        <Setter Property="Height" Value="44" />
-        <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextSecondary}" />
-        <Setter Property="FontFamily" Value="{StaticResource Argos.Font.Text}" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="Cursor" Value="Arrow" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource Argos.FocusVisual}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Grid Background="Transparent">
-                        <Border x:Name="HoverLayer" CornerRadius="4" Margin="2,6"
-                                Background="{DynamicResource Argos.Brush.FillSubtleHover}"
-                                Opacity="0" IsHitTestVisible="False" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                    Margin="12,0">
-                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}"
-                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
-                                       Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0" />
-                            <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}" />
-                        </StackPanel>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
-                                                         To="1" Duration="{StaticResource Argos.Duration.Instant}" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity"
-                                                         To="0" Duration="{StaticResource Argos.Duration.Fast}" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.ExitActions>
-                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextPrimary}" />
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.45" />
-                            <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.TextDisabled}" />
-                        </Trigger>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="Compact">
+                            <Setter TargetName="Label" Property="Visibility" Value="Collapsed" />
+                            <Setter Property="ToolTipService.IsEnabled" Value="True" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1430,20 +1362,20 @@ Los estados los pinta el contenedor. -->
                                 </RepeatButton>
                             </Track.DecreaseRepeatButton>
                             <Track.Thumb>
-                                <Thumb Width="24" Height="32">
+                                <Thumb Width="24" Height="24">
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Grid Background="Transparent">
-                                                <Border Width="10" Height="20"
+                                                <Border Width="8" Height="16"
                                                         CornerRadius="{StaticResource Argos.Radius.Nested}"
                                                         Background="{DynamicResource Argos.Brush.Accent}"
                                                         BorderBrush="{DynamicResource Argos.Brush.Card}" BorderThickness="1"
                                                         HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                                <Border x:Name="HoverLayer" Width="10" Height="20"
+                                                <Border x:Name="HoverLayer" Width="8" Height="16"
                                                         CornerRadius="{StaticResource Argos.Radius.Nested}"
                                                         Background="{DynamicResource Argos.Brush.AccentHover}"
                                                         HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
-                                                <Border x:Name="PressedLayer" Width="10" Height="20"
+                                                <Border x:Name="PressedLayer" Width="8" Height="16"
                                                         CornerRadius="{StaticResource Argos.Radius.Nested}"
                                                         Background="{DynamicResource Argos.Brush.AccentPressed}"
                                                         HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" />
@@ -1578,7 +1510,7 @@ Los estados los pinta el contenedor. -->
 
                             <TextBlock x:Name="CheckGlyph" Grid.Column="0"
                                        Text="{StaticResource Argos.Glyph.Check}"
-                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                        Foreground="{DynamicResource Argos.Brush.AccentText}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                        Visibility="Collapsed" />
@@ -1607,7 +1539,7 @@ Los estados los pinta el contenedor. -->
 
                             <TextBlock x:Name="Chevron" Grid.Column="5"
                                        Text="{StaticResource Argos.Glyph.ChevronRight}"
-                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="12"
+                                       FontFamily="{StaticResource Argos.Font.Icons}" FontSize="16"
                                        Foreground="{DynamicResource Argos.Brush.TextSecondary}"
                                        Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                         </Grid>
@@ -1673,14 +1605,14 @@ Los estados los pinta el contenedor. -->
 
     <!-- ===== Fila de filtros a un clic ===== -->
 
-    <!-- Caja común de un grupo de filtros: alto 32, radio 4, borde 1. El estado activo lo pone
+    <!-- Caja común de un grupo de filtros: alto 32 y radio 4, sin caja en reposo. El estado activo lo pone
          cada grupo con un DataTrigger sobre su propiedad Is*Active. -->
     <Style x:Key="Argos.FilterGroup" TargetType="Border">
         <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
         <Setter Property="CornerRadius" Value="{StaticResource Argos.Radius.Small}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource Argos.Brush.StrokeControl}" />
-        <Setter Property="Background" Value="{DynamicResource Argos.Brush.Card}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
 
@@ -1759,7 +1691,7 @@ Los estados los pinta el contenedor. -->
         <Setter Property="Width" Value="{StaticResource Argos.Filter.CellSeries}" />
     </Style>
 
-    <!-- Botón compacto 32×32 con placa 28×28 (acciones al final de la fila de filtros, §4.4). -->
+    <!-- Botón compacto 32×32 con placa 28×28 (acciones al final de la fila de filtros). -->
     <Style x:Key="Argos.Button.IconCompact" TargetType="Button">
         <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="32" />
@@ -1806,7 +1738,7 @@ Los estados los pinta el contenedor. -->
         </Setter>
     </Style>
 
-    <!-- Segmentado compacto «Todas · Alguna» (§4.7): alto 32, el elegido con placa y barra. -->
+    <!-- Segmentado compacto «Todas · Alguna»: alto 32, el elegido con placa y barra. -->
     <Style x:Key="Argos.Segmented.Compact" TargetType="ToggleButton">
         <Setter Property="Height" Value="{StaticResource Argos.Height.Chip}" />
         <Setter Property="Padding" Value="12,0" />
@@ -1819,10 +1751,10 @@ Los estados los pinta el contenedor. -->
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <Grid Background="Transparent">
-                        <Border x:Name="SelectionLayer" Margin="1" CornerRadius="3"
+                        <Border x:Name="SelectionLayer" Margin="1" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.SelectionFill}"
                                 Opacity="0" IsHitTestVisible="False" />
-                        <Border x:Name="HoverLayer" Margin="1" CornerRadius="3"
+                        <Border x:Name="HoverLayer" Margin="1" CornerRadius="2"
                                 Background="{DynamicResource Argos.Brush.FillSubtleHover}"
                                 Opacity="0" IsHitTestVisible="False" />
                         <ContentPresenter Margin="{TemplateBinding Padding}"
@@ -1843,7 +1775,7 @@ Los estados los pinta el contenedor. -->
                             <Setter TargetName="SelectionLayer" Property="Opacity" Value="1" />
                             <Setter TargetName="Indicator" Property="Opacity" Value="1" />
                             <Setter Property="Foreground" Value="{DynamicResource Argos.Brush.AccentText}" />
-                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter Property="FontWeight" Value="Medium" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

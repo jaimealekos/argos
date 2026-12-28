@@ -105,7 +105,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
                 return;
             _pending = ReloadAsync();
             BackgroundTask.Run(_pending, _services,
-                "No puedo aplicar el filtro", "No se ha podido filtrar el mapa");
+                "No se pudo aplicar el filtro", "No se ha podido filtrar el mapa");
         };
         Workspace.Preview.PropertyChanged += (_, e) =>
         {
@@ -508,7 +508,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
 
         if (_descriptionLoads.Add(id))
             BackgroundTask.Run(LoadDescriptionAsync(cluster), _services,
-                "No puedo describir el grupo", "No se han podido leer los datos de las fotos");
+                "No se pudo describir el grupo", "No se han podido leer los datos de las fotos");
 
         return cluster.Count <= 1 ? "1 foto" : CountText(cluster.Count);
     }
@@ -638,7 +638,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
     {
         _pending = ReloadAsync();
         BackgroundTask.Run(_pending, _services,
-            "No puedo actualizar el mapa", "No se han podido leer las ubicaciones");
+            "No se pudo actualizar el mapa", "No se han podido leer las ubicaciones");
     }
 
     private long _loadedVersion = -1;
@@ -689,7 +689,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
             SetSelectedPhotoPoint();
             await ApplyGridAsync(restoredIds, selectFirst: true).ConfigureAwait(true);
             NotifySelection();
-        }, _services, "No puedo restaurar el mapa", "No se ha podido restaurar la vista del mapa");
+        }, _services, "No se pudo restaurar el mapa", "No se ha podido restaurar la vista del mapa");
     }
 
     /// <summary>Suelta la rejilla y la vista previa al descargar la pantalla.</summary>
@@ -731,7 +731,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
                 await ReloadAsync().ConfigureAwait(true);
             });
             _pending = _photosCoalescer.Pending;
-            BackgroundTask.Run(_pending, _services, "No puedo actualizar el mapa",
+            BackgroundTask.Run(_pending, _services, "No se pudo actualizar el mapa",
                 "No se han podido releer las ubicaciones de las fotos");
         });
 
@@ -783,7 +783,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
         if (!_gpsAttempted && snapshot.PendingGps > 0)
         {
             BackgroundTask.Run(StartGpsReadAsync(), _services,
-                "No puedo leer las ubicaciones", "No se han podido leer las ubicaciones de las fotos");
+                "No se pudieron leer las ubicaciones", "No se han podido leer las ubicaciones de las fotos");
         }
     }
 
@@ -1033,7 +1033,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
                 // Los marcadores aparecen según se lee, pero el índice se rehace como mucho cada 2 s.
                 lastReload = DateTime.UtcNow;
                 BackgroundTask.Run(ReloadAsync(), _services,
-                    "No puedo actualizar el mapa", "No se han podido leer las ubicaciones");
+                    "No se pudo actualizar el mapa", "No se han podido leer las ubicaciones");
             });
 
             int withGps = GpsReadHook is not null
@@ -1050,7 +1050,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
 
             Task reload = ReloadAsync();
             BackgroundTask.Run(reload, _services,
-                "No puedo actualizar el mapa", "No se han podido leer las ubicaciones");
+                "No se pudo actualizar el mapa", "No se han podido leer las ubicaciones");
             try
             {
                 await reload.ConfigureAwait(true);
@@ -1136,7 +1136,7 @@ public partial class MapViewModel : ObservableObject, INavigationStateSource, ID
                 SaveSetting(ViewKey, value);
                 return true;
             }),
-            _services, "No puedo guardar la vista", "No se ha podido guardar el encuadre del mapa");
+            _services, "No se pudo guardar la vista", "No se ha podido guardar el encuadre del mapa");
     }
 
     private (double Lat, double Lon, double Zoom)? LoadView()

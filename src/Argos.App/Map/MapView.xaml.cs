@@ -51,20 +51,20 @@ public partial class MapView : UserControl, IScreenActivation, IDisposable
         _map.ViewportChanged += (_, viewport) => _viewModel.OnViewportChanged(viewport);
         _map.Settled += (_, viewport) => BackgroundTask.Run(
             _viewModel.OnViewportSettledAsync(viewport), _services,
-            "No puedo actualizar el mapa", "No se han podido leer las fotos de la zona");
+            "No se pudo actualizar el mapa", "No se han podido leer las fotos de la zona");
         _map.ClusterActivated += (_, cluster) => BackgroundTask.Run(
             _viewModel.SelectClusterAsync(cluster), _services,
-            "No puedo elegir el grupo", "No se han podido leer las fotos del grupo");
+            "No se pudo elegir el grupo", "No se han podido leer las fotos del grupo");
         _map.PhotoActivated += (_, photoId) => BackgroundTask.Run(
             _viewModel.SelectPhotoAsync(photoId), _services,
-            "No puedo elegir la foto", "No se han podido leer los datos de la foto");
+            "No se pudo elegir la foto", "No se han podido leer los datos de la foto");
         _map.SelectionCleared += (_, _) => BackgroundTask.Run(
             _viewModel.ClearClusterAsync(), _services,
-            "No puedo quitar la selección", "No se ha podido volver a las fotos de la zona");
+            "No se pudo quitar la selección", "No se ha podido volver a las fotos de la zona");
         _map.TilesStateChanged += (_, _) => _viewModel.SetTileState(_map.IsOffline, _map.HasTiles);
         _map.ClusterLevelChanged += (_, _) => BackgroundTask.Run(
             _viewModel.ClearClusterAsync(), _services,
-            "No puedo quitar la selección", "No se ha podido volver a las fotos de la zona");
+            "No se pudo quitar la selección", "No se ha podido volver a las fotos de la zona");
         _map.Loaded += (_, _) =>
         {
             _viewModel.SetTileState(_map.IsOffline, _map.HasTiles);
@@ -118,7 +118,7 @@ public partial class MapView : UserControl, IScreenActivation, IDisposable
         _loaded = true;
         _viewModel.SetActive(true);
         BackgroundTask.Run(_viewModel.ReloadAsync(), _services,
-            "No puedo cargar el mapa", "No se han podido leer las ubicaciones de las fotos");
+            "No se pudo cargar el mapa", "No se han podido leer las ubicaciones de las fotos");
         ApplyMapState();
     }
 

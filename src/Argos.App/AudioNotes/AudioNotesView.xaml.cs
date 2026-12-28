@@ -45,14 +45,14 @@ public partial class AudioNotesView : UserControl, IScreenActivation, IDisposabl
 
     /// <inheritdoc />
     public void OnActivated() => _ = BackgroundTask.GuardAsync(ConsumeNavigationAsync, _services,
-        "No puedo abrir la nota", "La nota pedida no se ha podido abrir");
+        "No se pudo abrir la nota", "La nota pedida no se ha podido abrir");
 
     private void OnLoaded(object sender, RoutedEventArgs e) =>
         _ = BackgroundTask.GuardAsync(async () =>
         {
             await _viewModel.ReloadAsync();
             await ConsumeNavigationAsync();
-        }, _services, "No puedo cargar las notas", "Las notas de audio no se han podido cargar");
+        }, _services, "No se pudieron cargar las notas", "Las notas de audio no se han podido cargar");
 
     private async Task ConsumeNavigationAsync()
     {
@@ -81,6 +81,19 @@ public partial class AudioNotesView : UserControl, IScreenActivation, IDisposabl
             _viewModel.SelectRow(row, ctrl, shift);
         }
 
+        e.Handled = true;
+    }
+
+    /// <summary>
+    /// Doble clic en la miniatura: abre la foto en Carpetas. El clic simple sigue hasta
+    /// la fila, que la selecciona; en el resto de la fila el doble clic reproduce.
+    /// </summary>
+    private void OnThumbnailMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount < 2 || sender is not FrameworkElement { Tag: AudioNoteListItem row })
+            return;
+
+        _viewModel.OpenInBrowser(row);
         e.Handled = true;
     }
 

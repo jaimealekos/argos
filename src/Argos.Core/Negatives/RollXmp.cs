@@ -4,7 +4,7 @@ using Argos.Core.Model;
 namespace Argos.Core.Negatives;
 
 /// <summary>
-/// Argumentos de ExifTool para guardar en el XMP los datos de película de un carrete (propuesta 31).
+/// Argumentos de ExifTool para guardar en el XMP los datos de película de un carrete.
 /// Todo va al espacio propio <c>XMP-argos</c>, declarado en <c>tools/exiftool/argos.config</c>; no
 /// se tocan las etiquetas estándar (<c>Model</c> es el escáner y <c>dc:Description</c> son notas).
 /// </summary>

@@ -51,10 +51,14 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
     /// <summary>Se dispara cuando la ventana debe cerrarse (Esc o el botón Volver).</summary>
     public event EventHandler? CloseRequested;
 
+    /// <summary>
+    /// Se dispara al dar la vuelta a la lista: <c>true</c> si pasa de la última foto a la primera,
+    /// <c>false</c> si pasa de la primera a la última.
+    /// </summary>
+    public event EventHandler<bool>? WrappedAround;
+
     /// <summary>Posición en la lista de fotos.</summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(NextCommand))]
-    [NotifyCanExecuteChangedFor(nameof(PreviousCommand))]
     [NotifyCanExecuteChangedFor(nameof(FirstCommand))]
     [NotifyCanExecuteChangedFor(nameof(LastCommand))]
     private int index;
@@ -119,20 +123,23 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string? imageError;
 
-    /// <summary>Siguiente foto (flecha derecha, rueda o Espacio).</summary>
-    [RelayCommand(CanExecute = nameof(CanNext))]
-    private void Next()
-    {
-        if (CanNext())
-            Index++;
-    }
+    /// <summary>Siguiente foto (flecha derecha, rueda o Espacio); tras la última, la primera.</summary>
+    [RelayCommand(CanExecute = nameof(CanStep))]
+    private void Next() => Step(1);
 
-    /// <summary>Foto anterior (flecha izquierda).</summary>
-    [RelayCommand(CanExecute = nameof(CanPrevious))]
-    private void Previous()
+    /// <summary>Foto anterior (flecha izquierda); antes de la primera, la última.</summary>
+    [RelayCommand(CanExecute = nameof(CanStep))]
+    private void Previous() => Step(-1);
+
+    private void Step(int direction)
     {
-        if (CanPrevious())
-            Index--;
+        if (!CanStep())
+            return;
+
+        int target = Index + direction;
+        Index = WrapPosition(target);
+        if (Index != target)
+            WrappedAround?.Invoke(this, direction > 0);
     }
 
     /// <summary>Primera foto (Inicio).</summary>
@@ -270,7 +277,7 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            _services.Dialogs.ShowError("No puedo abrir la foto", ex.Message);
+            _services.Dialogs.ShowError("No se pudo abrir la foto", ex.Message);
         }
     }
 
@@ -483,15 +490,19 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
 
     private void PreloadNeighbors()
     {
-        PreloadAt(Index - 1);
-        PreloadAt(Index + 1);
+        if (!CanStep())
+            return;
+
+        int previous = WrapPosition(Index - 1);
+        int next = WrapPosition(Index + 1);
+        PreloadAt(next);
+        // Con dos fotos, la anterior y la siguiente son la misma.
+        if (previous != next)
+            PreloadAt(previous);
     }
 
     private void PreloadAt(int position)
     {
-        if (position < 0 || position >= _photoIds.Count)
-            return;
-
         long id = _photoIds[position];
         if (TryGetCached(id) is not null)
             return;
@@ -517,7 +528,7 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
             if (info is null)
             {
                 if (id == PhotoId)
-                    ImageError = "No puedo abrir esta imagen: el archivo no está.";
+                    ImageError = "No se pudo abrir esta imagen: el archivo no está.";
                 return;
             }
 
@@ -525,7 +536,7 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
             if (!File.Exists(path))
             {
                 if (id == PhotoId)
-                    ImageError = "No puedo abrir esta imagen: puede que se haya movido o que el disco no esté conectado.";
+                    ImageError = "No se pudo abrir esta imagen: puede que se haya movido o que el disco no esté conectado.";
                 return;
             }
 
@@ -544,7 +555,7 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
         {
             Trace.TraceWarning($"No puedo cargar la imagen {id}: {ex.Message}");
             if (id == PhotoId)
-                ImageError = $"No puedo abrir esta imagen: {ex.Message}";
+                ImageError = $"No se pudo abrir esta imagen: {ex.Message}";
         }
     }
 
@@ -634,9 +645,10 @@ public partial class ViewerViewModel : ObservableObject, IDisposable
             ? null
             : _services.TryWithDatabase(session => session.Db.Catalog.GetPhoto(photoId));
 
-    private bool CanNext() => Index < _photoIds.Count - 1;
+    private bool CanStep() => _photoIds.Count > 1;
 
-    private bool CanPrevious() => Index > 0;
+    /// <summary>Posición dentro de la lista, que se recorre en círculo.</summary>
+    private int WrapPosition(int position) => (position + _photoIds.Count) % _photoIds.Count;
 
     private bool CanFirst() => Index > 0;
 

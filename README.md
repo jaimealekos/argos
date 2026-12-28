@@ -1,8 +1,20 @@
-# Argos
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
+    <img alt="Argos" src="docs/assets/wordmark.svg" width="321">
+  </picture>
+</h1>
 
-Organiza fotos familiares y negativos, reconoce caras y guarda sus relatos
+<p align="center">
+  <a href="https://github.com/jaimealekos/argos/releases"><img alt="Versión" src="https://img.shields.io/github/v/release/jaimealekos/argos?label=versi%C3%B3n"></a>
+  <a href="LICENSE"><img alt="Licencia: MIT" src="https://img.shields.io/badge/licencia-MIT-green"></a>
+  <img alt="Plataforma: Windows 11" src="https://img.shields.io/badge/plataforma-Windows%2011-lightgrey">
+  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512bd4">
+</p>
 
-Gestor de colecciones fotográficas para Windows 11, pensado para archivos familiares extensos: negativos escaneados, diapositivas y fotos digitales de varias décadas. Organiza por carpetas y por fecha, reconoce caras, sitúa las fotos en un mapa y permite grabar y transcribir el relato oral asociado a cada imagen. Todo el procesamiento es local.
+<p align="center"><strong><!-- SINOPSIS_PROGRAMA -->Organiza fotos familiares y negativos, reconoce caras y guarda sus relatos<!-- /SINOPSIS_PROGRAMA --></strong></p>
+
+<p align="center"><!-- DESARROLLO_PROGRAMA -->Recorre las carpetas de una colección y la ordena por carpetas, fechas,<br>personas y&nbsp;lugares. Busca por lo que sale en la foto, lleva el registro<br>de los carretes y graba y transcribe lo que se cuenta de&nbsp;cada&nbsp;imagen.<br>Los datos se escriben en la propia foto y todo se procesa en&nbsp;el&nbsp;equipo.<!-- /DESARROLLO_PROGRAMA --></p>
 
 ## Principios
 

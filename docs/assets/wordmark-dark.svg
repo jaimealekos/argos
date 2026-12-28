@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1000 4007 1300" width="4007" height="1300" role="img" aria-label="Argos">
+  <!-- Escena del logotipo del programa (src/Argos.App/Shell/BrandMark.xaml.cs): 3 s, repetida cada 9 s,
+       porque una imagen en el README no recibe el paso del ratón. Insertado en otra página, las variables
+       wordmark-start y wordmark-repeat cambian la espera inicial y las pasadas. -->
+  <style>
+    .argos-holes, .argos-pos, .argos-neg, .argos-cut, .argos-bar, .argos-sun, .argos-kid, .argos-neg-on { animation: 9s linear var(--wordmark-start, 1000ms) var(--wordmark-repeat, infinite) both; }
+    .argos-sun { transform-origin: 500px 520px; }
+    .argos-holes { animation-name: argos-holes; }
+    .argos-pos { animation-name: argos-pos; }
+    .argos-neg { animation-name: argos-neg; }
+    .argos-cut { animation-name: argos-cut; }
+    .argos-bar { animation-name: argos-bar; }
+    .argos-sun { animation-name: argos-sun; }
+    .argos-kid { animation-name: argos-kid; }
+    .argos-neg-on { animation-name: argos-neg-on; }
+    @keyframes argos-holes { 0% { transform:translateX(0px);animation-timing-function:cubic-bezier(.5,0,.15,1) } 10% { transform:translateX(-208px);animation-timing-function:step-end } 33.333% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+    @keyframes argos-pos { 0% { transform:translateX(0px);animation-timing-function:cubic-bezier(.5,0,.15,1) } 10% { transform:translateX(-800px);animation-timing-function:step-start } 10.033% { transform:translateX(0px) } 33.333% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+    @keyframes argos-neg { 0% { transform:translateX(800px);animation-timing-function:cubic-bezier(.5,0,.15,1) } 10% { transform:translateX(0px) } 33.3% { transform:translateX(0px);animation-timing-function:step-end } 33.333% { transform:translateX(800px) } 100% { transform:translateX(800px) } }
+    @keyframes argos-cut { 0% { transform:translateX(0px) } 12% { transform:translateX(0px);animation-timing-function:cubic-bezier(.45,0,.55,1) } 25.333% { transform:translateX(780px);animation-timing-function:step-end } 33.333% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+    @keyframes argos-bar { 0% { transform:translateX(0px);opacity:0 } 11.333% { transform:translateX(0px);opacity:0 } 12% { transform:translateX(0px);opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1) } 25.333% { transform:translateX(780px);opacity:1 } 26.667% { transform:translateX(780px);opacity:0;animation-timing-function:step-end } 33.333% { transform:translateX(0px);opacity:0 } 100% { transform:translateX(0px);opacity:0 } }
+    @keyframes argos-sun { 0% { transform:scale(1);animation-timing-function:step-end } 10% { transform:scale(0.55) } 16.667% { transform:scale(0.55);animation-timing-function:cubic-bezier(.2,.7,.2,1) } 30% { transform:scale(1) } 100% { transform:scale(1) } }
+    @keyframes argos-kid { 0% { transform:translateY(0px) } 20% { transform:translateY(0px);animation-timing-function:ease-out } 25.333% { transform:translateY(-22px);animation-timing-function:ease-in } 29.333% { transform:translateY(0px) } 100% { transform:translateY(0px) } }
+    @keyframes argos-neg-on { 0% { opacity:0;animation-timing-function:step-end } 0.003% { opacity:1;animation-timing-function:step-end } 26% { opacity:0 } 100% { opacity:0 } }
+    @media (prefers-reduced-motion: reduce) { .argos-holes, .argos-pos, .argos-neg, .argos-cut, .argos-bar, .argos-sun, .argos-kid, .argos-neg-on { animation: none; } }
+  </style>
+  <g transform="translate(0 -886) scale(1.30025) translate(-50 -90)">
+<defs>
+<linearGradient id="argos-film" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A717D"/><stop offset=".5" stop-color="#4C535F"/><stop offset="1" stop-color="#373D47"/></linearGradient>
+<linearGradient id="argos-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3C9D3" stop-opacity=".75"/><stop offset=".35" stop-color="#C3C9D3" stop-opacity="0"/></linearGradient>
+<linearGradient id="argos-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9973F"/><stop offset="1" stop-color="#F8C779"/></linearGradient>
+<linearGradient id="argos-suit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A414C"/><stop offset="1" stop-color="#242931"/></linearGradient>
+<linearGradient id="argos-dress" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C65A35"/><stop offset="1" stop-color="#A5411F"/></linearGradient>
+<clipPath id="argos-w"><path d="M142 238h716a22 22 0 0 1 22 22v480a22 22 0 0 1 -22 22h-716a22 22 0 0 1 -22 -22v-480a22 22 0 0 1 22 -22Z"/></clipPath><clipPath id="argos-k"><path d="M-116 230C-118 150 -106 118 -62 102L-26 88H26L62 102C106 118 118 150 116 230Z"/></clipPath>
+<linearGradient id="argos-skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89542F"/><stop offset="1" stop-color="#6D3D20"/></linearGradient>
+<linearGradient id="argos-suitN" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D19157"/><stop offset="1" stop-color="#E29F60"/></linearGradient>
+<linearGradient id="argos-dressN" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#AB7042"/><stop offset="1" stop-color="#BE814C"/></linearGradient><mask id="argos-mk" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><path fill="#fff" d="M0 0H1000V1000H0Z"/><path class="argos-holes" fill="#000" d="M-46 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM162 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM370 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM578 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM786 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM994 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM1202 130h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM-46 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM162 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM370 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM578 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM786 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM994 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20ZM1202 798h52a20 20 0 0 1 20 20v32a20 20 0 0 1 -20 20h-52a20 20 0 0 1 -20 -20v-32a20 20 0 0 1 20 -20Z"/></mask><clipPath id="argos-sq"><path d="M146 90h708a96 96 0 0 1 96 96v628a96 96 0 0 1 -96 96h-708a96 96 0 0 1 -96 -96v-628a96 96 0 0 1 96 -96Z"/></clipPath><clipPath id="argos-cu"><rect class="argos-cut" x="110" y="230" width="780" height="540"/></clipPath></defs><g mask="url(#argos-mk)"><path fill="url(#argos-film)" d="M146 90h708a96 96 0 0 1 96 96v628a96 96 0 0 1 -96 96h-708a96 96 0 0 1 -96 -96v-628a96 96 0 0 1 96 -96Z"/></g><path fill="none" stroke="url(#argos-rim)" stroke-width="5" d="M146 93h708a93 93 0 0 1 93 93v628a93 93 0 0 1 -93 93h-708a93 93 0 0 1 -93 -93v-628a93 93 0 0 1 93 -93Z"/><path fill="#23272E" d="M140 226h720a32 32 0 0 1 32 32v484a32 32 0 0 1 -32 32h-720a32 32 0 0 1 -32 -32v-484a32 32 0 0 1 32 -32Z"/><g clip-path="url(#argos-w)"><path fill="#23272E" d="M100 200H900V800H100Z"/><g class="argos-pos">
+<path fill="url(#argos-sky)" d="M142 238h716a22 22 0 0 1 22 22v480a22 22 0 0 1 -22 22h-716a22 22 0 0 1 -22 -22v-480a22 22 0 0 1 22 -22Z"/>
+<g class="argos-sun"><ellipse cx="500" cy="520" rx="330" ry="330" fill="#F9C97F"/>
+<ellipse cx="500" cy="520" rx="255" ry="255" fill="#FCDDA3"/>
+</g>
+<path fill="#D7843A" d="M120 650Q260 590 400 640T700 620T880 600V762H120Z"/>
+<g transform="translate(500 492) scale(1.2) translate(-500 -480)">
+<g transform="translate(338 412) scale(1.1)">
+<path fill="#DFA877" d="M-30 60H30V150H-30Z"/>
+<path fill="url(#argos-suit)" d="M-196 360C-198 220 -186 172 -120 150L-40 118L0 190L40 118L120 150C186 172 198 220 196 360Z"/>
+<path fill="#FFF6E6" d="M-40 116L0 214L40 116L30 104Q0 138 -30 104Z"/>
+<path fill="#B64A2B" d="M-13 146H13L17 164L8 172L20 262L0 300L-20 262L-8 172L-17 164Z"/>
+<path fill="#96391F" d="M-17 164L-13 146H13L17 164L8 172H-8Z"/>
+<path fill="#4A525E" d="M-42 112L-78 142L-66 186L-86 196L0 330L0 300L-24 214Z"/>
+<path fill="#3B424D" d="M42 112L78 142L66 186L86 196L0 330L0 300L24 214Z"/>
+<path fill="#C98F5F" d="M-30 98Q0 124 30 98V112Q0 140 -30 112Z"/>
+<ellipse cx="-64" cy="6" rx="12" ry="19" fill="#DFA877"/>
+<ellipse cx="64" cy="6" rx="12" ry="19" fill="#DFA877"/>
+<path fill="#F6CFA3" d="M-63 -24C-64 36 -48 74 -20 90Q0 99 20 90C48 74 64 36 63 -24C60 -88 -60 -88 -63 -24Z"/>
+<path fill="#DFA877" d="M63 -24C64 36 48 74 20 90Q6 96 -4 94C34 74 46 30 42 -40Z" opacity=".45"/>
+<path fill="#33231B" d="M-68 8C-90 -66 -58 -122 12 -118C74 -118 86 -62 68 8L60 4C60 -20 58 -34 50 -46C20 -34 -14 -40 -36 -62C-44 -44 -58 -30 -60 4Z"/>
+<path fill="none" stroke="#5A4132" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-34 -66C-24 -88 4 -100 30 -96"/>
+<ellipse cx="-25" cy="2" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<ellipse cx="25" cy="2" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<path fill="none" stroke="#4A2A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-36 -16Q-25 -22 -15 -17M15 -17Q25 -22 36 -16"/>
+<path fill="none" stroke="#DFA877" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 8Q8 24 -1 25"/>
+<path fill="none" stroke="#9C4A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-17 40Q0 55 17 40"/>
+</g>
+<g transform="translate(662 440) scale(1.06)">
+<path fill="#7C4423" d="M-74 -10C-84 -92 -44 -120 2 -120C52 -120 86 -88 78 -6C76 40 88 76 120 92C96 116 58 114 40 96H-40C-58 114 -96 116 -118 92C-86 76 -74 40 -74 -10Z"/>
+<path fill="#DFA877" d="M-25 56H25V150H-25Z"/>
+<path fill="url(#argos-dress)" d="M-160 350C-166 218 -150 178 -96 158L-44 134Q0 190 44 134L96 158C150 178 166 218 160 350Z"/>
+<path fill="#F6CFA3" d="M-46 133L-27 118Q0 150 27 118L46 133Q0 192 -46 133Z"/>
+<path fill="#C98F5F" d="M-25 92Q0 116 25 92V106Q0 130 -25 106Z"/>
+<path fill="#FFF0D8" d="M-46 131L-72 150Q-58 206 -4 214Q-34 184 -46 131Z"/>
+<path fill="#F1DBB8" d="M46 131L72 150Q58 206 4 214Q34 184 46 131Z"/>
+<path fill="#F6CFA3" d="M-58 -20C-59 34 -42 70 -17 84Q0 92 17 84C42 70 59 34 58 -20C54 -84 -54 -84 -58 -20Z"/>
+<path fill="#DFA877" d="M58 -20C59 34 42 70 17 84Q6 90 -3 88C32 68 42 28 38 -40Z" opacity=".45"/>
+<path fill="#8F5129" d="M-14 -64C-28 -46 -48 -26 -60 22C-88 -30 -72 -112 2 -112C70 -112 88 -30 62 22C54 -20 26 -42 -14 -64Z"/>
+<path fill="none" stroke="#B3703F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M4 -98C36 -92 56 -68 62 -36"/>
+<ellipse cx="-22" cy="2" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<ellipse cx="22" cy="2" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<path fill="none" stroke="#4A2A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-33 -15Q-22 -21 -12 -16M12 -16Q22 -21 33 -15"/>
+<path fill="none" stroke="#DFA877" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 8Q8 24 -1 25"/>
+<path fill="none" stroke="#9C4A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-17 40Q0 55 17 40"/>
+<ellipse cx="-34" cy="28" rx="9" ry="6" fill="#E8926A" opacity=".55"/>
+<ellipse cx="34" cy="28" rx="9" ry="6" fill="#E8926A" opacity=".55"/>
+</g>
+<g class="argos-kid"><g transform="translate(500 592) scale(0.98)">
+<path fill="#DFA877" d="M-20 50H20V110H-20Z"/>
+<path fill="#FFF3DC" d="M-116 230C-118 150 -106 118 -62 102L-26 88H26L62 102C106 118 118 150 116 230Z"/>
+<g clip-path="url(#argos-k)"><path fill="#D9822F" d="M-130 122Q0 138 130 122V137Q0 153 -130 137Z"/>
+<path fill="#D9822F" d="M-130 156Q0 172 130 156V171Q0 187 -130 171Z"/>
+<path fill="#D9822F" d="M-130 190Q0 206 130 190V205Q0 221 -130 205Z"/>
+</g>
+<path fill="#D9822F" d="M-30 87Q0 118 30 87L24 80Q0 102 -24 80Z"/>
+<ellipse cx="-61" cy="8" rx="11" ry="16" fill="#DFA877"/>
+<ellipse cx="61" cy="8" rx="11" ry="16" fill="#DFA877"/>
+<path fill="#F6CFA3" d="M-60 -14C-62 34 -42 68 0 70C42 68 62 34 60 -14C56 -78 -56 -78 -60 -14Z"/>
+<path fill="#DFA877" d="M60 -14C62 34 42 68 0 70C30 56 42 24 38 -34Z" opacity=".4"/>
+<path fill="#5E361D" d="M-66 2C-82 -60 -46 -98 4 -98C56 -98 80 -58 66 2L58 -4Q58 -22 52 -32Q26 -22 4 -30Q-24 -20 -50 -30Q-58 -20 -58 -4Z"/>
+<path fill="none" stroke="#85532F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-36 -66C-22 -80 0 -84 20 -80"/>
+<ellipse cx="-24" cy="8" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<ellipse cx="24" cy="8" rx="5.2" ry="6.6" fill="#4A2A1A"/>
+<path fill="none" stroke="#4A2A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-35 -9Q-24 -15 -14 -10M14 -10Q24 -15 35 -9"/>
+<path fill="none" stroke="#DFA877" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 14Q8 30 -1 31"/>
+<path fill="none" stroke="#9C4A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-15 46Q0 61 15 46"/>
+<ellipse cx="-37" cy="32" rx="10" ry="7" fill="#E8926A" opacity=".6"/>
+<ellipse cx="37" cy="32" rx="10" ry="7" fill="#E8926A" opacity=".6"/>
+</g>
+</g></g></g><g class="argos-neg-on" opacity="0"><g clip-path="url(#argos-cu)"><g class="argos-neg">
+<path fill="url(#argos-skyN)" d="M142 238h716a22 22 0 0 1 22 22v480a22 22 0 0 1 -22 22h-716a22 22 0 0 1 -22 -22v-480a22 22 0 0 1 22 -22Z"/>
+<ellipse cx="500" cy="520" rx="330" ry="330" fill="#6C3B1F"/>
+<ellipse cx="500" cy="520" rx="255" ry="255" fill="#603218"/>
+<path fill="#955E36" d="M120 650Q260 590 400 640T700 620T880 600V762H120Z"/>
+<g transform="translate(500 492) scale(1.2) translate(-500 -480)">
+<g transform="translate(338 412) scale(1.1)">
+<path fill="#804C2A" d="M-30 60H30V150H-30Z"/>
+<path fill="url(#argos-suitN)" d="M-196 360C-198 220 -186 172 -120 150L-40 118L0 190L40 118L120 150C186 172 198 220 196 360Z"/>
+<path fill="#50240F" d="M-40 116L0 214L40 116L30 104Q0 138 -30 104Z"/>
+<path fill="#B67A48" d="M-13 146H13L17 164L8 172L20 262L0 300L-20 262L-8 172L-17 164Z"/>
+<path fill="#C58650" d="M-17 164L-13 146H13L17 164L8 172H-8Z"/>
+<path fill="#C68750" d="M-42 112L-78 142L-66 186L-86 196L0 330L0 300L-24 214Z"/>
+<path fill="#D19056" d="M42 112L78 142L66 186L86 196L0 330L0 300L24 214Z"/>
+<path fill="#915B33" d="M-30 98Q0 124 30 98V112Q0 140 -30 112Z"/>
+<ellipse cx="-64" cy="6" rx="12" ry="19" fill="#804C2A"/>
+<ellipse cx="64" cy="6" rx="12" ry="19" fill="#804C2A"/>
+<path fill="#67381C" d="M-63 -24C-64 36 -48 74 -20 90Q0 99 20 90C48 74 64 36 63 -24C60 -88 -60 -88 -63 -24Z"/>
+<path fill="#804C2A" d="M63 -24C64 36 48 74 20 90Q6 96 -4 94C34 74 46 30 42 -40Z" opacity=".45"/>
+<path fill="#E3A061" d="M-68 8C-90 -66 -58 -122 12 -118C74 -118 86 -62 68 8L60 4C60 -20 58 -34 50 -46C20 -34 -14 -40 -36 -62C-44 -44 -58 -30 -60 4Z"/>
+<path fill="none" stroke="#CD8D54" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-34 -66C-24 -88 4 -100 30 -96"/>
+<ellipse cx="-25" cy="2" rx="5.2" ry="6.6" fill="#DC995C"/>
+<ellipse cx="25" cy="2" rx="5.2" ry="6.6" fill="#DC995C"/>
+<path fill="none" stroke="#DC995C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-36 -16Q-25 -22 -15 -17M15 -17Q25 -22 36 -16"/>
+<path fill="none" stroke="#804C2A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 8Q8 24 -1 25"/>
+<path fill="none" stroke="#BB7E4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-17 40Q0 55 17 40"/>
+</g>
+<g transform="translate(662 440) scale(1.06)">
+<path fill="#C58750" d="M-74 -10C-84 -92 -44 -120 2 -120C52 -120 86 -88 78 -6C76 40 88 76 120 92C96 116 58 114 40 96H-40C-58 114 -96 116 -118 92C-86 76 -74 40 -74 -10Z"/>
+<path fill="#804C2A" d="M-25 56H25V150H-25Z"/>
+<path fill="url(#argos-dressN)" d="M-160 350C-166 218 -150 178 -96 158L-44 134Q0 190 44 134L96 158C150 178 166 218 160 350Z"/>
+<path fill="#67381C" d="M-46 133L-27 118Q0 150 27 118L46 133Q0 192 -46 133Z"/>
+<path fill="#915B33" d="M-25 92Q0 116 25 92V106Q0 130 -25 106Z"/>
+<path fill="#532711" d="M-46 131L-72 150Q-58 206 -4 214Q-34 184 -46 131Z"/>
+<path fill="#623319" d="M46 131L72 150Q58 206 4 214Q34 184 46 131Z"/>
+<path fill="#67381C" d="M-58 -20C-59 34 -42 70 -17 84Q0 92 17 84C42 70 59 34 58 -20C54 -84 -54 -84 -58 -20Z"/>
+<path fill="#804C2A" d="M58 -20C59 34 42 70 17 84Q6 90 -3 88C32 68 42 28 38 -40Z" opacity=".45"/>
+<path fill="#BB7E4B" d="M-14 -64C-28 -46 -48 -26 -60 22C-88 -30 -72 -112 2 -112C70 -112 88 -30 62 22C54 -20 26 -42 -14 -64Z"/>
+<path fill="none" stroke="#A56B3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M4 -98C36 -92 56 -68 62 -36"/>
+<ellipse cx="-22" cy="2" rx="5.2" ry="6.6" fill="#DC995C"/>
+<ellipse cx="22" cy="2" rx="5.2" ry="6.6" fill="#DC995C"/>
+<path fill="none" stroke="#DC995C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-33 -15Q-22 -21 -12 -16M12 -16Q22 -21 33 -15"/>
+<path fill="none" stroke="#804C2A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 8Q8 24 -1 25"/>
+<path fill="none" stroke="#BB7E4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-17 40Q0 55 17 40"/>
+<ellipse cx="-34" cy="28" rx="9" ry="6" fill="#88532E" opacity=".55"/>
+<ellipse cx="34" cy="28" rx="9" ry="6" fill="#88532E" opacity=".55"/>
+</g>
+<g transform="translate(500 592) scale(0.98)">
+<path fill="#804C2A" d="M-20 50H20V110H-20Z"/>
+<path fill="#522610" d="M-116 230C-118 150 -106 118 -62 102L-26 88H26L62 102C106 118 118 150 116 230Z"/>
+<g clip-path="url(#argos-k)"><path fill="#975F36" d="M-130 122Q0 138 130 122V137Q0 153 -130 137Z"/>
+<path fill="#975F36" d="M-130 156Q0 172 130 156V171Q0 187 -130 171Z"/>
+<path fill="#975F36" d="M-130 190Q0 206 130 190V205Q0 221 -130 205Z"/>
+</g>
+<path fill="#975F36" d="M-30 87Q0 118 30 87L24 80Q0 102 -24 80Z"/>
+<ellipse cx="-61" cy="8" rx="11" ry="16" fill="#804C2A"/>
+<ellipse cx="61" cy="8" rx="11" ry="16" fill="#804C2A"/>
+<path fill="#67381C" d="M-60 -14C-62 34 -42 68 0 70C42 68 62 34 60 -14C56 -78 -56 -78 -60 -14Z"/>
+<path fill="#804C2A" d="M60 -14C62 34 42 68 0 70C30 56 42 24 38 -34Z" opacity=".4"/>
+<path fill="#D29157" d="M-66 2C-82 -60 -46 -98 4 -98C56 -98 80 -58 66 2L58 -4Q58 -22 52 -32Q26 -22 4 -30Q-24 -20 -50 -30Q-58 -20 -58 -4Z"/>
+<path fill="none" stroke="#BC7F4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-36 -66C-22 -80 0 -84 20 -80"/>
+<ellipse cx="-24" cy="8" rx="5.2" ry="6.6" fill="#DC995C"/>
+<ellipse cx="24" cy="8" rx="5.2" ry="6.6" fill="#DC995C"/>
+<path fill="none" stroke="#DC995C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-35 -9Q-24 -15 -14 -10M14 -10Q24 -15 35 -9"/>
+<path fill="none" stroke="#804C2A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M1 14Q8 30 -1 31"/>
+<path fill="none" stroke="#BB7E4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-15 46Q0 61 15 46"/>
+<ellipse cx="-37" cy="32" rx="10" ry="7" fill="#88532E" opacity=".6"/>
+<ellipse cx="37" cy="32" rx="10" ry="7" fill="#88532E" opacity=".6"/>
+</g>
+</g>
+</g></g><rect class="argos-bar" opacity="0" x="104" y="230" width="14" height="540" fill="#FFF6E6"/></g></g>
+  </g>
+  <path fill="#f2f0e9" transform="translate(1376 0)" d="M271 -714H432L699 0H536L482 -159H215L159 0H0ZM256 -276H441L351 -538ZM701 -517H836V-421Q857 -469 904 -500Q951 -531 1003 -531Q1019 -531 1034 -526V-394Q1012 -399 983 -399Q910 -399 876.5 -353Q843 -307 843 -233V0H701ZM1542 -33Q1542 58 1487 127Q1432 196 1274 196Q1185 196 1115.5 154Q1046 112 1046 30H1187Q1196 67 1224.5 84Q1253 101 1293 101Q1349 101 1378 66Q1407 31 1407 -27V-95Q1383 -56 1341 -35.5Q1299 -15 1250 -15Q1140 -15 1084.5 -88Q1029 -161 1029 -275Q1029 -382 1088 -456.5Q1147 -531 1251 -531Q1304 -531 1342 -511.5Q1380 -492 1405 -448L1407 -517H1542ZM1407 -265Q1407 -335 1378.5 -379.5Q1350 -424 1286 -424Q1230 -424 1200.5 -382Q1171 -340 1171 -277Q1171 -212 1198 -167Q1225 -122 1286 -122Q1344 -122 1375.5 -163Q1407 -204 1407 -265ZM1862 -531Q1985 -531 2057.5 -456.5Q2130 -382 2130 -258Q2130 -135 2056.5 -60.5Q1983 14 1862 14Q1740 14 1667.5 -60.5Q1595 -135 1595 -258Q1595 -382 1667.5 -456.5Q1740 -531 1862 -531ZM1862 -93Q1929 -93 1958.5 -140Q1988 -187 1988 -258Q1988 -330 1959 -377Q1930 -424 1862 -424Q1796 -424 1766.5 -376Q1737 -328 1737 -258Q1737 -187 1766 -140Q1795 -93 1862 -93ZM2287 -168Q2287 -124 2318 -102.5Q2349 -81 2396 -81Q2433 -81 2461 -96.5Q2489 -112 2489 -147Q2489 -192 2370 -218Q2251 -244 2207.5 -273Q2164 -302 2164 -365Q2164 -455 2228.5 -493Q2293 -531 2389 -531Q2485 -531 2547 -493Q2609 -455 2617 -366H2482Q2482 -404 2455 -420Q2428 -436 2385 -436Q2353 -436 2329.5 -426Q2306 -416 2306 -388Q2306 -355 2335 -345Q2364 -335 2454.5 -314Q2545 -293 2588 -262.5Q2631 -232 2631 -166Q2631 -71 2563.5 -28.5Q2496 14 2395 14Q2292 14 2222 -29.5Q2152 -73 2152 -168Z"/>
+</svg>

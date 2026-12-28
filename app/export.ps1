@@ -4,7 +4,7 @@
     # Nombre de la carpeta raíz dentro del zip.
     [string]$Name = 'Argos',
     # Documentación que acompaña al paquete: acerca_de.md y capturas\.
-    [string]$DocsDir = (Join-Path $PSScriptRoot 'docs\export'),
+    [string]$DocsDir = (Join-Path (Split-Path $PSScriptRoot) 'docs\export'),
     # Carpeta con exiftool.exe y exiftool_files\; vacío: la de digiKam.
     [string]$ExifToolDir = ''
 )

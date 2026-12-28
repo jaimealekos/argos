@@ -29,8 +29,8 @@ public partial class AboutWindow : Window
     /// <summary>Nombre y versión, leída del programa.</summary>
     public string NameAndVersion { get; } = $"Argos {ProgramInfo.Version}";
 
-    /// <summary>Dirección del repositorio como enlace.</summary>
-    public Uri RepositoryUri { get; } = new(ProgramInfo.RepositoryUrl);
+    /// <summary>Enlace al repositorio, abierto ya en el README; en pantalla va sin «#readme».</summary>
+    public Uri RepositoryUri { get; } = new(ProgramInfo.RepositoryUrl + "#readme");
 
     private void Cover(Window owner)
     {

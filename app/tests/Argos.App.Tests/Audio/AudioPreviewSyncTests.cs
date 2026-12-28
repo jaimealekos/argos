@@ -82,7 +82,7 @@ public class AudioPreviewSyncTests
         services.CloseCollection();
     }
 
-    /// <summary>Tarea 165: borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
+    /// <summary>Borrar la última nota de una foto quita el micrófono de su miniatura al momento.</summary>
     [Fact]
     public async Task DeletingTheLastNote_ClearsTheThumbnailMicrophone()
     {
@@ -108,7 +108,7 @@ public class AudioPreviewSyncTests
     }
 
     /// <summary>
-    /// Tarea 166: el modo de notas sigue activado al cambiar de foto; el reproductor sale en las
+    /// El modo de notas sigue activado al cambiar de foto; el reproductor sale en las
     /// fotos con notas y no en las que no tienen. No se activa en una foto sin notas; el
     /// micrófono lo apaga para todas.
     /// </summary>

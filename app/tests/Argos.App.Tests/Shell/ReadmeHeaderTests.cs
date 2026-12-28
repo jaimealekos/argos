@@ -24,7 +24,7 @@ public class ReadmeHeaderTests
         Match match = Regex.Match(ReadFile("README.md"), $@"<!-- {mark} -->([\s\S]*?)<!-- /{mark} -->");
 
         Assert.True(match.Success, $"Falta {mark} en el README.");
-        Assert.Equal(expected, Regex.Replace(match.Groups[1].Value, "<br>|&nbsp;", " "));
+        Assert.Equal(expected, Unformat(match.Groups[1].Value));
         Assert.True(expected.Length <= maxLength, $"{mark} pasa de {maxLength} caracteres.");
     }
 
@@ -48,6 +48,18 @@ public class ReadmeHeaderTests
         Assert.NotEmpty(names);
         Assert.All(names, name => Assert.StartsWith("argos-", name));
         Assert.Contains("prefers-reduced-motion: reduce", svg);
+    }
+
+    /// <summary>
+    /// Deshace la maquetación del README: cada frase va en su bloque y sin punto final, y el texto
+    /// del código las lleva seguidas y con puntos.
+    /// </summary>
+    private static string Unformat(string html)
+    {
+        string text = html.Replace("<br/>", "<br>");
+        if (text.Contains("<br><br>"))
+            text = text.Replace("<br><br>", ". ") + ".";
+        return Regex.Replace(text, "<br>|&nbsp;", " ");
     }
 
     private static string ReadFile(string relativePath)

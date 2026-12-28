@@ -14,7 +14,7 @@
 
 <p align="center"><strong><!-- SINOPSIS_PROGRAMA -->Organiza fotos familiares y negativos, reconoce caras y guarda sus relatos<!-- /SINOPSIS_PROGRAMA --></strong></p>
 
-<p align="center"><!-- DESARROLLO_PROGRAMA -->Recorre las carpetas de una colección y la ordena por carpetas, fechas, personas y&nbsp;lugares.<br><br>Busca por lo que sale en la foto, lleva el registro de los carretes y graba y transcribe lo que se cuenta de&nbsp;cada&nbsp;imagen.<br><br>Los datos se escriben en la propia foto y todo se procesa en&nbsp;el&nbsp;equipo.<!-- /DESARROLLO_PROGRAMA --></p>
+<p align="center"><!-- DESARROLLO_PROGRAMA -->Recorre las carpetas de una colección y la ordena por carpetas, fechas, personas y&nbsp;lugares<br><br>Busca por lo que sale en la foto, lleva el registro de los carretes y graba y transcribe lo que se cuenta de&nbsp;cada&nbsp;imagen<br><br>Los datos se escriben en la propia foto y todo se procesa en&nbsp;el&nbsp;equipo<!-- /DESARROLLO_PROGRAMA --></p>
 
 ## Principios
 
